@@ -1,0 +1,199 @@
+<h1>Reservas e Investimentos</h1>
+<p class="muted">Contas de reserva e aplicações da igreja, com aportes, resgates, rendimentos e o saldo atual calculado.</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="grid grid-4">
+  <div class="card">
+    <div class="stat-rotulo">Total em reservas</div>
+    <div class="stat-valor">{{ totalPorTipo('RESERVA') | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-rotulo">Total em investimentos</div>
+    <div class="stat-valor">{{ totalPorTipo('INVESTIMENTO') | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-rotulo">Saldo geral</div>
+    <div class="stat-valor positivo">{{ totalGeral() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar conta' : 'Nova reserva / investimento' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="nome">Nome *</label>
+        <input id="nome" formControlName="nome" placeholder="Ex.: Reserva de emergência, CDB Banco X" />
+        @if (campoInvalido(form, 'nome')) { <span class="campo-erro">Nome é obrigatório</span> }
+      </div>
+      <div class="field inline">
+        <label for="tipo">Tipo *</label>
+        <select id="tipo" formControlName="tipo">
+          @for (t of tipos; track t.valor) {
+            <option [value]="t.valor">{{ t.rotulo }}</option>
+          }
+        </select>
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="instituicao">Instituição / Banco</label>
+        <input id="instituicao" formControlName="instituicao" placeholder="Ex.: Banco Y, corretora" />
+      </div>
+      <div class="field inline">
+        <label for="saldoInicial">Saldo inicial (R$) *</label>
+        <input id="saldoInicial" type="number" min="0" step="0.01" formControlName="saldoInicial" placeholder="0,00" />
+      </div>
+      <div class="field inline">
+        <label for="dataAbertura">Data de abertura</label>
+        <input id="dataAbertura" type="date" formControlName="dataAbertura" />
+      </div>
+      <div class="field inline">
+        <label for="ativo">Situação</label>
+        <label style="font-weight:400; display:flex; gap:.4rem; align-items:center; padding-top:.45rem">
+          <input id="ativo" type="checkbox" formControlName="ativo" style="width:auto" />
+          Ativa
+        </label>
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="observacao">Observação</label>
+        <input id="observacao" formControlName="observacao" placeholder="Opcional" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Cadastrar conta' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <div class="field" style="flex:1; min-width:200px">
+      <label for="busca">Buscar (nome ou instituição)</label>
+      <input id="busca" [(ngModel)]="filtroBusca" (keyup.enter)="carregar()" placeholder="Digite e pressione Enter" />
+    </div>
+    <div class="field inline">
+      <label for="fTipo">Tipo</label>
+      <select id="fTipo" [(ngModel)]="filtroTipo">
+        <option value="">Todas</option>
+        @for (t of tipos; track t.valor) {
+          <option [value]="t.valor">{{ t.rotulo }}</option>
+        }
+      </select>
+    </div>
+    <button type="button" (click)="carregar()">Filtrar</button>
+    <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
+            title="Baixa o PDF de reservas e investimentos com os filtros selecionados, com o logotipo e o nome Assembleia de Deus PSV">
+      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+    </button>
+  </div>
+
+  @if (contas().length === 0) {
+    <p class="muted">Nenhuma reserva/investimento encontrado.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Conta</th><th>Tipo</th><th>Instituição</th><th>Situação</th>
+          <th class="valor">Saldo inicial</th><th class="valor">Saldo atual</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of contas(); track c.id) {
+          <tr>
+            <td>{{ c.nome }}</td>
+            <td>
+              <span class="badge" [class.pix]="c.tipo === 'INVESTIMENTO'">{{ rotuloTipo(c.tipo) }}</span>
+            </td>
+            <td>{{ c.instituicao || '—' }}</td>
+            <td>
+              @if (c.ativo) {
+                <span class="badge badge-paga">Ativa</span>
+              } @else {
+                <span class="badge badge-nao-paga">Inativa</span>
+              }
+            </td>
+            <td class="valor">{{ c.saldoInicial | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td class="valor"><strong>{{ c.saldoAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></td>
+            <td>
+              <button type="button" class="btn-sm" (click)="selecionarConta(c)">Movimentar</button>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(c)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(c)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+@if (contaSelecionada(); as conta) {
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">Movimentações — {{ conta.nome }}</h2>
+      <div class="spacer"></div>
+      <span class="muted">Saldo atual: <strong>{{ conta.saldoAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></span>
+      <button type="button" class="btn-secondary btn-sm" (click)="fecharMovimentos()">Fechar</button>
+    </div>
+
+    <form [formGroup]="movForm" (ngSubmit)="lancarMovimento()" style="margin-top:1rem">
+      <div class="row">
+        <div class="field inline">
+          <label for="movTipo">Tipo *</label>
+          <select id="movTipo" formControlName="tipo">
+            @for (t of tiposMovimentacao; track t.valor) {
+              <option [value]="t.valor">{{ t.rotulo }}</option>
+            }
+          </select>
+        </div>
+        <div class="field inline">
+          <label for="movValor">Valor (R$) *</label>
+          <input id="movValor" type="number" min="0.01" step="0.01" formControlName="valor" placeholder="0,00" />
+        </div>
+        <div class="field inline">
+          <label for="movData">Data *</label>
+          <input id="movData" type="date" formControlName="data" />
+        </div>
+        <div class="field" style="flex:1; min-width:180px">
+          <label for="movObservacao">Observação</label>
+          <input id="movObservacao" formControlName="observacao" placeholder="Opcional" />
+        </div>
+        <button type="submit" [disabled]="!conta.ativo" title="{{ conta.ativo ? '' : 'Conta inativa não aceita movimentações' }}">
+          Lançar movimentação
+        </button>
+      </div>
+      @if (!conta.ativo) {
+        <p class="muted">Conta inativa — ative-a na edição para poder movimentar.</p>
+      }
+    </form>
+
+    <h2>Extrato</h2>
+    @if (movimentos().length === 0) {
+      <p class="muted">Nenhuma movimentação nesta conta.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Tipo</th><th>Observação</th><th class="valor">Valor</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+          @for (m of movimentos(); track m.id) {
+            <tr>
+              <td>{{ m.data | date:'dd/MM/yyyy' }}</td>
+              <td>{{ rotuloMovimentacao(m.tipo) }}</td>
+              <td>{{ m.observacao || '—' }}</td>
+              <td class="valor" [class.positivo]="m.valorComSinal >= 0" [class.negativo]="m.valorComSinal < 0">
+                {{ m.valorComSinal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+              </td>
+              <td>
+                <button type="button" class="btn-danger btn-sm" (click)="excluirMovimento(m)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+}

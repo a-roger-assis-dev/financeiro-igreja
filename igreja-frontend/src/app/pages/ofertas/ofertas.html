@@ -1,0 +1,220 @@
+<h1>Ofertas</h1>
+<p class="muted">Ofertas missionária, Escola Bíblica Dominical, assistência social, uso interno congregação e alçada — via PIX ou dinheiro.
+  <br />👤 Responsáveis: <strong>Missões — Diácono Gil, Danilo e Andressa</strong> ·
+  <strong>EBD — Evangelista Alessandro</strong> · <strong>Assistência Social — Presbítero Jailson</strong></p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar oferta' : 'Nova oferta' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field" style="flex:1; min-width:200px">
+        <label for="tipo">Tipo de oferta *</label>
+        <select id="tipo" formControlName="tipo">
+          @for (t of tipos; track t.valor) {
+            <option [value]="t.valor">{{ t.rotulo }}</option>
+          }
+        </select>
+        @if (form.controls.tipo.invalid && form.controls.tipo.touched) {
+          <span class="campo-erro">Selecione o tipo de oferta.</span>
+        }
+      </div>
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="membroId">Membro (opcional)</label>
+        <select id="membroId" formControlName="membroId">
+          <option value="">Anônima / visitante</option>
+          @for (m of membros(); track m.id) {
+            <option [value]="m.id">{{ m.nome }}</option>
+          }
+        </select>
+      </div>
+      <div class="field inline">
+        <label for="valor">Valor (R$) *</label>
+        <input id="valor" type="number" min="0.01" step="0.01" formControlName="valor" placeholder="0,00" />
+        @if (form.controls.valor.invalid && form.controls.valor.touched) {
+          <span class="campo-erro">Informe o valor (mínimo R$ 0,01).</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="formaPagamento">Forma de pagamento *</label>
+        <select id="formaPagamento" formControlName="formaPagamento">
+          @for (f of formas; track f.valor) {
+            <option [value]="f.valor">{{ f.rotulo }}</option>
+          }
+        </select>
+        @if (form.controls.formaPagamento.invalid && form.controls.formaPagamento.touched) {
+          <span class="campo-erro">Selecione a forma de pagamento.</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="data">Data *</label>
+        <input id="data" type="date" formControlName="data" />
+        @if (form.controls.data.invalid && form.controls.data.touched) {
+          <span class="campo-erro">Informe a data.</span>
+        }
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="observacao">Observação</label>
+        <input id="observacao" formControlName="observacao" placeholder="Opcional" />
+      </div>
+      <div class="field inline">
+        <label for="contabilizarDashboard">Dashboard</label>
+        <label style="font-weight:400; display:flex; gap:.4rem; align-items:center; padding-top:.45rem"
+               title="Desmarque para esta oferta nao entrar nos totais do Dashboard">
+          <input id="contabilizarDashboard" type="checkbox" formControlName="contabilizarDashboard" style="width:auto" />
+          Contabilizar no Dashboard
+        </label>
+      </div>
+      <div class="field" style="flex:1; min-width:220px">
+        <label for="comprovanteArquivo">Comprovante PIX (PDF ou imagem)</label>
+        <input id="comprovanteArquivo" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" (change)="onComprovanteSelecionado($event)" />
+        @if (comprovanteSelecionado()) {
+          <span class="muted">Selecionado: {{ comprovanteSelecionado()?.name }}</span>
+        } @else if (comprovanteDoEditando()) {
+          <span class="muted">Atual: 📎 {{ comprovanteDoEditando() }} (envie outro para substituir)</span>
+        }
+      </div>
+      <div class="field" style="flex:1; min-width:200px">
+        <label for="campanhaId">Campanha (opcional)</label>
+        <select id="campanhaId" formControlName="campanhaId">
+          <option value="">Nenhuma campanha</option>
+          @for (c of campanhas(); track c.id) {
+            <option [value]="c.id">{{ c.nome }} (meta {{ c.meta | currency:'BRL':'symbol':'1.2-2':'pt-BR' }})</option>
+          }
+        </select>
+      </div>
+    </div>
+    @if (responsavelSelecionado) {
+      <p style="margin:1rem 0 0">👤 Responsável por esta oferta: <strong>{{ responsavelSelecionado }}</strong></p>
+    }
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Lançar oferta' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<app-importar-csv (importado)="carregar()" />
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <div class="field inline">
+      <label for="fInicio">Início</label>
+      <input id="fInicio" type="date" [(ngModel)]="filtroInicio" />
+    </div>
+    <div class="field inline">
+      <label for="fFim">Fim</label>
+      <input id="fFim" type="date" [(ngModel)]="filtroFim" />
+    </div>
+    <div class="field inline">
+      <label for="fTipo">Tipo</label>
+      <select id="fTipo" [(ngModel)]="filtroTipo">
+        <option value="">Todos</option>
+        @for (t of tipos; track t.valor) {
+          <option [value]="t.valor">{{ t.rotulo }}</option>
+        }
+      </select>
+    </div>
+    <div class="field inline">
+      <label for="fMembro">Membro</label>
+      <select id="fMembro" [(ngModel)]="filtroMembroId">
+        <option value="">Todos</option>
+        @for (m of membros(); track m.id) {
+          <option [value]="m.id">{{ m.nome }}</option>
+        }
+      </select>
+    </div>
+    <div class="field inline">
+      <label for="fCampanha">Campanha</label>
+      <select id="fCampanha" [(ngModel)]="filtroCampanhaId">
+        <option value="">Todas</option>
+        <option value="SEM_CAMPANHA">Sem campanha</option>
+        @for (c of campanhas(); track c.id) {
+          <option [value]="c.id">{{ c.nome }}</option>
+        }
+      </select>
+    </div>
+    <div class="field inline">
+      <label for="fFormaPagamento">Moeda / Forma</label>
+      <select id="fFormaPagamento" [(ngModel)]="filtroFormaPagamento">
+        <option value="">Todas</option>
+        <option value="PIX">PIX</option>
+        <option value="DINHEIRO">Dinheiro</option>
+      </select>
+    </div>
+    <button type="button" (click)="filtrar()">Filtrar</button>
+    <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
+            title="Baixa o PDF somente de ofertas, com os filtros selecionados (período, tipo, membro e campanha), com o logotipo e o nome Assembleia de Deus PSV">
+      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+    </button>
+    <button type="button" class="btn-secondary" (click)="baixarRelatorioTiposPdf()" [disabled]="gerandoPdf()"
+            title="Baixa o PDF por tipo de oferta: total de ofertas de cada tipo e as despesas vinculadas a ele, no período selecionado">
+      📊 Relatório por Tipo
+    </button>
+    <div class="spacer"></div>
+    <strong>Total: {{ total() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+  </div>
+
+  @if (ofertas().length === 0) {
+    <p class="muted">Nenhuma oferta encontrada.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Data</th><th>Tipo</th><th>Membro</th><th>Campanha</th><th>Dashboard</th><th>Forma</th><th>Observação</th><th class="valor">Valor</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        @for (o of ofertas(); track o.id) {
+          <tr>
+            <td>{{ o.data | date:'dd/MM/yyyy' }}</td>
+            <td><span class="badge">{{ rotuloTipo(o.tipo) }}</span></td>
+            <td>
+              @if (cargoDoMembroId(o.membroId); as cargo) {
+                <span class="badge">{{ cargo }}</span>
+              }
+              {{ o.membroNome || 'Anônima / visitante' }}
+            </td>
+            <td>
+              @if (o.campanhaNome) {
+                <span class="badge">🎯 {{ o.campanhaNome }}</span>
+              } @else {
+                <span class="muted">—</span>
+              }
+            </td>
+            <td>
+              @if (o.contabilizarDashboard === false) {
+                <span class="badge badge-nao-paga">Não conta</span>
+              } @else {
+                <span class="badge badge-paga">Conta</span>
+              }
+            </td>
+            <td><span class="badge" [class.pix]="o.formaPagamento === 'PIX'" [class.dinheiro]="o.formaPagamento === 'DINHEIRO'">{{ rotuloForma(o.formaPagamento) }}</span></td>
+            <td>{{ o.observacao || '—' }}</td>
+            <td class="valor">{{ o.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(o)">Editar</button>
+              @if (o.temComprovante) {
+                <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(o)" [title]="'Comprovante: ' + (o.comprovanteNome || '')">📎 Ver</button>
+                <button type="button" class="btn-danger btn-sm" (click)="removerComprovante(o)" title="Remover comprovante">Remover anexo</button>
+              }
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(o)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="row" style="margin-top:1rem; align-items:center">
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"
+              [disabled]="paginaAtual() === 0">← Anterior</button>
+      <span class="muted">
+        Página {{ paginaAtual() + 1 }} de {{ totalPaginas() || 1 }} • {{ totalElementos() }} oferta(s) • {{ tamanhoPagina }} por página
+      </span>
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() + 1)"
+              [disabled]="totalPaginas() === 0 || paginaAtual() >= totalPaginas() - 1">Próxima →</button>
+    </div>
+  }
+</div>

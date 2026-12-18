@@ -1,0 +1,107 @@
+<h1>🔐 Trocar Senhas</h1>
+<p class="muted">
+  Acesso restrito ao <strong>Pastor</strong> e ao <strong>Tesoureiro</strong>.
+  @if (usuario(); as u) {
+    Logado como <strong>{{ u.nome }}</strong> ({{ rotuloCargo(u.cargo) }}).
+  }
+</p>
+
+@if (obrigatoria) {
+  <div class="alert alert-error">
+    ⚠️ Você entrou com uma senha inicial/temporária: <strong>troque sua senha abaixo para continuar usando o sistema</strong>.
+  </div>
+}
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">Minha senha</h2>
+  <form (ngSubmit)="trocarPropria()">
+    <div class="row">
+      <div class="field inline">
+        <label for="senhaAtual">Senha atual *</label>
+        <input id="senhaAtual" type="password" [(ngModel)]="senhaAtual" name="senhaAtual" autocomplete="current-password" />
+      </div>
+      <div class="field inline">
+        <label for="novaSenha">Nova senha *</label>
+        <input id="novaSenha" type="password" [(ngModel)]="novaSenha" name="novaSenha" autocomplete="new-password"
+               placeholder="Mínimo 6 caracteres" />
+      </div>
+      <div class="field inline">
+        <label for="confirmarSenha">Confirmar nova senha *</label>
+        <input id="confirmarSenha" type="password" [(ngModel)]="confirmarSenha" name="confirmarSenha" autocomplete="new-password" />
+      </div>
+      <div class="field inline">
+        <button type="submit" [disabled]="salvandoPropria()">
+          {{ salvandoPropria() ? 'Salvando…' : 'Trocar minha senha' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Redefinir senha de outro pastor/tesoureiro</h2>
+  <p class="muted" style="margin-top:0">
+    Para quem esqueceu a senha: escolha o usuário, defina uma senha temporária e avise-o.
+    No próximo acesso, ele será obrigado a trocá-la.
+  </p>
+  <form (ngSubmit)="redefinirOutro()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:240px">
+        <label for="alvo">Usuário autorizado *</label>
+        <select id="alvo" [(ngModel)]="alvoMembroId" name="alvo">
+          <option [ngValue]="null">Selecione o pastor ou tesoureiro</option>
+          @for (u of autorizados(); track u.membroId) {
+            <option [ngValue]="u.membroId">
+              {{ u.nome }} · {{ rotuloCargo(u.cargo) }} · {{ u.email }}
+              @if (u.trocarSenhaObrigatorio) { (senha temporária pendente) }
+            </option>
+          }
+        </select>
+      </div>
+      <div class="field inline">
+        <label for="novaSenhaAlvo">Nova senha temporária *</label>
+        <input id="novaSenhaAlvo" type="password" [(ngModel)]="novaSenhaAlvo" name="novaSenhaAlvo" autocomplete="new-password"
+               placeholder="Mínimo 6 caracteres" />
+      </div>
+      <div class="field inline">
+        <label for="confirmarSenhaAlvo">Confirmar *</label>
+        <input id="confirmarSenhaAlvo" type="password" [(ngModel)]="confirmarSenhaAlvo" name="confirmarSenhaAlvo" autocomplete="new-password" />
+      </div>
+      <div class="field inline">
+        <button type="submit" class="btn-secondary" [disabled]="salvandoAlvo() || !alvoMembroId">
+          {{ salvandoAlvo() ? 'Redefinindo…' : 'Redefinir senha' }}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  @if (autorizados().length > 0) {
+    <table style="margin-top:1rem">
+      <thead>
+        <tr><th>Usuário autorizado</th><th>Cargo</th><th>E-mail (login)</th><th>Situação da senha</th></tr>
+      </thead>
+      <tbody>
+        @for (u of autorizados(); track u.membroId) {
+          <tr>
+            <td>{{ u.nome }}</td>
+            <td>{{ rotuloCargo(u.cargo) }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              @if (u.trocarSenhaObrigatorio) {
+                <span class="badge badge-nao-paga">Troca obrigatória pendente</span>
+              } @else {
+                <span class="badge badge-paga">Definida pelo usuário</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+@if (!obrigatoria) {
+  <button type="button" class="btn-secondary" (click)="voltar()">← Voltar ao Dashboard</button>
+}

@@ -1,0 +1,63 @@
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+.layout { display: flex; flex: 1; }
+
+.rodape {
+  text-align: center;
+  padding: .8rem 1rem;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  color: #374151;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brand { display: flex; gap: .7rem; align-items: center; }
+.brand-logo {
+  height: 54px; width: auto; max-width: 96px; flex-shrink: 0;
+  object-fit: contain; background: #fff; border-radius: 10px; padding: 3px;
+}
+.brand strong { display: block; font-size: .98rem; line-height: 1.2; }
+.brand small { display: block; color: #9ca3af; }
+.brand-pastor { color: #d1d5db !important; font-weight: 600; }
+
+nav { display: flex; flex-direction: column; gap: .35rem; }
+nav a {
+  color: #d1d5db; text-decoration: none; padding: .6rem .8rem;
+  border-radius: 8px; font-weight: 500;
+}
+nav a:hover { background: #1f2937; color: #fff; }
+nav a.ativo { background: #2563eb; color: #fff; }
+nav .tema-toggle {
+  background: transparent; color: #d1d5db; font-weight: 500; text-align: left;
+  padding: .6rem .8rem; border-radius: 8px; font-size: .95rem;
+}
+nav .tema-toggle:hover { background: #1f2937; }
+
+.sidebar-foot { margin-top: auto; color: #6b7280; font-size: .8rem; }
+.sidebar-user { margin-top: auto; display: flex; flex-direction: column; gap: .25rem; color: #e5e7eb; }
+.sidebar-user small { color: #9ca3af; overflow-wrap: anywhere; }
+.btn-sair {
+  align-self: flex-start;
+  padding: .4rem .8rem;
+  font-size: .85rem;
+  background: #dc2626;
+}
+.btn-sair:hover { background: #b91c1c; }
+.conteudo { flex: 1; padding: 1.5rem; max-width: 1200px; }
+
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+}

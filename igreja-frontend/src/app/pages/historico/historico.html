@@ -1,0 +1,95 @@
+<h1>Auditoria — Histórico de Alterações</h1>
+<p class="muted">
+  Todo lançamento de <strong>dízimos, ofertas e despesas</strong> fica registrado: data/hora, quem fez,
+  o campo alterado e os valores <strong>antigo</strong> e <strong>novo</strong>.
+</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+
+<div class="card">
+  <form [formGroup]="filtros" (ngSubmit)="filtrar()">
+    <div class="row">
+      <div class="field inline">
+        <label for="entidade">Registro</label>
+        <select id="entidade" formControlName="entidade">
+          <option value="">Todos</option>
+          <option value="DIZIMO">Dízimos</option>
+          <option value="OFERTA">Ofertas</option>
+          <option value="DESPESA">Despesas</option>
+        </select>
+      </div>
+      <div class="field inline">
+        <label for="inicio">De (data)</label>
+        <input id="inicio" type="date" formControlName="inicio" />
+      </div>
+      <div class="field inline">
+        <label for="fim">Até (data)</label>
+        <input id="fim" type="date" formControlName="fim" />
+      </div>
+      <div class="field inline">
+        <label for="registroId">Nº do lançamento</label>
+        <input id="registroId" type="number" min="1" formControlName="registroId" placeholder="Opcional" />
+      </div>
+      <button type="submit">🔍 Filtrar</button>
+      <button type="button" class="btn-secondary" (click)="limpar()">Limpar</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <h2 style="margin:0">Alterações</h2>
+    <div class="spacer"></div>
+    <span class="muted">{{ carregando() ? 'Carregando…' : totalElementos() + ' registro(s)' }}</span>
+  </div>
+
+  @if (linhas().length === 0 && !carregando()) {
+    <p class="muted">Nenhuma alteração registrada com estes filtros.</p>
+  } @else if (linhas().length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Data/Hora</th>
+          <th>Quem fez</th>
+          <th>Registro</th>
+          <th>Ação</th>
+          <th>Campo</th>
+          <th>Valor antigo</th>
+          <th>Valor novo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of linhas(); track l.id) {
+          <tr>
+            <td>{{ l.dataHora | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+            <td>
+              <strong>{{ l.usuarioNome || 'Sistema' }}</strong>
+              @if (l.usuarioEmail) { <div class="muted">{{ l.usuarioEmail }}</div> }
+            </td>
+            <td>{{ l.entidadeDescricao }} nº {{ l.registroId }}</td>
+            <td>
+              <span class="badge"
+                    [class.badge-paga]="l.acao === 'CRIAR'"
+                    [class.badge-nao-paga]="l.acao === 'EXCLUIR'">
+                {{ l.acaoDescricao }}
+              </span>
+            </td>
+            <td>{{ l.campoDescricao || '—' }}</td>
+            <td>{{ l.valorAntigo || '—' }}</td>
+            <td>{{ l.valorNovo || '—' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="row" style="margin-top:1rem; align-items:center">
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"
+              [disabled]="paginaAtual() === 0">← Anterior</button>
+      <span class="muted">
+        Página {{ paginaAtual() + 1 }} de {{ totalPaginas() || 1 }} • {{ totalElementos() }} registro(s) • {{ tamanhoPagina }} por página
+      </span>
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() + 1)"
+              [disabled]="totalPaginas() === 0 || paginaAtual() >= totalPaginas() - 1">Próxima →</button>
+    </div>
+  }
+</div>

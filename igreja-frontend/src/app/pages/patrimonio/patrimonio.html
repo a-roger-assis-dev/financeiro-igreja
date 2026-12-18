@@ -1,0 +1,145 @@
+<h1>Patrimônio</h1>
+<p class="muted">Controle de bens da igreja — cadastro, situação, localização e relatório em PDF.</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar bem' : 'Novo bem' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="descricao">Descrição do bem *</label>
+        <input id="descricao" formControlName="descricao" placeholder="Ex.: Teclado Yamaha, cadeiras do salão..." />
+        @if (campoInvalido('descricao')) { <span class="campo-erro">Descrição é obrigatória</span> }
+      </div>
+      <div class="field inline">
+        <label for="categoria">Categoria *</label>
+        <select id="categoria" formControlName="categoria">
+          @for (c of categorias; track c.valor) {
+            <option [value]="c.valor">{{ c.rotulo }}</option>
+          }
+        </select>
+      </div>
+      <div class="field inline" style="min-width:110px">
+        <label for="quantidade">Quantidade *</label>
+        <input id="quantidade" type="number" min="1" step="1" formControlName="quantidade" />
+      </div>
+      <div class="field inline">
+        <label for="valorUnitario">Valor unitário (R$) *</label>
+        <input id="valorUnitario" type="number" min="0" step="0.01" formControlName="valorUnitario" placeholder="0,00" />
+      </div>
+      <div class="field inline">
+        <label for="situacao">Situação *</label>
+        <select id="situacao" formControlName="situacao">
+          @for (s of situacoes; track s.valor) {
+            <option [value]="s.valor">{{ s.rotulo }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:1rem">
+      <div class="field inline">
+        <label for="dataAquisicao">Data de aquisição</label>
+        <input id="dataAquisicao" type="date" formControlName="dataAquisicao" />
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="localizacao">Localização</label>
+        <input id="localizacao" formControlName="localizacao" placeholder="Ex.: Templo, secretaria, salão social" />
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="responsavel">Responsável</label>
+        <input id="responsavel" formControlName="responsavel" placeholder="Quem cuida do bem" />
+      </div>
+      <div class="field inline">
+        <label for="numeroPatrimonio">Nº patrimônio</label>
+        <input id="numeroPatrimonio" formControlName="numeroPatrimonio" placeholder="Etiqueta, se houver" />
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="observacao">Observação</label>
+        <input id="observacao" formControlName="observacao" placeholder="Opcional" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Cadastrar bem' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <div class="field" style="flex:1; min-width:200px">
+      <label for="busca">Buscar (descrição, local, responsável, nº)</label>
+      <input id="busca" [(ngModel)]="filtroBusca" (keyup.enter)="carregar()" placeholder="Digite e pressione Enter" />
+    </div>
+    <div class="field inline">
+      <label for="fCategoria">Categoria</label>
+      <select id="fCategoria" [(ngModel)]="filtroCategoria">
+        <option value="">Todas</option>
+        @for (c of categorias; track c.valor) {
+          <option [value]="c.valor">{{ c.rotulo }}</option>
+        }
+      </select>
+    </div>
+    <div class="field inline">
+      <label for="fSituacao">Situação</label>
+      <select id="fSituacao" [(ngModel)]="filtroSituacao">
+        <option value="">Todas</option>
+        @for (s of situacoes; track s.valor) {
+          <option [value]="s.valor">{{ s.rotulo }}</option>
+        }
+      </select>
+    </div>
+    <button type="button" (click)="carregar()">Filtrar</button>
+    <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
+            title="Baixa o PDF do patrimônio com os filtros selecionados, com o logotipo e o nome Assembleia de Deus PSV">
+      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+    </button>
+    <div class="spacer"></div>
+    <strong>{{ totalItens() }} item(ns) • {{ totalValor() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+  </div>
+
+  @if (bens().length === 0) {
+    <p class="muted">Nenhum bem encontrado.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Patrimônio</th><th>Categoria</th><th>Qtd.</th><th>Situação</th>
+          <th>Aquisição</th><th>Localização</th><th>Responsável</th><th class="valor">Valor total</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of bens(); track b.id) {
+          <tr>
+            <td>
+              {{ b.descricao }}
+              @if (b.numeroPatrimonio) { <span class="muted">(#{{ b.numeroPatrimonio }})</span> }
+            </td>
+            <td><span class="badge">{{ rotuloCategoria(b.categoria) }}</span></td>
+            <td>{{ b.quantidade }}</td>
+            <td>
+              <span class="badge"
+                    [class.badge-paga]="b.situacao === 'BOM'"
+                    [class.dinheiro]="b.situacao === 'REGULAR' || b.situacao === 'EM_MANUTENCAO'"
+                    [class.badge-nao-paga]="b.situacao === 'RUIM' || b.situacao === 'BAIXADO'">
+                {{ rotuloSituacao(b.situacao) }}
+              </span>
+            </td>
+            <td>{{ b.dataAquisicao ? (b.dataAquisicao | date:'dd/MM/yyyy') : '—' }}</td>
+            <td>{{ b.localizacao || '—' }}</td>
+            <td>{{ b.responsavel || '—' }}</td>
+            <td class="valor">{{ valorTotal(b) | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(b)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(b)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

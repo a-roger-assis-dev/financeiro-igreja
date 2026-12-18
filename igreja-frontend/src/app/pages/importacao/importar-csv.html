@@ -1,0 +1,70 @@
+@if (fechado()) {
+  <button type="button" class="btn-secondary" (click)="fechado.set(false)" style="margin-bottom:1rem">📥 Importar CSV</button>
+} @else {
+<div class="card">
+  <button type="button" class="btn-ocultar-card" (click)="fechar()" title="Fechar caixa de importação" aria-label="Fechar importação">✕</button>
+  <h2 style="margin-top:0">📥 Importar CSV (dízimos e ofertas)</h2>
+  <p class="muted" style="margin-top:0">
+    Formato: <code>nome,valor,formaPagamento,data,tipoRegistro,tipoOferta</code> · data <code>2026-12-01</code> ou <code>01/12/2026</code> ·
+    forma <code>PIX</code>/<code>DINHEIRO</code> · tipoRegistro <code>dizimo</code>/<code>oferta</code> ·
+    tipoOferta (só para ofertas): <code>MISSIONARIA</code>, <code>ESCOLA_BIBLICA_DOMINICAL</code>, <code>ASSISTENCIA_SOCIAL</code>, <code>USO_INTERNO_CONGREGACAO</code> ou <code>ALCADA</code>.<br />
+    Nome que ainda não é membro real renomeia o próximo “A cadastrar” (mantendo e-mail/CPF provisórios dele — complete o cadastro depois).
+  </p>
+  <input type="file" accept=".csv,text/csv" (change)="aoSelecionarArquivo($event)" />
+
+  @if (erroGeral()) {
+    <div class="alert alert-error" style="margin-top:1rem">{{ erroGeral() }}</div>
+  }
+  @if (resultado()) {
+    <div class="alert alert-success" style="margin-top:1rem">{{ resultado() }}</div>
+  }
+
+  @if (linhas().length > 0) {
+    <p style="margin-top:1rem">
+      <strong>Prévia:</strong> {{ totalDizimos }} dízimo(s) · {{ totalOfertas }} oferta(s) ·
+      {{ nomesNovos }} membro(s) novo(s) via placeholder
+      @if (temErros) {
+        · <span class="badge badge-nao-paga">corrija as linhas com erro para importar</span>
+      }
+    </p>
+    <table>
+      <thead>
+        <tr><th>Linha</th><th>Nome</th><th>Valor</th><th>Forma</th><th>Data</th><th>Registro</th><th>Destino</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        @for (l of linhas(); track l.numero) {
+          <tr>
+            <td>{{ l.numero }}</td>
+            <td>{{ l.nome || '—' }}</td>
+            <td class="valor">{{ l.erro ? '—' : (l.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR') }}</td>
+            <td>{{ l.erro ? '—' : l.formaPagamento }}</td>
+            <td>{{ l.erro ? '—' : (l.data | date:'dd/MM/yyyy') }}</td>
+            <td>{{ l.tipoRegistro === 'OFERTA' ? ('Oferta' + (l.tipoOferta ? ' · ' + l.tipoOferta : '')) : 'Dízimo' }}</td>
+            <td>
+              @if (l.erro) {
+                —
+              } @else if (l.renomearDe) {
+                Renomear “{{ l.renomearDe }}” → {{ l.nome }}
+              } @else {
+                Membro existente ({{ l.nome }})
+              }
+            </td>
+            <td>
+              @if (l.erro) {
+                <span class="badge badge-nao-paga">{{ l.erro }}</span>
+              } @else {
+                <span class="badge badge-paga">Ok</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div class="row" style="margin-top:1rem">
+      <button type="button" (click)="importar()" [disabled]="temErros || importando()">
+        {{ importando() ? 'Importando…' : 'Importar lançamentos' }}
+      </button>
+    </div>
+  }
+</div>
+}

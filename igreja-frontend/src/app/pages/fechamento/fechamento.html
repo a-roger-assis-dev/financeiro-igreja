@@ -1,0 +1,70 @@
+<h1>Fechamento do Mês</h1>
+<p class="muted">
+  Ao fechar um mês/ano, <strong>nada mais pode ser incluído, editado ou excluído</strong> nesse período
+  (dízimos, ofertas, despesas, recibos de pagamento e movimentações de reservas/investimentos).
+  Somente <strong>pastor ou tesoureiro</strong> podem fechar o mês — escolha na lista de membros.
+</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">Fechar competência</h2>
+  <form (ngSubmit)="fechar()">
+    <div class="row">
+      <div class="field inline">
+        <label for="competencia">Mês / ano *</label>
+        <input id="competencia" type="month" [(ngModel)]="competencia" name="competencia" />
+      </div>
+      <div class="field" style="flex:2; min-width:240px">
+        <label for="fechadoPor">Quem está fechando (pastor ou tesoureiro) *</label>
+        <select id="fechadoPor" [(ngModel)]="fechadoPor" name="fechadoPor">
+          <option value="">Selecione o pastor ou tesoureiro</option>
+          @for (m of elegiveis(); track m.id) {
+            <option [value]="m.nome">{{ m.nome }} · {{ rotuloCargo(m.cargo) }}</option>
+          }
+        </select>
+        @if (elegiveis().length === 0) {
+          <span class="muted">Nenhum membro identificado como pastor ou tesoureiro.</span>
+        }
+      </div>
+      <div class="field inline">
+        <button type="submit" [disabled]="fechando() || !fechadoPor || !!fechamentoSelecionado()"
+                title="Fecha o mês: trava todos os lançamentos do período">
+          {{ fechando() ? 'Fechando…' : '🔒 Fechar mês' }}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  @if (fechamentoSelecionado(); as fechamento) {
+    <div class="alert alert-success" style="margin-top:1rem; margin-bottom:0">
+      🔒 Mês {{ fechamento.mes | number:'2.0' }}/{{ fechamento.ano }} <strong>FECHADO</strong>
+      por {{ fechamento.fechadoPor }} em {{ fechamento.fechadoEm | date:'dd/MM/yyyy HH:mm:ss' }}.
+      Lançamentos desse período não podem ser incluídos, editados ou excluídos.
+    </div>
+  }
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Histórico de fechamentos</h2>
+
+  @if (fechamentos().length === 0) {
+    <p class="muted">Nenhum mês fechado ainda.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Competência</th><th>Fechado por</th><th>Data e hora do fechamento</th></tr>
+      </thead>
+      <tbody>
+        @for (f of fechamentos(); track f.id) {
+          <tr>
+            <td><span class="badge">🔒 {{ f.mes | number:'2.0' }}/{{ f.ano }}</span></td>
+            <td>{{ f.fechadoPor }}</td>
+            <td>{{ f.fechadoEm | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

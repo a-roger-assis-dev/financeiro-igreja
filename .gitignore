@@ -1,0 +1,60 @@
+# ===== READMEs e documentação com credenciais/dados internos =====
+[Rr][Ee][Aa][Dd][Mm][Ee]*
+**/[Rr][Ee][Aa][Dd][Mm][Ee]*
+LEIA-ME*
+**/LEIA-ME*
+docs/
+
+# ===== Instalação/deploy com senhas, backup e dados reais =====
+deploy/
+
+# ===== Dados sensíveis: dumps, backups, planilhas e comprovantes =====
+*.sql
+*.dump
+*.bak
+*.backup
+backups/
+backup/
+*.csv
+*.tar.gz
+*.zip
+uploads/
+**/uploads/
+**/comprovantes/
+
+# ===== Segredos e configurações locais =====
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+application-local.properties
+application-*.properties
+
+# ===== IDE / sistema =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+out.txt
+*.log
+*.pid
+
+# ===== Build / dependências =====
+target/
+**/target/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.angular/
+**/.angular/
+coverage/
+**/coverage/
+*.jar

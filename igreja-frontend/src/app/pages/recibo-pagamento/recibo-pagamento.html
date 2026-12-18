@@ -1,0 +1,100 @@
+<h1>RECIBO PAGAMENTO</h1>
+<p class="muted">
+  Recibo de reembolso da igreja — preencha os campos do modelo em papel e gere o PDF idêntico
+  (com o logo Assembleia de Deus) para imprimir e colher a assinatura.
+</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar recibo' : 'Novo recibo' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field inline">
+        <label for="valor">RECIBO - R$ (valor) *</label>
+        <input id="valor" type="number" min="0.01" step="0.01" formControlName="valor"
+               placeholder="0,00" (blur)="gerarExtenso()" />
+      </div>
+      <div class="field inline">
+        <label for="data">Data (Mauá, ___ de ___ de 20__) *</label>
+        <input id="data" type="date" formControlName="data" />
+      </div>
+      <div class="field" style="flex:2; min-width:240px">
+        <label for="nome">Nome *</label>
+        <input id="nome" formControlName="nome" placeholder="Nome de quem recebeu" />
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:1rem">
+      <div class="field" style="flex:3; min-width:320px">
+        <label for="valorExtenso">A quantia de (valor por extenso — somente leitura)</label>
+        <input id="valorExtenso" formControlName="valorExtenso" readonly
+               title="Valor por extenso somente leitura — gerado automaticamente a partir do valor"
+               placeholder="Gerado automaticamente pelo valor" />
+      </div>
+      <div class="field inline">
+        <button type="button" class="btn-secondary" (click)="gerarExtenso()">Gerar por extenso</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:1rem">
+      <div class="field" style="flex:1; min-width:320px">
+        <label for="referenteA">Referente a</label>
+        <textarea id="referenteA" formControlName="referenteA" rows="2"
+                  placeholder="Ex.: compra de material de limpeza / serviço prestado"></textarea>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:1rem">
+      <div class="field" style="flex:1; min-width:220px">
+        <label for="rg">RG</label>
+        <input id="rg" formControlName="rg" placeholder="Opcional" />
+      </div>
+      <div class="field" style="flex:1; min-width:220px">
+        <label for="cpf">CPF</label>
+        <input id="cpf" formControlName="cpf" placeholder="000.000.000-00 (opcional)" />
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Cadastrar recibo' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Recibos cadastrados</h2>
+
+  @if (recibos().length === 0) {
+    <p class="muted">Nenhum recibo cadastrado.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Data</th><th>Recebedor</th><th>Referente a</th><th class="valor">Valor</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        @for (r of recibos(); track r.id) {
+          <tr>
+            <td>{{ r.data | date:'dd/MM/yyyy' }}</td>
+            <td>{{ r.nome }}</td>
+            <td>{{ r.referenteA || '—' }}</td>
+            <td class="valor">{{ r.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm" (click)="baixarPdf(r)"
+                      [disabled]="gerandoPdfId() === r.id"
+                      title="Baixa o PDF idêntico ao recibo em papel, com o logo Assembleia de Deus">
+                {{ gerandoPdfId() === r.id ? 'Gerando PDF…' : '📄 PDF' }}
+              </button>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(r)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(r)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

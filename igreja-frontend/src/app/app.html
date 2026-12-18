@@ -1,0 +1,56 @@
+@if (telaLogin()) {
+  <router-outlet />
+} @else {
+<div class="app-shell">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="logoAssembleiaDeusMaua.jpeg" alt="Logotipo Assembleia de Deus Mauá" />
+        <div>
+          <strong>Igreja Ev.Assembléia de Deus PSV Mauá</strong>
+          <small>Controle Financeiro</small>
+          <small class="brand-pastor">Pastor: Marcos Barreto</small>
+          <small class="brand-pastor">Tesoureiro: Irmão Jorge</small>
+        </div>
+      </div>
+      <nav>
+        <a routerLink="/dashboard" routerLinkActive="ativo" (click)="aoClicarDashboard()">📊 Dashboard</a>
+        <a routerLink="/membros" routerLinkActive="ativo">👥 Membros</a>
+        <a routerLink="/dizimos" routerLinkActive="ativo">💒 Dízimos</a>
+        <a routerLink="/ofertas" routerLinkActive="ativo">🎁 Ofertas</a>
+        <a routerLink="/despesas" routerLinkActive="ativo">🧾 Despesas</a>
+        <a routerLink="/patrimonio" routerLinkActive="ativo">🏛️ Patrimônio</a>
+        <a routerLink="/reservas-investimentos" routerLinkActive="ativo">💰 Reservas e Investimentos</a>
+        <a routerLink="/planejamento" routerLinkActive="ativo">📋 Planejamento</a>
+      <a routerLink="/campanhas" routerLinkActive="ativo">🎯 Campanhas</a>
+      <a routerLink="/consulta-por-membro" routerLinkActive="ativo">🔎 Consulta Histórico Membro</a>
+      <a routerLink="/recibo-pagamento" routerLinkActive="ativo">🧾 RECIBO PAGAMENTO</a>
+      <a routerLink="/fechamento" routerLinkActive="ativo">🔒 Fechamento do Mês</a>
+      <a routerLink="/historico" routerLinkActive="ativo">🕵️ Auditoria</a>
+      <a routerLink="/trocar-senha" routerLinkActive="ativo">🔐 Trocar Senhas</a>
+      <button type="button" class="tema-toggle" (click)="alternarTema()"
+              [attr.title]="modoEscuro() ? 'Voltar ao modo claro' : 'Ativar o modo escuro'">
+        {{ modoEscuro() ? '☀️ Modo claro' : '🌙 Modo escuro' }}
+      </button>
+      </nav>
+      @if (usuario(); as u) {
+        <div class="sidebar-user">
+          <strong>{{ u.nome }}</strong>
+          <small>{{ rotuloCargo(u.cargo) }} · {{ u.email }}</small>
+          <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+        </div>
+      } @else {
+        <p class="sidebar-foot">Acesso restrito ao Pastor e ao Tesoureiro</p>
+      }
+    </aside>
+
+    <main class="conteudo">
+      <router-outlet />
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <span>Pastor: Marcos Barreto</span>
+  </footer>
+</div>
+}

@@ -1,0 +1,46 @@
+.login-fundo {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #dbeafe, #f3f5f7 60%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+}
+
+.login-logo {
+  height: 110px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-bottom: .75rem;
+}
+
+.login-card h1 { font-size: 1.15rem; }
+.login-card form { text-align: left; margin-top: 1rem; }
+.login-card .field { margin-bottom: .9rem; }
+
+.login-btn {
+  width: 100%;
+  padding: .7rem 1rem;
+  font-size: 1rem;
+}
+
+.login-links { margin-top: 1rem; }
+.login-links a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+.login-links a:hover { text-decoration: underline; }
+
+.login-aviso { font-size: .85rem; margin-top: .75rem; }
+
+:host-context([data-theme="dark"]) .login-fundo { background: linear-gradient(160deg, #12263f, #0b1220 60%); }
+:host-context([data-theme="dark"]) .login-card { background: #1e293b; border-color: #334155; }

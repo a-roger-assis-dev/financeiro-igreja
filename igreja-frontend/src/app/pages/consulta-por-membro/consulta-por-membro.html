@@ -1,0 +1,102 @@
+<h1>Consulta Histórico Membro</h1>
+<p class="muted">
+  Pesquise pelo nome e selecione o membro — ou marque <strong>“Todos os membros”</strong> — e filtre
+  o período (opcional): o histórico (dízimos, ofertas e despesas vinculadas) é gerado
+  <strong>somente em PDF</strong> — nenhum valor é exibido nesta tela.
+</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <form (ngSubmit)="buscar()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:260px">
+        <label for="nomeBusca">Nome do membro</label>
+        <input id="nomeBusca" [(ngModel)]="nomeBusca" name="nomeBusca"
+               placeholder="Digite parte do nome, ex.: Maria" autocomplete="off" />
+      </div>
+      <div class="field inline">
+        <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : '🔎 Buscar' }}</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="row" style="margin-top:1rem">
+    <div class="field inline">
+      <label for="fInicio">Período — de (máx. 30 dias)</label>
+      <input id="fInicio" type="date" [(ngModel)]="filtroInicio" name="filtroInicio"
+             [max]="filtroFim || undefined" />
+    </div>
+    <div class="field inline">
+      <label for="fFim">Até</label>
+      <input id="fFim" type="date" [(ngModel)]="filtroFim" name="filtroFim"
+             [max]="dataMaximaFim() || undefined" />
+    </div>
+    <div class="field inline">
+      <button type="button" class="btn-secondary" (click)="limparPeriodo()"
+              [disabled]="!filtroInicio && !filtroFim">Limpar período</button>
+    </div>
+    <div class="field inline">
+      <label style="font-weight:400; display:flex; gap:.4rem; align-items:center; padding-top:.45rem"
+             title="Gera o historico de todos os membros com movimentos no periodo selecionado">
+        <input type="checkbox" [(ngModel)]="todosMembros" name="todosMembros" style="width:auto" />
+        Todos os membros
+      </label>
+    </div>
+    <span class="muted" style="align-self:center">Filtro por período limitado a 30 dias; sem período = todo o histórico.</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Membro localizado</h2>
+
+  @if (buscou() && resultados().length === 0) {
+    <p class="muted">Nenhum membro encontrado para esse nome. Confira a grafia e tente novamente.</p>
+  } @else if (resultados().length === 0) {
+    <p class="muted">Faça a busca para listar os membros encontrados.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th></th><th>Identificação</th><th>Nome</th><th style="min-width:140px">Ação</th></tr>
+      </thead>
+      <tbody>
+        @for (m of resultados(); track m.id) {
+          <tr [class.selecionada]="selecionado()?.id === m.id">
+            <td>
+              <input type="radio" name="membroSelecionado" [checked]="selecionado()?.id === m.id"
+                     (change)="selecionar(m)" style="width:auto" />
+            </td>
+            <td><span class="badge">{{ rotuloCargo(m.cargo) }}</span></td>
+            <td>{{ m.nome }}</td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm" (click)="selecionar(m)">
+                {{ selecionado()?.id === m.id ? 'Selecionado' : 'Selecionar' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <div class="row" style="margin-top:1rem; align-items:center">
+    <button type="button" (click)="gerarPdf()" [disabled]="(!todosMembros && !selecionado()) || gerandoPdf()"
+            title="Baixa o PDF do histórico (dízimos, ofertas e despesas vinculadas) no período filtrado: do membro selecionado ou de todos os membros">
+      {{ gerandoPdf() ? 'Gerando PDF…' : (todosMembros ? '📄 Consulta Histórico — Todos os Membros' : '📄 Consulta Histórico Membro') }}
+    </button>
+    @if (todosMembros) {
+      <span class="muted">
+        PDF consolidado de <strong>todos os membros com movimentos</strong> no período selecionado
+        (resumo por membro + dízimos, ofertas e despesas).
+      </span>
+    } @else if (selecionado()) {
+      <span class="muted">
+        PDF de <strong>{{ rotuloCargo(selecionado()!.cargo) }} · {{ selecionado()!.nome }}</strong>:
+        histórico de dízimos, ofertas e despesas vinculadas a ele no período selecionado.
+      </span>
+    } @else {
+      <span class="muted">Selecione um membro para habilitar o PDF.</span>
+    }
+  </div>
+</div>

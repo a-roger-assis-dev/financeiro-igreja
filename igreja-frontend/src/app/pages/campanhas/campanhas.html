@@ -1,0 +1,114 @@
+<h1>Campanhas com Meta</h1>
+<p class="muted">Campanhas de arrecadação da igreja — acompanhe a meta, o arrecadado e o que falta. As ofertas são vinculadas na tela de Ofertas.</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="grid grid-4">
+  <div class="card">
+    <div class="stat-rotulo">Campanhas ativas</div>
+    <div class="stat-valor">{{ ativas() }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-rotulo">Total arrecadado</div>
+    <div class="stat-valor positivo">{{ totalArrecadado() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-rotulo">Metas somadas</div>
+    <div class="stat-valor">{{ totalMetas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar campanha' : 'Nova campanha' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="nome">Nome *</label>
+        <input id="nome" formControlName="nome" placeholder="Ex.: Construção do templo, Missões 2027" />
+        @if (campoInvalido('nome')) { <span class="campo-erro">Nome é obrigatório</span> }
+      </div>
+      <div class="field inline">
+        <label for="meta">Meta (R$) *</label>
+        <input id="meta" type="number" min="0.01" step="0.01" formControlName="meta" placeholder="0,00" />
+      </div>
+      <div class="field inline">
+        <label for="dataInicio">Início *</label>
+        <input id="dataInicio" type="date" formControlName="dataInicio" />
+      </div>
+      <div class="field inline">
+        <label for="dataFim">Fim *</label>
+        <input id="dataFim" type="date" formControlName="dataFim" />
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="descricao">Descrição</label>
+        <input id="descricao" formControlName="descricao" placeholder="Opcional" />
+      </div>
+      <div class="field" style="flex:1; min-width:160px">
+        <label for="observacao">Observação</label>
+        <input id="observacao" formControlName="observacao" placeholder="Opcional" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Criar campanha' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <h2 style="margin:0">Campanhas</h2>
+    <div class="spacer"></div>
+    <button type="button" (click)="baixarPdfTodas()" [disabled]="gerandoPdfTodas()"
+            title="Baixa o PDF com meta x arrecadado de todas as campanhas, com o logotipo e o nome Assembleia de Deus PSV">
+      {{ gerandoPdfTodas() ? 'Gerando PDF…' : '📄 Relatório PDF (todas)' }}
+    </button>
+  </div>
+
+  @if (campanhas().length === 0) {
+    <p class="muted">Nenhuma campanha cadastrada. Crie a primeira acima — depois vincule as ofertas recebidas para ela na tela de Ofertas.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Campanha</th><th>Período</th><th>Situação</th><th>Progresso</th><th class="valor">Meta</th><th class="valor">Arrecadado</th><th class="valor">Falta</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        @for (c of campanhas(); track c.id) {
+          <tr>
+            <td>
+              <strong>{{ c.nome }}</strong>
+              @if (c.descricao) { <div class="muted">{{ c.descricao }}</div> }
+            </td>
+            <td>{{ c.dataInicio | date:'dd/MM/yyyy' }} a {{ c.dataFim | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <span class="badge"
+                    [class.badge-paga]="c.status === 'ATIVA' || c.status === 'CONCLUIDA'"
+                    [class.dinheiro]="c.status === 'NAO_INICIADA'"
+                    [class.badge-nao-paga]="c.status === 'ENCERRADA'">
+                {{ rotuloStatus(c.status) }}
+              </span>
+            </td>
+            <td style="min-width:160px">
+              <div class="barra-trilha"><div class="barra" [style.width.%]="larguraProgresso(c)"></div></div>
+              <span class="muted">{{ c.percentual | number:'1.1-1' }}%</span>
+            </td>
+            <td class="valor">{{ c.meta | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td class="valor positivo">{{ c.totalArrecadado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td class="valor">{{ c.falta | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>
+              <button type="button" (click)="baixarPdfCampanha(c)" [disabled]="gerandoPdfCampanhaId() === c.id"
+                      title="Baixa o PDF desta campanha com as ofertas recebidas">
+                {{ gerandoPdfCampanhaId() === c.id ? 'Gerando…' : '📄 PDF' }}
+              </button>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(c)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(c)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

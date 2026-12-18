@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: igreja-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: igreja_db
+      MYSQL_USER: igreja
+      MYSQL_PASSWORD: igreja123
+    ports:
+      - "3307:3306"
+    volumes:
+      - igreja_mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      # Ping via TCP (127.0.0.1:3306): so passa quando o servidor final esta de pe
+      # (o ping por socket responderia ja no servidor temporario da inicializacao).
+      test: ["CMD-SHELL", "mysqladmin -h 127.0.0.1 -P 3306 ping -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: igreja-app
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/igreja_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
+      DB_USERNAME: igreja
+      DB_PASSWORD: igreja123
+    ports:
+      - "8080:8080"
+    volumes:
+      - igreja_comprovantes_data:/app/uploads/comprovantes
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  igreja_mysql_data:
+  igreja_comprovantes_data:

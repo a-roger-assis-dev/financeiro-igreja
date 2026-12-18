@@ -1,0 +1,135 @@
+<h1>Membros</h1>
+<p class="muted">Cadastro de membros da igreja (nome, e-mail, CPF, telefone, data de nascimento/aniversário, data de casamento e identificação no ministério).</p>
+
+@if (erro()) {
+  <div class="alert alert-error">{{ erro() }}</div>
+}
+@if (sucesso()) {
+  <div class="alert alert-success">{{ sucesso() }}</div>
+}
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar membro' : 'Novo membro' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="nome">Nome *</label>
+        <input id="nome" formControlName="nome" placeholder="Nome completo" />
+        @if (campoInvalido('nome')) { <span class="campo-erro">Nome é obrigatório</span> }
+      </div>
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" formControlName="email" placeholder="Desabilitado"
+               title="Campo E-mail desabilitado (cadastro e edição)" />
+        <span class="muted">Campo desabilitado</span>
+      </div>
+      <div class="field inline">
+        <label for="cpf">CPF</label>
+        <input id="cpf" formControlName="cpf" placeholder="Desabilitado"
+               title="Campo CPF desabilitado (cadastro e edição)" />
+        <span class="muted">Campo desabilitado</span>
+      </div>
+      <div class="field inline">
+        <label for="telefone">Telefone</label>
+        <input id="telefone" formControlName="telefone" placeholder="Desabilitado"
+               title="Campo Telefone desabilitado (cadastro e edição)" />
+        <span class="muted">Campo desabilitado</span>
+      </div>
+      <div class="field inline">
+        <label for="dataNascimento">Data de nascimento / aniversário *</label>
+        <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+        @if (campoInvalido('dataNascimento')) { <span class="campo-erro">Data de nascimento é obrigatória</span> }
+      </div>
+      <div class="field inline">
+        <label for="dataCasamento">Data de casamento</label>
+        <input id="dataCasamento" type="date" formControlName="dataCasamento" />
+      </div>
+      <div class="field inline">
+        <label for="cargo">Ident. no Ministério *</label>
+        <select id="cargo" formControlName="cargo">
+          @for (c of cargos; track c.valor) {
+            <option [value]="c.valor">{{ c.rotulo }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Cadastrar membro' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <div class="field" style="flex:1; min-width:220px">
+      <label for="busca">Buscar por nome, e-mail ou CPF</label>
+      <input id="busca" [(ngModel)]="buscando" (keyup.enter)="buscar()" placeholder="Digite e pressione Enter" />
+    </div>
+    <button type="button" (click)="buscar()">Buscar</button>
+    <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
+            title="Baixa o PDF com a relação de membros, com o logotipo e o nome Assembleia de Deus PSV">
+      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF de Membros' }}
+    </button>
+  </div>
+
+  @if (membros().length === 0) {
+    <p class="muted">Nenhum membro encontrado.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>Ident. no Ministério</th><th>E-mail</th><th>CPF</th><th>Telefone</th><th>Aniversário</th><th>Casamento</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        @for (m of membros(); track m.id) {
+          <tr>
+            <td>{{ m.nome }}</td>
+            <td><span class="badge">{{ rotuloCargo(m.cargo) }}</span></td>
+            <td>{{ m.email }}</td>
+            <td>{{ m.cpf }}</td>
+            <td>{{ m.telefone }}</td>
+            <td>
+              @if (m.dataNascimento) {
+                🎂 {{ m.dataNascimento | date:'dd/MM/yyyy' }}
+                @if (idadeAnos(m.dataNascimento) !== null) {
+                  <span class="muted">({{ idadeAnos(m.dataNascimento) }} anos)</span>
+                }
+                @if (aniversarioEsteMes(m.dataNascimento)) {
+                  <span class="badge pix">este mês</span>
+                }
+              } @else {
+                <span class="muted">— não informado —</span>
+              }
+            </td>
+            <td>
+              @if (m.dataCasamento) {
+                💍 {{ m.dataCasamento | date:'dd/MM/yyyy' }}
+                @if (aniversarioEsteMes(m.dataCasamento)) {
+                  <span class="badge pix">este mês</span>
+                }
+              } @else {
+                <span class="muted">— não informado —</span>
+              }
+            </td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(m)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(m)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="row" style="margin-top:1rem; align-items:center">
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"
+              [disabled]="paginaAtual() === 0">← Anterior</button>
+      <span class="muted">
+        Página {{ paginaAtual() + 1 }} de {{ totalPaginas() || 1 }} • {{ totalElementos() }} membro(s) • {{ tamanhoPagina }} por página
+      </span>
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() + 1)"
+              [disabled]="totalPaginas() === 0 || paginaAtual() >= totalPaginas() - 1">Próxima →</button>
+    </div>
+  }
+</div>

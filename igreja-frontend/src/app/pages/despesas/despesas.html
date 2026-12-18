@@ -1,0 +1,239 @@
+<h1>Despesas</h1>
+<p class="muted">Saídas da igreja — pagamento em PIX ou dinheiro.</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoId() ? 'Editar despesa' : 'Nova despesa' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="row">
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="descricao">Descrição *</label>
+        <input id="descricao" formControlName="descricao" placeholder="Ex.: Conta de energia do mês" />
+        @if (form.controls.descricao.invalid && form.controls.descricao.touched) {
+          <span class="campo-erro">Informe a descrição da despesa.</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="categoria">Categoria *</label>
+        <select id="categoria" formControlName="categoria">
+          @for (c of categorias; track c.valor) {
+            <option [value]="c.valor">{{ c.rotulo }}</option>
+          }
+        </select>
+        @if (form.controls.categoria.invalid && form.controls.categoria.touched) {
+          <span class="campo-erro">Selecione a categoria.</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="valor">Valor (R$) *</label>
+        <input id="valor" type="number" min="0.01" step="0.01" formControlName="valor" placeholder="0,00" />
+        @if (form.controls.valor.invalid && form.controls.valor.touched) {
+          <span class="campo-erro">Informe o valor (mínimo R$ 0,01).</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="formaPagamento">Forma de pagamento *</label>
+        <select id="formaPagamento" formControlName="formaPagamento">
+          @for (f of formas; track f.valor) {
+            <option [value]="f.valor">{{ f.rotulo }}</option>
+          }
+        </select>
+        @if (form.controls.formaPagamento.invalid && form.controls.formaPagamento.touched) {
+          <span class="campo-erro">Selecione a forma de pagamento.</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="data">Data *</label>
+        <input id="data" type="date" formControlName="data" />
+        @if (form.controls.data.invalid && form.controls.data.touched) {
+          <span class="campo-erro">Informe a data.</span>
+        }
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="observacao">Observação</label>
+        <input id="observacao" formControlName="observacao" placeholder="Opcional" />
+      </div>
+      <div class="field inline">
+        <label for="membroId">Membro vinculado</label>
+        <select id="membroId" formControlName="membroId" title="Opcional — vincule a despesa a um membro quando aplicável">
+          <option value="">Nenhum membro</option>
+          @for (m of membros(); track m.id) {
+            <option [value]="m.id">{{ m.nome }} · {{ cargoDoMembroId(m.id) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field inline">
+        <label for="buscaRecibo">Recibo de pagamento — buscar por nome</label>
+        <input id="buscaRecibo" type="search" [(ngModel)]="buscaRecibo" name="buscaRecibo"
+               [ngModelOptions]="{ standalone: true }"
+               placeholder="Digite parte do nome do recebedor…" autocomplete="off"
+               style="margin-bottom:.4rem" />
+        <select id="reciboId" formControlName="reciboId" (change)="aoSelecionarRecibo()"
+                title="Opcional — associe um recibo de pagamento (módulo RECIBO PAGAMENTO) a esta despesa">
+          <option value="">Nenhum recibo</option>
+          @for (r of recibosFiltrados(); track r.id) {
+            <option [value]="r.id">{{ rotuloRecibo(r) }}</option>
+          }
+        </select>
+        @if (buscaRecibo.trim() && recibosFiltrados().length === 0) {
+          <span class="muted">Nenhum recibo encontrado para “{{ buscaRecibo }}”.</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="tipoOfertaUtilizada">Oferta utilizada para Pagto</label>
+        <select id="tipoOfertaUtilizada" formControlName="tipoOfertaUtilizada" title="Opcional — de qual tipo de oferta saiu o pagamento desta despesa">
+          <option value="">Não informado</option>
+          @for (t of tiposOferta; track t.valor) {
+            <option [value]="t.valor">{{ t.rotulo }}</option>
+          }
+        </select>
+      </div>
+      <div class="field inline">
+        <label for="dataVencimento">Data de vencimento *</label>
+        <input id="dataVencimento" type="date" formControlName="dataVencimento" />
+        @if (form.controls.dataVencimento.invalid && form.controls.dataVencimento.touched) {
+          <span class="campo-erro">Informe a data de vencimento.</span>
+        }
+      </div>
+      <div class="field inline">
+        <label for="paga">Situação</label>
+        <label style="font-weight:400; display:flex; gap:.4rem; align-items:center; padding-top:.45rem">
+          <input id="paga" type="checkbox" formControlName="paga" style="width:auto" />
+          Já foi paga
+        </label>
+      </div>
+      @if (form.controls.paga.value) {
+        <div class="field inline">
+          <label for="dataPagamento">Data do pagamento</label>
+          <input id="dataPagamento" type="date" formControlName="dataPagamento" />
+        </div>
+      }
+    </div>
+    <div class="row" style="margin-top:1rem">
+      <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Lançar despesa' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:1rem">
+    <div class="field inline">
+      <label for="fInicio">Início</label>
+      <input id="fInicio" type="date" [(ngModel)]="filtroInicio" />
+    </div>
+    <div class="field inline">
+      <label for="fFim">Fim</label>
+      <input id="fFim" type="date" [(ngModel)]="filtroFim" />
+    </div>
+    <div class="field inline">
+      <label for="fCategoria">Categoria</label>
+      <select id="fCategoria" [(ngModel)]="filtroCategoria">
+        <option value="">Todas</option>
+        @for (c of categorias; track c.valor) {
+          <option [value]="c.valor">{{ c.rotulo }}</option>
+        }
+      </select>
+    </div>
+    <div class="field inline">
+      <label for="fPaga">Situação</label>
+      <select id="fPaga" [(ngModel)]="filtroPaga">
+        <option value="">Todas</option>
+        <option value="true">Pagas</option>
+        <option value="false">Não pagas</option>
+      </select>
+    </div>
+    <div class="field inline">
+      <label for="fFormaPagamento">Moeda / Forma</label>
+      <select id="fFormaPagamento" [(ngModel)]="filtroFormaPagamento">
+        <option value="">Todas</option>
+        <option value="PIX">PIX</option>
+        <option value="DINHEIRO">Dinheiro</option>
+      </select>
+    </div>
+    <button type="button" (click)="filtrar()">Filtrar</button>
+    <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
+            title="Baixa o PDF de despesas no período selecionado, com o logotipo e o nome Assembleia de Deus PSV">
+      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+    </button>
+    <div class="spacer"></div>
+    <strong>Total: {{ total() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+  </div>
+
+  @if (despesas().length === 0) {
+    <p class="muted">Nenhuma despesa encontrada.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th>Vencimento</th><th>Situação</th><th>Membro vinculado</th><th>Recibo</th><th>Oferta utilizada para Pagto</th><th>Observação</th><th class="valor">Valor</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        @for (d of despesas(); track d.id) {
+          <tr>
+            <td>{{ d.data | date:'dd/MM/yyyy' }}</td>
+            <td>{{ d.descricao }}</td>
+            <td><span class="badge">{{ rotuloCategoria(d.categoria) }}</span></td>
+            <td><span class="badge" [class.pix]="d.formaPagamento === 'PIX'" [class.dinheiro]="d.formaPagamento === 'DINHEIRO'">{{ rotuloForma(d.formaPagamento) }}</span></td>
+            <td>{{ d.dataVencimento ? (d.dataVencimento | date:'dd/MM/yyyy') : '—' }}</td>
+            <td>
+              @if (d.paga) {
+                <span class="badge badge-paga">Paga{{ d.dataPagamento ? ' em ' + (d.dataPagamento | date:'dd/MM/yyyy') : '' }}</span>
+              } @else {
+                <span class="badge badge-nao-paga">Não paga</span>
+              }
+            </td>
+            <td>
+              @if (cargoDoMembroId(d.membroId); as cargo) {
+                <span class="badge">{{ cargo }}</span>
+              }
+              {{ nomeDoMembroId(d.membroId) }}
+            </td>
+            <td>
+              @if (d.reciboId) {
+                @if (reciboDaDespesa(d); as recibo) {
+                  <span class="badge">🧾 {{ rotuloRecibo(recibo) }}</span>
+                } @else {
+                  <span class="badge">🧾 Recibo #{{ d.reciboId }}</span>
+                }
+                <button type="button" class="btn-secondary btn-sm" (click)="baixarPdfRecibo(d)"
+                        [disabled]="gerandoPdfReciboId() === d.reciboId"
+                        title="Baixa o PDF do recibo de pagamento vinculado a esta despesa">
+                  {{ gerandoPdfReciboId() === d.reciboId ? 'Gerando…' : '📄 PDF' }}
+                </button>
+              } @else {
+                —
+              }
+            </td>
+            <td>
+              @if (d.tipoOfertaUtilizada) {
+                <span class="badge">🎁 {{ rotuloTipoOfertaUtilizada(d.tipoOfertaUtilizada) }}</span>
+              } @else {
+                —
+              }
+            </td>
+            <td>{{ d.observacao || '—' }}</td>
+            <td class="valor">{{ d.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm" (click)="editar(d)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluir(d)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="row" style="margin-top:1rem; align-items:center">
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"
+              [disabled]="paginaAtual() === 0">← Anterior</button>
+      <span class="muted">
+        Página {{ paginaAtual() + 1 }} de {{ totalPaginas() || 1 }} • {{ totalElementos() }} despesa(s) • {{ tamanhoPagina }} por página
+      </span>
+      <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() + 1)"
+              [disabled]="totalPaginas() === 0 || paginaAtual() >= totalPaginas() - 1">Próxima →</button>
+    </div>
+  }
+</div>

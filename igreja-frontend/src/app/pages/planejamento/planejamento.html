@@ -1,0 +1,194 @@
+<h1>Planejamento Orçamentário</h1>
+<p class="muted">Metas anuais de receitas e despesas da igreja, com o realizado calculado dos lançamentos reais do ano.</p>
+
+@if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+@if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
+
+<div class="card">
+  <h2 style="margin-top:0">{{ editandoPlanejamentoId() ? 'Editar planejamento' : 'Novo planejamento' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="salvarPlanejamento()">
+    <div class="row">
+      <div class="field inline" style="min-width:120px">
+        <label for="ano">Ano *</label>
+        <input id="ano" type="number" min="2000" max="2100" step="1" formControlName="ano" />
+        @if (campoInvalido(form, 'ano')) { <span class="campo-erro">Ano inválido</span> }
+      </div>
+      <div class="field" style="flex:2; min-width:220px">
+        <label for="nome">Nome *</label>
+        <input id="nome" formControlName="nome" placeholder="Ex.: Orçamento 2027" />
+        @if (campoInvalido(form, 'nome')) { <span class="campo-erro">Nome é obrigatório</span> }
+      </div>
+      <div class="field" style="flex:1; min-width:180px">
+        <label for="observacaoPlanejamento">Observação</label>
+        <input id="observacaoPlanejamento" formControlName="observacao" placeholder="Opcional" />
+      </div>
+      <button type="submit">{{ editandoPlanejamentoId() ? 'Salvar alterações' : 'Criar planejamento' }}</button>
+      @if (editandoPlanejamentoId()) {
+        <button type="button" class="btn-secondary" (click)="cancelarPlanejamento()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+
+  @if (planejamentos().length > 0) {
+    <h2>Planejamentos</h2>
+    <table>
+      <thead><tr><th>Ano</th><th>Nome</th><th>Observação</th><th>Ações</th></tr></thead>
+      <tbody>
+        @for (p of planejamentos(); track p.id) {
+          <tr [style.font-weight]="selecionado()?.id === p.id ? '700' : '400'">
+            <td>{{ p.ano }}</td>
+            <td>
+              {{ p.nome }}
+              @if (selecionado()?.id === p.id) { <span class="badge badge-paga">selecionado</span> }
+            </td>
+            <td>{{ p.observacao || '—' }}</td>
+            <td>
+              <button type="button" class="btn-sm" (click)="selecionar(p)">Selecionar</button>
+              <button type="button" class="btn-secondary btn-sm" (click)="editarPlanejamento(p)">Editar</button>
+              <button type="button" class="btn-danger btn-sm" (click)="excluirPlanejamento(p)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+@if (selecionado(); as planejamento) {
+  <div class="grid grid-4">
+    <div class="card">
+      <div class="stat-rotulo">Receitas previstas</div>
+      <div class="stat-valor">{{ previstoReceitas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+      <span class="muted">realizado {{ realizadoReceitas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+        ({{ percentual(previstoReceitas(), realizadoReceitas()) | number:'1.0-0' }}%)</span>
+    </div>
+    <div class="card">
+      <div class="stat-rotulo">Despesas previstas</div>
+      <div class="stat-valor">{{ previstoDespesas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+      <span class="muted">realizado {{ realizadoDespesas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+        ({{ percentual(previstoDespesas(), realizadoDespesas()) | number:'1.0-0' }}%)</span>
+    </div>
+    <div class="card">
+      <div class="stat-rotulo">Saldo previsto</div>
+      <div class="stat-valor" [class.positivo]="saldoPrevisto() >= 0" [class.negativo]="saldoPrevisto() < 0">
+        {{ saldoPrevisto() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+      </div>
+    </div>
+    <div class="card">
+      <div class="stat-rotulo">Saldo realizado</div>
+      <div class="stat-valor" [class.positivo]="saldoRealizado() >= 0" [class.negativo]="saldoRealizado() < 0">
+        {{ saldoRealizado() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">Itens — {{ planejamento.nome }} ({{ planejamento.ano }})</h2>
+      <div class="spacer"></div>
+      <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
+              title="Baixa o PDF do planejamento (previsto x realizado), com o logotipo e o nome Assembleia de Deus PSV">
+        {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+      </button>
+    </div>
+
+    <form [formGroup]="itemForm" (ngSubmit)="salvarItem()" style="margin-top:1rem">
+      <div class="row">
+        <div class="field inline">
+          <label for="itemTipo">Tipo *</label>
+          <select id="itemTipo" formControlName="tipo">
+            @for (t of tipos; track t.valor) {
+              <option [value]="t.valor">{{ t.rotulo }}</option>
+            }
+          </select>
+        </div>
+        @if (itemForm.controls.tipo.value === 'RECEITA') {
+          <div class="field inline">
+            <label for="categoriaReceita">Categoria (receita) *</label>
+            <select id="categoriaReceita" formControlName="categoriaReceita">
+              @for (c of categoriasReceita; track c.valor) {
+                <option [value]="c.valor">{{ c.rotulo }}</option>
+              }
+            </select>
+          </div>
+        } @else {
+          <div class="field inline">
+            <label for="categoriaDespesaItem">Categoria (despesa) *</label>
+            <select id="categoriaDespesaItem" formControlName="categoriaDespesa">
+              @for (c of categoriasDespesa; track c.valor) {
+                <option [value]="c.valor">{{ c.rotulo }}</option>
+              }
+            </select>
+          </div>
+        }
+        <div class="field" style="flex:2; min-width:200px">
+          <label for="itemDescricao">Descrição *</label>
+          <input id="itemDescricao" formControlName="descricao" placeholder="Ex.: Dízimos dos membros, Conta de energia" />
+          @if (campoInvalido(itemForm, 'descricao')) { <span class="campo-erro">Descrição é obrigatória</span> }
+        </div>
+        <div class="field inline">
+          <label for="valorPrevisto">Previsto no ano (R$) *</label>
+          <input id="valorPrevisto" type="number" min="0" step="0.01" formControlName="valorPrevisto" placeholder="0,00" />
+        </div>
+        <div class="field inline">
+          <label for="valorRealizadoInformado">Realizado manual (opcional)</label>
+          <input id="valorRealizadoInformado" type="number" min="0" step="0.01" formControlName="valorRealizadoInformado" placeholder="Se não informar, calcula dos lançamentos" />
+        </div>
+        <div class="field" style="flex:1; min-width:160px">
+          <label for="itemObservacao">Observação</label>
+          <input id="itemObservacao" formControlName="observacao" placeholder="Opcional" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:1rem">
+        <button type="submit">{{ editandoItemId() ? 'Salvar item' : 'Adicionar item' }}</button>
+        @if (editandoItemId()) {
+          <button type="button" class="btn-secondary" (click)="cancelarItem()">Cancelar edição</button>
+        }
+        <span class="muted">Sem valor manual, o realizado é a soma dos dízimos/ofertas/despesas reais de {{ planejamento.ano }} na categoria.</span>
+      </div>
+    </form>
+
+    @if (itens().length === 0) {
+      <p class="muted" style="margin-top:1rem">Nenhum item neste planejamento.</p>
+    } @else {
+      <table style="margin-top:1rem">
+        <thead>
+          <tr><th>Item</th><th>Tipo</th><th class="valor">Previsto</th><th class="valor">Realizado</th><th>Execução</th><th class="valor">Saldo</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+          @for (item of itens(); track item.id) {
+            <tr>
+              <td>
+                {{ item.descricao }}
+                <span class="muted">({{ rotuloCategoria(item) }})</span>
+                @if (item.valorRealizadoInformado !== null && item.valorRealizadoInformado !== undefined) {
+                  <span class="badge" title="Realizado informado manualmente">manual</span>
+                }
+              </td>
+              <td>
+                <span class="badge" [class.pix]="item.tipo === 'RECEITA'" [class.dinheiro]="item.tipo === 'DESPESA'">
+                  {{ item.tipo === 'RECEITA' ? 'Receita' : 'Despesa' }}
+                </span>
+              </td>
+              <td class="valor">{{ item.valorPrevisto | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+              <td class="valor">{{ item.valorRealizado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+              <td style="min-width:150px">
+                <div class="barra-trilha"><div class="barra" [style.width.%]="larguraExecucao(item)"></div></div>
+                <span class="muted">{{ item.percentualExecucao | number:'1.1-1' }}%</span>
+              </td>
+              <td class="valor" [class.positivo]="item.saldo >= 0" [class.negativo]="item.saldo < 0">
+                {{ item.saldo | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+              </td>
+              <td>
+                <button type="button" class="btn-secondary btn-sm" (click)="editarItem(item)">Editar</button>
+                <button type="button" class="btn-danger btn-sm" (click)="excluirItem(item)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+} @else {
+  <div class="card"><p class="muted">Crie um planejamento acima e selecione-o para adicionar os itens.</p></div>
+}
