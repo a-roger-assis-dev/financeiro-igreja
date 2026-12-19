@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MembroService } from '../../core/membro.service';
 import { RelatorioService } from '../../core/relatorio.service';
+import { ConfiguracaoService } from '../../core/configuracao.service';
 import {
   CARGOS_MEMBRO,
   CargoMembro,
@@ -19,8 +20,11 @@ import {
 export class MembrosComponent implements OnInit {
   private readonly service = inject(MembroService);
   private readonly relatorioService = inject(RelatorioService);
+  private readonly configuracaoService = inject(ConfiguracaoService);
   private readonly fb = inject(FormBuilder);
 
+  /** Configuração global: exibe ou oculta todos os aniversários no dashboard. */
+  exibirAniversariosDashboard = signal(true);
   gerandoPdf = signal(false);
   membros = signal<Membro[]>([]);
   /** Paginação: 10 membros por página (pagina 0-based, como na API). */
@@ -37,17 +41,37 @@ export class MembrosComponent implements OnInit {
   rotuloCargo = rotuloCargoMembro;
 
   readonly form = this.fb.nonNullable.group({
-    nome: ['', Validators.required],
+    nome: ['', [Validators.required, Validators.pattern(/^\s*\S+(?:\s+\S+)+\s*$/)]],
     email: [{ value: '', disabled: true }], // sempre desabilitado (cadastro e edição)
     cpf: [{ value: '', disabled: true }], // sempre desabilitado (cadastro e edição)
     telefone: [{ value: '', disabled: true }], // sempre desabilitado (cadastro e edição)
-    dataNascimento: ['', Validators.required],
+    dataNascimento: [''], // opcional: aniversário pode não ser informado
     dataCasamento: [''], // opcional: membro pode não ser casado
     cargo: ['MEMBRO' as CargoMembro, Validators.required],
   });
 
   ngOnInit(): void {
     this.carregar();
+    this.carregarConfiguracaoAniversarios();
+  }
+
+  carregarConfiguracaoAniversarios(): void {
+    this.configuracaoService.obterAniversariosDashboard().subscribe({
+      next: (cfg) => this.exibirAniversariosDashboard.set(cfg.exibirAniversariosDashboard),
+      error: () => this.exibirAniversariosDashboard.set(true),
+    });
+  }
+
+  alternarExibicaoAniversarios(valor: boolean): void {
+    this.erro.set('');
+    this.exibirAniversariosDashboard.set(valor);
+    this.configuracaoService.atualizarAniversariosDashboard(valor).subscribe({
+      next: (cfg) => this.exibirAniversariosDashboard.set(cfg.exibirAniversariosDashboard),
+      error: (err) => {
+        this.exibirAniversariosDashboard.set(!valor);
+        this.erro.set(mensagemErro(err));
+      },
+    });
   }
 
   carregar(pagina: number = this.paginaAtual()): void {
@@ -84,7 +108,11 @@ export class MembrosComponent implements OnInit {
     this.erro.set('');
     this.sucesso.set('');
     const bruto = this.form.getRawValue();
-    const dados = { ...bruto, dataCasamento: bruto.dataCasamento || null };
+    const dados = {
+      ...bruto,
+      dataNascimento: bruto.dataNascimento || null,
+      dataCasamento: bruto.dataCasamento || null,
+    };
     const id = this.editandoId();
     const operacao = id ? this.service.atualizar(id, dados) : this.service.cadastrar(dados);
     operacao.subscribe({

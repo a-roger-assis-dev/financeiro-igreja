@@ -215,7 +215,14 @@
                 —
               }
             </td>
-            <td>{{ d.observacao || '—' }}</td>
+            <td>
+              @if (estaVencida(d)) {
+                <span class="texto-vencida">VENCIDA</span>
+                @if (d.observacao) { <span> — {{ d.observacao }}</span> }
+              } @else {
+                {{ d.observacao || '—' }}
+              }
+            </td>
             <td class="valor">{{ d.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
             <td>
               <button type="button" class="btn-secondary btn-sm" (click)="editar(d)">Editar</button>

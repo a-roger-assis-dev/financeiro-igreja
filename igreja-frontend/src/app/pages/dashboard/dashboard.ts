@@ -8,6 +8,7 @@ import { ReservaInvestimentoService } from '../../core/reserva-investimento.serv
 import { PlanejamentoService } from '../../core/planejamento.service';
 import { CampanhaService } from '../../core/campanha.service';
 import { MembroService } from '../../core/membro.service';
+import { ConfiguracaoService } from '../../core/configuracao.service';
 import { DashboardCardsService } from '../../core/dashboard-cards.service';
 import { DolarHoje, IndicadoresService } from '../../core/indicadores.service';
 import { RelatorioService } from '../../core/relatorio.service';
@@ -20,7 +21,6 @@ import {
   TipoOferta,
   TIPOS_OFERTA,
   mensagemErro,
-  RESPONSAVEIS_OFERTA_LISTA,
   rotuloCargoMembro,
   rotuloCategoriaDespesa,
   rotuloFormaPagamento,
@@ -50,11 +50,14 @@ export class DashboardComponent implements OnInit {
   private readonly campanhaService = inject(CampanhaService);
   private readonly indicadoresService = inject(IndicadoresService);
   private readonly membroService = inject(MembroService);
+  private readonly configuracaoService = inject(ConfiguracaoService);
   readonly cardsService = inject(DashboardCardsService);
   private readonly relatorioService = inject(RelatorioService);
 
   aniversariantesMes = signal<Membro[]>([]);
   casamentosMes = signal<Membro[]>([]);
+  /** Configuração global: exibe todos os aniversários ou nenhum. */
+  exibirAniversariosDashboard = signal(true);
   membrosPararamDeContribuir = signal<MembroParouDeContribuir[]>([]);
 
   dolarHoje = signal<DolarHoje | null>(null);
@@ -81,7 +84,6 @@ export class DashboardComponent implements OnInit {
   fim = '';
 
   readonly tipos = TIPOS_OFERTA;
-  readonly responsaveisOfertas = RESPONSAVEIS_OFERTA_LISTA;
   rotuloTipo = rotuloTipoOferta;
   rotuloForma = rotuloFormaPagamento;
   rotuloCategoria = rotuloCategoriaDespesa;
@@ -172,10 +174,29 @@ export class DashboardComponent implements OnInit {
   }
 
   /**
-   * Aniversariantes do mês corrente (membros reais, sem os placeholders
+   * Carrega a configuração global e, se os aniversários estiverem habilitados,
+   * busca os aniversariantes do mês corrente (membros reais, sem os placeholders
    * "A cadastrar"), ordenados pelo dia do mês.
    */
   carregarAniversariantes(): void {
+    this.configuracaoService.obterAniversariosDashboard().subscribe({
+      next: (cfg) => {
+        this.exibirAniversariosDashboard.set(cfg.exibirAniversariosDashboard);
+        if (!cfg.exibirAniversariosDashboard) {
+          this.aniversariantesMes.set([]);
+          this.casamentosMes.set([]);
+        } else {
+          this.carregarAniversariantesDoMes();
+        }
+      },
+      error: () => {
+        this.exibirAniversariosDashboard.set(true);
+        this.carregarAniversariantesDoMes();
+      },
+    });
+  }
+
+  carregarAniversariantesDoMes(): void {
     const mesAtual = new Date().getMonth() + 1;
     this.membroService.listar().subscribe({
       next: (lista) => {
@@ -199,6 +220,31 @@ export class DashboardComponent implements OnInit {
       error: () => {
         this.aniversariantesMes.set([]);
         this.casamentosMes.set([]);
+      },
+    });
+  }
+
+  /** Salva a configuração global: todos os aniversários aparecem ou nenhum aparece. */
+  alternarExibicaoAniversarios(valor: boolean): void {
+    this.exibirAniversariosDashboard.set(valor);
+    if (!valor) {
+      this.aniversariantesMes.set([]);
+      this.casamentosMes.set([]);
+    }
+    this.configuracaoService.atualizarAniversariosDashboard(valor).subscribe({
+      next: (cfg) => {
+        this.exibirAniversariosDashboard.set(cfg.exibirAniversariosDashboard);
+        if (cfg.exibirAniversariosDashboard) {
+          this.carregarAniversariantesDoMes();
+        } else {
+          this.aniversariantesMes.set([]);
+          this.casamentosMes.set([]);
+        }
+      },
+      error: (err) => {
+        this.exibirAniversariosDashboard.set(!valor);
+        this.erro.set(mensagemErro(err));
+        if (!valor) this.carregarAniversariantesDoMes();
       },
     });
   }

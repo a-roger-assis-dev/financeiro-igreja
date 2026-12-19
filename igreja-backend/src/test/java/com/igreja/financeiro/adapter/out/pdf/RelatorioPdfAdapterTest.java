@@ -94,6 +94,38 @@ class RelatorioPdfAdapterTest {
         assertTrue(pdf.length > 5000, "PDF deve conter a logo e as tabelas de despesas");
         assertEquals("%PDF", new String(pdf, 0, 4));
     }
+
+    @Test
+    void relatorioDespesasDestacaVencidaSomenteQuandoNaoPagaEVencida() throws Exception {
+        var vencida = new DetalheDespesa(LocalDate.now().minusDays(10), "Conta de água",
+                CategoriaDespesa.AGUA, FormaPagamento.PIX, new BigDecimal("80.00"), "Referente a novembro",
+                LocalDate.now().minusDays(3), false, null, null, null);
+        var paga = new DetalheDespesa(LocalDate.now().minusDays(20), "Internet",
+                CategoriaDespesa.OUTRAS, FormaPagamento.PIX, new BigDecimal("120.00"), null,
+                LocalDate.now().minusDays(15), true, LocalDate.now().minusDays(15), null, null);
+
+        byte[] pdf = new RelatorioPdfAdapter().gerarRelatorioDespesas(List.of(vencida, paga),
+                LocalDate.now().minusMonths(1), LocalDate.now(), Boolean.FALSE);
+
+        var reader = new com.lowagie.text.pdf.PdfReader(pdf);
+        String texto = new com.lowagie.text.pdf.parser.PdfTextExtractor(reader).getTextFromPage(1);
+        reader.close();
+
+        assertTrue(texto.contains("VENCIDA"), "Conta não paga e vencida deve destacar VENCIDA na observação");
+        assertEquals(1, contarOcorrencias(texto, "VENCIDA"),
+                "Conta paga (mesmo com vencimento no passado) não recebe o destaque");
+    }
+
+    private static int contarOcorrencias(String texto, String alvo) {
+        int total = 0;
+        int indice = texto.indexOf(alvo);
+        while (indice >= 0) {
+            total++;
+            indice = texto.indexOf(alvo, indice + alvo.length());
+        }
+        return total;
+    }
+
     @Test
     void geraPdfSomenteDizimosComLogo() {
         RelatorioMembro linha = new RelatorioMembro(1L, "Maria Oliveira");

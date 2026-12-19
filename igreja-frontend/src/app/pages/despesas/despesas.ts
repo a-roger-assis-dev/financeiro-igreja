@@ -160,6 +160,12 @@ export class DespesasComponent implements OnInit {
     return m ? rotuloCargoMembro(m.cargo) : null;
   }
 
+  /** Conta vencida: ainda não paga e com data de vencimento anterior a hoje. */
+  estaVencida(d: Despesa): boolean {
+    if (d.paga || !d.dataVencimento) return false;
+    return d.dataVencimento.substring(0, 10) < hojeIso();
+  }
+
   total(): number {
     return this.totalValorFiltrado();
   }

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './pages/dashboard/dashboard';
 import { MembrosComponent } from './pages/membros/membros';
+import { DepartamentosComponent } from './pages/departamentos/departamentos';
 import { DizimosComponent } from './pages/dizimos/dizimos';
 import { OfertasComponent } from './pages/ofertas/ofertas';
 import { DespesasComponent } from './pages/despesas/despesas';
@@ -23,6 +24,7 @@ export const routes: Routes = [
   { path: 'trocar-senha', component: TrocarSenhaComponent, canActivate: [trocarSenhaGuard] },
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
   { path: 'membros', component: MembrosComponent, canActivate: [authGuard] },
+  { path: 'departamentos', component: DepartamentosComponent, canActivate: [authGuard] },
   { path: 'dizimos', component: DizimosComponent, canActivate: [authGuard] },
   { path: 'ofertas', component: OfertasComponent, canActivate: [authGuard] },
   { path: 'despesas', component: DespesasComponent, canActivate: [authGuard] },

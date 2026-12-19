@@ -29,6 +29,7 @@ class IgrejaFinanceiroApplicationTests {
     void semSessaoRetorna401() throws Exception {
         mvc.perform(get("/api/resumo")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/membros")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/departamentos")).andExpect(status().isUnauthorized());
         // login e esqueci-senha são públicos (resposta genérica, sem revelar dados)
         mvc.perform(post("/api/auth/esqueci-senha").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"ninguem@email.com\"}"))
@@ -63,8 +64,92 @@ class IgrejaFinanceiroApplicationTests {
                 .andReturn().getResponse().getContentAsString();
         Number membroId = com.jayway.jsonpath.JsonPath.read(membro, "$.id");
 
+        // Nome precisa ter ao menos nome e sobrenome
         performComSessao(post("/api/membros").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"nome\":\"Dup\",\"email\":\"dup@email.com\",\"cpf\":\"52998224725\",\"telefone\":\"11999990001\",\"dataNascimento\":\"1990-05-20\",\"dataCasamento\":\"2012-01-10\"}"))
+                        .content("{\"nome\":\"Mononimo\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Informe ao menos nome e sobrenome"));
+
+        // Configuração global de aniversários no dashboard: todos aparecem ou nenhum aparece
+        performComSessao(get("/api/configuracoes/aniversarios-dashboard"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.exibirAniversariosDashboard").value(true));
+        performComSessao(put("/api/configuracoes/aniversarios-dashboard").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"exibirAniversariosDashboard\":false}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.exibirAniversariosDashboard").value(false));
+        performComSessao(get("/api/configuracoes/aniversarios-dashboard"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.exibirAniversariosDashboard").value(false));
+        performComSessao(put("/api/configuracoes/aniversarios-dashboard").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"exibirAniversariosDashboard\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.exibirAniversariosDashboard").value(true));
+
+        // Data de nascimento é opcional: cadastro sem informar aniversário/casamento é aceito
+        String semAniversario = performComSessao(post("/api/membros").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Sem Aniversario\",\"email\":\"sem.aniversario@email.com\",\"cpf\":\"12345678909\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.dataNascimento").doesNotExist())
+                .andExpect(jsonPath("$.dataCasamento").doesNotExist())
+                .andReturn().getResponse().getContentAsString();
+        Number segundoMembroId = com.jayway.jsonpath.JsonPath.read(semAniversario, "$.id");
+
+        // Departamentos: pode ter vários responsáveis, todos membros cadastrados
+        String departamento = performComSessao(post("/api/departamentos").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Louvor\",\"responsaveisIds\":[" + membroId + "," + segundoMembroId + "],\"tipoOferta\":\"ESPECIAL\",\"descricao\":\"Equipe de louvor\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.tipoOferta").value("ESPECIAL"))
+                .andExpect(jsonPath("$.responsaveis.length()").value(2))
+                .andExpect(jsonPath("$.responsaveis[0].id").value(membroId))
+                .andExpect(jsonPath("$.responsaveis[0].nome").value("Jose Santos"))
+                .andExpect(jsonPath("$.responsaveis[1].id").value(segundoMembroId))
+                .andExpect(jsonPath("$.responsaveis[1].nome").value("Sem Aniversario"))
+                .andReturn().getResponse().getContentAsString();
+        Number departamentoId = com.jayway.jsonpath.JsonPath.read(departamento, "$.id");
+
+        // Responsável inexistente na tabela de membros → 400
+        performComSessao(post("/api/departamentos").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Missões\",\"responsaveisIds\":[99999]}"))
+                .andExpect(status().isBadRequest());
+
+        // Sem nenhum responsável → 400
+        performComSessao(post("/api/departamentos").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Missões\",\"responsaveisIds\":[]}"))
+                .andExpect(status().isBadRequest());
+
+        performComSessao(post("/api/departamentos").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"louvor\",\"responsaveisIds\":[" + membroId + "]}"))
+                .andExpect(status().isBadRequest());
+
+        performComSessao(put("/api/departamentos/" + departamentoId).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Louvor\",\"responsaveisIds\":[" + membroId + "],\"tipoOferta\":\"MISSIONARIA\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tipoOferta").value("MISSIONARIA"))
+                .andExpect(jsonPath("$.responsaveis.length()").value(1))
+                .andExpect(jsonPath("$.responsaveis[0].nome").value("Jose Santos"));
+
+        performComSessao(get("/api/departamentos"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].nome").value("Louvor"));
+
+        performComSessao(delete("/api/departamentos/" + departamentoId))
+                .andExpect(status().isNoContent());
+
+        // E-mail/CPF vazios (campos sempre desabilitados no formulário) são gravados como NULL
+        // e não podem colidir no índice UNIQUE entre membros diferentes
+        performComSessao(post("/api/membros").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Sem Contato 1\",\"email\":\"\",\"cpf\":\"\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").doesNotExist())
+                .andExpect(jsonPath("$.cpf").doesNotExist());
+        performComSessao(post("/api/membros").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Sem Contato 2\",\"email\":\"\",\"cpf\":\"\"}"))
+                .andExpect(status().isCreated());
+
+        performComSessao(post("/api/membros").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Dup Teste\",\"email\":\"dup@email.com\",\"cpf\":\"52998224725\",\"telefone\":\"11999990001\",\"dataNascimento\":\"1990-05-20\",\"dataCasamento\":\"2012-01-10\"}"))
                 .andExpect(status().isBadRequest());
 
         performComSessao(post("/api/dizimos").contentType(MediaType.APPLICATION_JSON)

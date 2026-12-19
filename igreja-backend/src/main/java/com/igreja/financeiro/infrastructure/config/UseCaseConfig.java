@@ -51,6 +51,18 @@ public class UseCaseConfig {
     }
 
     @Bean
+    public DepartamentoUseCase departamentoUseCase(DepartamentoRepositoryPort departamentoRepository,
+                                                   MembroRepositoryPort membroRepository) {
+        return new DepartamentoService(departamentoRepository, membroRepository);
+    }
+
+    @Bean
+    public ConfiguracaoSistemaUseCase configuracaoSistemaUseCase(
+            ConfiguracaoSistemaRepositoryPort configuracaoSistemaRepository) {
+        return new ConfiguracaoSistemaService(configuracaoSistemaRepository);
+    }
+
+    @Bean
     public CampanhaUseCase campanhaUseCase(CampanhaRepositoryPort campanhaRepository,
                                            OfertaRepositoryPort ofertaRepository) {
         return new CampanhaService(campanhaRepository, ofertaRepository);

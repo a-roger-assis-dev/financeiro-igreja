@@ -1,7 +1,5 @@
 <h1>Ofertas</h1>
-<p class="muted">Ofertas missionária, Escola Bíblica Dominical, assistência social, uso interno congregação e alçada — via PIX ou dinheiro.
-  <br />👤 Responsáveis: <strong>Missões — Diácono Gil, Danilo e Andressa</strong> ·
-  <strong>EBD — Evangelista Alessandro</strong> · <strong>Assistência Social — Evangelista Jailson</strong></p>
+<p class="muted">Ofertas missionária, Escola Bíblica Dominical, assistência social, uso interno congregação e alçada — via PIX ou dinheiro.</p>
 
 @if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
 @if (sucesso()) { <div class="alert alert-success">{{ sucesso() }}</div> }
@@ -86,9 +84,6 @@
         </select>
       </div>
     </div>
-    @if (responsavelSelecionado) {
-      <p style="margin:1rem 0 0">👤 Responsável por esta oferta: <strong>{{ responsavelSelecionado }}</strong></p>
-    }
     <div class="row" style="margin-top:1rem">
       <button type="submit">{{ editandoId() ? 'Salvar alterações' : 'Lançar oferta' }}</button>
       @if (editandoId()) {

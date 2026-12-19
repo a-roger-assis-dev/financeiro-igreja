@@ -27,8 +27,9 @@ public class MembroPersistenceAdapter implements MembroRepositoryPort {
                 ? new MembroJpaEntity()
                 : repository.findById(membro.getId()).orElseGet(MembroJpaEntity::new);
         entity.setNome(membro.getNome());
-        entity.setEmail(membro.getEmail());
-        entity.setCpf(CpfValidator.apenasDigitos(membro.getCpf()));
+        entity.setEmail(normalizarOpcional(membro.getEmail()));
+        String cpfDigitos = CpfValidator.apenasDigitos(membro.getCpf());
+        entity.setCpf(cpfDigitos.isEmpty() ? null : cpfDigitos);
         entity.setTelefone(membro.getTelefone());
         entity.setDataNascimento(membro.getDataNascimento());
         entity.setDataCasamento(membro.getDataCasamento());
@@ -71,12 +72,21 @@ public class MembroPersistenceAdapter implements MembroRepositoryPort {
 
     @Override
     public boolean existsByCpf(String cpf) {
-        return repository.existsByCpf(CpfValidator.apenasDigitos(cpf));
+        String digitos = CpfValidator.apenasDigitos(cpf);
+        return !digitos.isEmpty() && repository.existsByCpf(digitos);
     }
 
     @Override
     public boolean existsByEmail(String email) {
-        return repository.existsByEmailIgnoreCase(email);
+        if (email == null || email.isBlank()) {
+            return false;
+        }
+        return repository.existsByEmailIgnoreCase(email.trim());
+    }
+
+    /** E-mail/CPF opcionais são gravados como NULL (não string vazia) para não colidir no índice UNIQUE. */
+    private static String normalizarOpcional(String valor) {
+        return valor == null || valor.isBlank() ? null : valor.trim();
     }
 
     @Override

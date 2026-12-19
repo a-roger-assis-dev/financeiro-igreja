@@ -44,16 +44,16 @@ class MembroServiceTest {
     void rejeitaCpfInvalido() {
         var service = new MembroService(new FakeRepo());
         assertThrows(NegocioException.class,
-                () -> service.cadastrar(new Membro(null, "Ana", "ana@email.com", "111.111.111-11", "11999990001", LocalDate.of(1990, 5, 20), null)));
+                () -> service.cadastrar(new Membro(null, "Ana Silva", "ana@email.com", "111.111.111-11", "11999990001", LocalDate.of(1990, 5, 20), null)));
     }
 
     @Test
     void rejeitaCpfDuplicado() {
         var service = new MembroService(new FakeRepo());
-        Membro ana = new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null);
+        Membro ana = new Membro(null, "Ana Silva", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null);
         ana.setDataCasamento(LocalDate.of(2015, 6, 10));
         service.cadastrar(ana);
-        Membro outra = new Membro(null, "Outra", "outra@email.com", "529.982.247-25", "11988880002", LocalDate.of(1990, 5, 20), null);
+        Membro outra = new Membro(null, "Outra Silva", "outra@email.com", "529.982.247-25", "11988880002", LocalDate.of(1990, 5, 20), null);
         outra.setDataCasamento(LocalDate.of(2015, 6, 10));
         assertThrows(NegocioException.class, () -> service.cadastrar(outra));
     }
@@ -64,7 +64,7 @@ class MembroServiceTest {
         Membro semCpf = new Membro(null, "Sem Cpf", "semcpf@email.com", "", "11999990001", LocalDate.of(1990, 5, 20), null);
         Membro salvo = service.cadastrar(semCpf);
         assertNotNull(salvo.getId());
-        assertEquals("", salvo.getCpf());
+        assertNull(salvo.getCpf()); // vazio vira null para não colidir no índice único
 
         Membro nulo = new Membro(null, "Cpf Nulo", "cpfnulo@email.com", null, "11999990002", LocalDate.of(1990, 5, 20), null);
         assertNotNull(service.cadastrar(nulo).getId());
@@ -75,7 +75,7 @@ class MembroServiceTest {
         var service = new MembroService(new FakeRepo());
         Membro salvo = service.cadastrar(new Membro(null, "Sem Contato", "", "", "11999990001", LocalDate.of(1990, 5, 20), null));
         assertNotNull(salvo.getId());
-        assertEquals("", salvo.getEmail());
+        assertNull(salvo.getEmail()); // vazio vira null para não colidir no índice único
 
         Membro outro = new Membro(null, "Outro Sem Contato", null, null, null, LocalDate.of(1990, 5, 20), null);
         assertNotNull(service.cadastrar(outro).getId());
@@ -84,7 +84,7 @@ class MembroServiceTest {
     @Test
     void atualizarNaoAlteraCpfEmailETelefone() {
         var service = new MembroService(new FakeRepo());
-        Membro salvo = service.cadastrar(new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null));
+        Membro salvo = service.cadastrar(new Membro(null, "Ana Silva", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null));
 
         Membro edicao = new Membro(null, "Ana Maria", "outro@email.com", "11144477735", "11977770000", LocalDate.of(1990, 5, 20), null);
         Membro atualizado = service.atualizar(salvo.getId(), edicao);
@@ -98,36 +98,36 @@ class MembroServiceTest {
     @Test
     void aceitaSemDataCasamento() {
         var service = new MembroService(new FakeRepo());
-        Membro salvo = service.cadastrar(new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null));
+        Membro salvo = service.cadastrar(new Membro(null, "Ana Silva", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null));
         assertNull(salvo.getDataCasamento()); // membro pode não ser casado
     }
 
     @Test
     void rejeitaDataCasamentoFutura() {
         var service = new MembroService(new FakeRepo());
-        Membro membro = new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null);
+        Membro membro = new Membro(null, "Ana Silva", "ana@email.com", "52998224725", "11999990001", LocalDate.of(1990, 5, 20), null);
         membro.setDataCasamento(LocalDate.now().plusDays(1));
         assertThrows(NegocioException.class, () -> service.cadastrar(membro));
     }
     @Test
-    void rejeitaSemDataNascimento() {
+    void aceitaSemDataNascimento() {
         var service = new MembroService(new FakeRepo());
-        assertThrows(NegocioException.class,
-                () -> service.cadastrar(new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001")));
+        Membro salvo = service.cadastrar(new Membro(null, "Ana Silva", "ana@email.com", "52998224725", "11999990001"));
+        assertNull(salvo.getDataNascimento()); // aniversário é opcional
     }
 
     @Test
     void rejeitaDataNascimentoFutura() {
         var service = new MembroService(new FakeRepo());
         assertThrows(NegocioException.class,
-                () -> service.cadastrar(new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001", LocalDate.now().plusDays(1), null)));
+                () -> service.cadastrar(new Membro(null, "Ana Silva", "ana@email.com", "52998224725", "11999990001", LocalDate.now().plusDays(1), null)));
     }
     @Test
     void paginaCom10PorPagina() {
         var repo = new FakeRepo();
         var service = new MembroService(repo);
         for (int i = 1; i <= 25; i++) {
-            Membro m = new Membro(null, "Membro " + i, "m" + i + "@email.com",
+            Membro m = new Membro(null, "Membro Teste " + i, "m" + i + "@email.com",
                     String.format("529982247%02d", i), "11999990001", LocalDate.of(1990, 5, 20), null);
             repo.save(m); // direto no fake (sem validar CPF/e-mail repetidos)
         }
@@ -146,6 +146,21 @@ class MembroServiceTest {
         var p9 = service.listarPaginado(null, 9, 10);
         assertEquals(2, p9.pagina());
         assertEquals(5, p9.conteudo().size());
+    }
+
+    @Test
+    void rejeitaNomeSemSobrenome() {
+        var service = new MembroService(new FakeRepo());
+
+        NegocioException ex = assertThrows(NegocioException.class,
+                () -> service.cadastrar(new Membro(null, "Ana", "ana@email.com", "52998224725", "11999990001",
+                        LocalDate.of(1990, 5, 20), null)));
+        assertEquals("Informe ao menos nome e sobrenome", ex.getMessage());
+
+        // Nome com espaços nas bordas e várias palavras é aceito
+        Membro salvo = service.cadastrar(new Membro(null, "  Ana  Silva ", "ana.silva@email.com",
+                "11144477735", "11999990002", LocalDate.of(1990, 5, 20), null));
+        assertNotNull(salvo.getId());
     }
 
     @Test

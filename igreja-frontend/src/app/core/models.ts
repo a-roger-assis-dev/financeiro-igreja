@@ -65,6 +65,11 @@ export interface Membro {
   cargo?: CargoMembro | null;
 }
 
+/** Configuração global de exibição dos aniversários (nascimento e casamento) no dashboard. */
+export interface ConfiguracaoAniversariosDashboard {
+  exibirAniversariosDashboard: boolean;
+}
+
 /** Resposta paginada de membros (GET /api/membros/paginado). */
 export interface PaginaMembros {
   conteudo: Membro[];
@@ -79,7 +84,8 @@ export interface MembroRequest {
   email: string;
   cpf: string;
   telefone: string;
-  dataNascimento: string;
+  /** Opcional: null quando o aniversário não é informado. */
+  dataNascimento: string | null;
   /** Opcional: null quando o membro não é casado. */
   dataCasamento: string | null;
   cargo: CargoMembro;
@@ -414,19 +420,6 @@ export const FORMAS_PAGAMENTO: { valor: FormaPagamento; rotulo: string }[] = [
   { valor: 'DINHEIRO', rotulo: 'Dinheiro' },
 ];
 
-/** Responsável por cada tipo/destino de oferta (alçada e uso interno ainda sem responsável definido). */
-export const RESPONSAVEIS_OFERTA: Partial<Record<TipoOferta, string>> = {
-  MISSIONARIA: 'Diácono Gil, Danilo e Andressa',
-  ESCOLA_BIBLICA_DOMINICAL: 'Evangelista Alessandro',
-  ASSISTENCIA_SOCIAL: 'Evangelista Jailson',
-};
-
-export const RESPONSAVEIS_OFERTA_LISTA: { tipo: TipoOferta; responsaveis: string }[] = [
-  { tipo: 'MISSIONARIA', responsaveis: 'Diácono Gil, Danilo e Andressa' },
-  { tipo: 'ESCOLA_BIBLICA_DOMINICAL', responsaveis: 'Evangelista Alessandro' },
-  { tipo: 'ASSISTENCIA_SOCIAL', responsaveis: 'Evangelista Jailson' },
-];
-
 export const rotuloTipoOferta = (tipo: TipoOferta): string =>
   TIPOS_OFERTA.find((t) => t.valor === tipo)?.rotulo ?? tipo;
 
@@ -444,6 +437,28 @@ export interface UsuarioAutenticado {
   cargo: CargoMembro;
   cargoDescricao?: string | null;
   trocarSenhaObrigatorio: boolean;
+}
+
+/** Departamento da igreja; pode ter vários responsáveis, todos membros cadastrados. */
+export interface DepartamentoResponsavel {
+  id: number;
+  nome: string;
+}
+
+export interface Departamento {
+  id: number;
+  nome: string;
+  responsaveis: DepartamentoResponsavel[];
+  tipoOferta?: TipoOferta | null;
+  descricao?: string | null;
+  criadoEm?: string | null;
+}
+
+export interface DepartamentoRequest {
+  nome: string;
+  responsaveisIds: number[];
+  tipoOferta?: TipoOferta | null;
+  descricao?: string | null;
 }
 
 export interface MensagemSimples {

@@ -69,6 +69,8 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
     private static final Font FONTE_TOTAL = new Font(Font.HELVETICA, 9, Font.BOLD);
     private static final Font FONTE_RESUMO = new Font(Font.HELVETICA, 11, Font.BOLD);
     private static final Font FONTE_SECAO = new Font(Font.HELVETICA, 13, Font.BOLD);
+    /** Conta não paga e vencida: "VENCIDA" em vermelho no campo Observação. */
+    private static final Font FONTE_VENCIDA = new Font(Font.HELVETICA, 9, Font.BOLD, Color.RED);
 
     private static final Color COR_CABECALHO = new Color(0x1F, 0x29, 0x37);
     private static final Color COR_TOTAL = new Color(0xDB, 0xEA, 0xFE);
@@ -405,7 +407,7 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
                 tabela.addCell(celula(despesa.paga() ? "Paga" : "Não paga", Element.ALIGN_CENTER, FONTE_NORMAL));
                 tabela.addCell(celula(valorOuTraco(nomeComCargo(despesa.membroNome(), despesa.cargo())), Element.ALIGN_LEFT, FONTE_NORMAL));
                 tabela.addCell(celula(moeda(despesa.valor()), Element.ALIGN_RIGHT, FONTE_NORMAL));
-                tabela.addCell(celula(valorOuTraco(despesa.observacao()), Element.ALIGN_LEFT, FONTE_NORMAL));
+                tabela.addCell(celulaObservacaoDespesa(despesa));
                 subtotal = subtotal.add(despesa.valor() == null ? BigDecimal.ZERO : despesa.valor());
             }
             PdfPCell rotuloSubtotal = total(
@@ -1134,15 +1136,8 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
                 periodo + filtroTipo + "   |   Lançamentos: " + ofertas.size()
                         + "   |   Gerado em: " + LocalDate.now().format(DATA_FMT), FONTE_SUBTITULO);
         subtitulo.setAlignment(Element.ALIGN_CENTER);
-        subtitulo.setSpacingAfter(6);
+        subtitulo.setSpacingAfter(14);
         document.add(subtitulo);
-
-        Paragraph responsaveis = new Paragraph(
-                "Responsáveis: Missões — Diácono Gil, Danilo e Andressa; EBD — Evangelista Alessandro; "
-                        + "Assistência Social — Evangelista Jailson.", FONTE_SUBTITULO);
-        responsaveis.setAlignment(Element.ALIGN_CENTER);
-        responsaveis.setSpacingAfter(14);
-        document.add(responsaveis);
     }
 
     private Map<TipoOferta, List<DetalheOferta>> agruparOfertasPorDestino(List<DetalheOferta> ofertas) {
@@ -2270,8 +2265,6 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
         Paragraph legenda = new Paragraph(
                 "Destino = para onde a oferta foi direcionada (missionária, Escola Bíblica Dominical, "
                         + "assistência social, uso interno congregação, alçada ou especial). "
-                        + "Responsáveis: Missões — Diácono Gil, Danilo e Andressa; EBD — Evangelista Alessandro; "
-                        + "Assistência Social — Evangelista Jailson. "
                         + "A observação registra quem recebeu, quando informada no lançamento.",
                 FONTE_SUBTITULO);
         legenda.setSpacingAfter(8);
@@ -2421,6 +2414,31 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
     private PdfPCell celula(String texto, int alinhamento, Font fonte) {
         PdfPCell celula = new PdfPCell(new Phrase(texto, fonte));
         celula.setHorizontalAlignment(alinhamento);
+        celula.setPadding(5);
+        return celula;
+    }
+
+    /** Conta vencida: ainda não paga e com data de vencimento anterior a hoje. */
+    private boolean despesaVencida(DetalheDespesa despesa) {
+        return !despesa.paga() && despesa.dataVencimento() != null
+                && despesa.dataVencimento().isBefore(LocalDate.now());
+    }
+
+    /**
+     * Campo Observação da despesa: quando a conta não foi paga e está vencida,
+     * destaca "VENCIDA" em vermelho (a observação original, se houver, vem depois).
+     */
+    private PdfPCell celulaObservacaoDespesa(DetalheDespesa despesa) {
+        if (!despesaVencida(despesa)) {
+            return celula(valorOuTraco(despesa.observacao()), Element.ALIGN_LEFT, FONTE_NORMAL);
+        }
+        Phrase frase = new Phrase();
+        frase.add(new Chunk("VENCIDA", FONTE_VENCIDA));
+        if (despesa.observacao() != null && !despesa.observacao().isBlank()) {
+            frase.add(new Chunk(" — " + despesa.observacao(), FONTE_NORMAL));
+        }
+        PdfPCell celula = new PdfPCell(frase);
+        celula.setHorizontalAlignment(Element.ALIGN_LEFT);
         celula.setPadding(5);
         return celula;
     }

@@ -35,6 +35,10 @@ nav { display: flex; flex-direction: column; gap: .35rem; }
 nav a {
   color: #d1d5db; text-decoration: none; padding: .6rem .8rem;
   border-radius: 8px; font-weight: 500;
+  line-height: 1.3;
+  /* Rótulos longos (ex.: "Departamentos / Responsáveis") quebram dentro do menu. */
+  white-space: normal;
+  overflow-wrap: anywhere;
   transition: background-color 150ms ease, color 150ms ease;
 }
 nav a:hover { background: #1f2937; color: #fff; }

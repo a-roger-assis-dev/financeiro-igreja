@@ -12,7 +12,6 @@ import {
   FormaPagamento,
   Membro,
   Oferta,
-  RESPONSAVEIS_OFERTA,
   TIPOS_OFERTA,
   TipoOferta,
   hojeIso,
@@ -95,11 +94,6 @@ export class OfertasComponent implements OnInit {
     if (membroId == null) return null;
     const m = this.membros().find((x) => x.id === membroId);
     return m ? rotuloCargoMembro(m.cargo) : null;
-  }
-
-  /** Responsável pela área do tipo de oferta selecionado no formulário (se houver). */
-  get responsavelSelecionado(): string | null {
-    return RESPONSAVEIS_OFERTA[this.form.controls.tipo.value] ?? null;
   }
 
   carregar(pagina: number = this.paginaAtual()): void {

@@ -24,7 +24,9 @@ public class MembroService implements MembroUseCase {
     public Membro cadastrar(Membro membro) {
         validar(membro, null);
         membro.setId(null);
-        membro.setCpf(CpfValidator.apenasDigitos(membro.getCpf()));
+        String cpfDigitos = CpfValidator.apenasDigitos(membro.getCpf());
+        membro.setCpf(cpfDigitos.isEmpty() ? null : cpfDigitos);
+        membro.setEmail(membro.getEmail() == null || membro.getEmail().isBlank() ? null : membro.getEmail().trim());
         return repositoryPort.save(membro);
     }
 
@@ -79,6 +81,10 @@ public class MembroService implements MembroUseCase {
         if (membro.getNome() == null || membro.getNome().isBlank()) {
             throw new NegocioException("Nome do membro é obrigatório");
         }
+        // Nome deve conter ao menos nome e um sobrenome (duas palavras)
+        if (membro.getNome().trim().split("\\s+").length < 2) {
+            throw new NegocioException("Informe ao menos nome e sobrenome");
+        }
         // E-mail é opcional (campo desabilitado no formulário); quando informado, precisa ser válido
         if (membro.getEmail() != null && !membro.getEmail().isBlank()
                 && !membro.getEmail().matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
@@ -89,10 +95,8 @@ public class MembroService implements MembroUseCase {
         if (!cpfDigitos.isEmpty() && !CpfValidator.isValido(cpfDigitos)) {
             throw new NegocioException("CPF inválido");
         }
-        if (membro.getDataNascimento() == null) {
-            throw new NegocioException("Data de nascimento (aniversário) é obrigatória");
-        }
-        if (membro.getDataNascimento().isAfter(LocalDate.now())) {
+        // Data de nascimento é opcional; quando informada, não pode ser futura.
+        if (membro.getDataNascimento() != null && membro.getDataNascimento().isAfter(LocalDate.now())) {
             throw new NegocioException("Data de nascimento não pode ser futura");
         }
         // Data de casamento é opcional (membro pode não ser casado); quando informada, não pode ser futura.

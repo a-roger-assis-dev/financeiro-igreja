@@ -2,7 +2,6 @@ package com.igreja.financeiro.adapter.in.web.dto;
 
 import com.igreja.financeiro.domain.model.CargoMembro;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
@@ -11,7 +10,7 @@ public record MembroRequest(
         String email, // opcional; desabilitado no formulario (cadastro e edicao)
         String cpf, // opcional na inserção; não editável após o cadastro
         String telefone, // opcional; desabilitado no formulario (cadastro e edicao)
-        @NotNull(message = "Data de nascimento (aniversário) é obrigatória") LocalDate dataNascimento,
+        LocalDate dataNascimento, // opcional: aniversário pode não ser informado
         LocalDate dataCasamento, // opcional: membro pode não ser casado
         CargoMembro cargo
 ) {
