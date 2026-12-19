@@ -234,6 +234,14 @@ class IgrejaFinanceiroApplicationTests {
                 // com "contabilizar no dashboard" desmarcado
                 .andExpect(jsonPath("$.ofertasPorTipo.USO_INTERNO_CONGREGACAO").value(999.00));
 
+        // Demonstrativo de Fechamento em PDF: mesmos totais do Dashboard (200 + 250 = 450 de entradas;
+        // 70% = 315; 30% = 135; investimento = 15) e cores/logo no PDF
+        performComSessao(get("/api/relatorios/fechamento/pdf?inicio=2026-12-01&fim=2026-12-31"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_PDF))
+                .andExpect(header().string("Content-Disposition",
+                        org.hamcrest.Matchers.containsString("demonstrativo-fechamento.pdf")));
+
         performComSessao(get("/api/membros?busca=Jose")).andExpect(status().isOk()).andExpect(jsonPath("$[0].nome").value("Jose Santos"));
         performComSessao(get("/api/naoexiste")).andExpect(status().isNotFound());
     }

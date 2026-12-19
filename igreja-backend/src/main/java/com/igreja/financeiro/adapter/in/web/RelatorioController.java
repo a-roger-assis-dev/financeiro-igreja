@@ -7,6 +7,7 @@ import com.igreja.financeiro.domain.model.FormaPagamento;
 import com.igreja.financeiro.domain.model.Membro;
 import com.igreja.financeiro.domain.model.Campanha;
 import com.igreja.financeiro.domain.model.ConsultaMembro;
+import com.igreja.financeiro.domain.model.DemonstrativoFechamento;
 import com.igreja.financeiro.domain.model.ItemPlanejamento;
 import com.igreja.financeiro.domain.model.MovimentacaoReserva;
 import com.igreja.financeiro.domain.model.Patrimonio;
@@ -18,6 +19,7 @@ import com.igreja.financeiro.domain.model.TipoOferta;
 import com.igreja.financeiro.domain.model.TipoOfertaResumo;
 import com.igreja.financeiro.domain.model.TipoReservaInvestimento;
 import com.igreja.financeiro.domain.port.in.CampanhaUseCase;
+import com.igreja.financeiro.domain.port.in.DemonstrativoFechamentoUseCase;
 import com.igreja.financeiro.domain.port.in.MembroUseCase;
 import com.igreja.financeiro.domain.port.in.OfertaUseCase;
 import com.igreja.financeiro.domain.port.in.PatrimonioUseCase;
@@ -50,6 +52,7 @@ public class RelatorioController {
     private final CampanhaUseCase campanhaUseCase;
     private final OfertaUseCase ofertaUseCase;
     private final MembroUseCase membroUseCase;
+    private final DemonstrativoFechamentoUseCase demonstrativoFechamentoUseCase;
     private final GeradorRelatorioPdfPort geradorPdf;
 
     public RelatorioController(RelatorioUseCase relatorioUseCase, PatrimonioUseCase patrimonioUseCase,
@@ -57,6 +60,7 @@ public class RelatorioController {
                                PlanejamentoUseCase planejamentoUseCase,
                                CampanhaUseCase campanhaUseCase, OfertaUseCase ofertaUseCase,
                                MembroUseCase membroUseCase,
+                               DemonstrativoFechamentoUseCase demonstrativoFechamentoUseCase,
                                GeradorRelatorioPdfPort geradorPdf) {
         this.relatorioUseCase = relatorioUseCase;
         this.patrimonioUseCase = patrimonioUseCase;
@@ -65,6 +69,7 @@ public class RelatorioController {
         this.campanhaUseCase = campanhaUseCase;
         this.ofertaUseCase = ofertaUseCase;
         this.membroUseCase = membroUseCase;
+        this.demonstrativoFechamentoUseCase = demonstrativoFechamentoUseCase;
         this.geradorPdf = geradorPdf;
     }
 
@@ -242,6 +247,21 @@ public class RelatorioController {
         headers.setContentType(MediaType.APPLICATION_PDF);
         headers.setContentDisposition(ContentDisposition.attachment()
                 .filename("relatorio-tipos-oferta.pdf").build());
+        return ResponseEntity.ok().headers(headers).body(pdf);
+    }
+
+    /** Demonstrativo de Fechamento (entradas, PIX/Dinheiro, 70%/30%, despesas e investimentos). */
+    @GetMapping("/fechamento/pdf")
+    public ResponseEntity<byte[]> gerarPdfDemonstrativoFechamento(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
+        DemonstrativoFechamento demonstrativo = demonstrativoFechamentoUseCase.gerar(inicio, fim);
+        byte[] pdf = geradorPdf.gerarDemonstrativoFechamento(demonstrativo);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDisposition(ContentDisposition.attachment()
+                .filename("demonstrativo-fechamento.pdf").build());
         return ResponseEntity.ok().headers(headers).body(pdf);
     }
 

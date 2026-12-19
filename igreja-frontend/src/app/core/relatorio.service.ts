@@ -133,6 +133,17 @@ export class RelatorioService {
     });
   }
 
+  /** Baixa o PDF do Demonstrativo de Fechamento do período (blob). */
+  gerarDemonstrativoFechamentoPdf(inicio?: string, fim?: string): Observable<Blob> {
+    let params = new HttpParams();
+    if (inicio) params = params.set('inicio', inicio);
+    if (fim) params = params.set('fim', fim);
+    return this.http.get(`${environment.apiUrl}/relatorios/fechamento/pdf`, {
+      params,
+      responseType: 'blob',
+    });
+  }
+
   /** Baixa o PDF de despesas no período em um intervalo (blob). */
   gerarRelatorioDespesasPdf(inicio?: string, fim?: string, paga?: boolean, formaPagamento?: FormaPagamento): Observable<Blob> {
     let params = new HttpParams();

@@ -1,5 +1,6 @@
 package com.igreja.financeiro.domain.port.out;
 
+import com.igreja.financeiro.domain.model.DemonstrativoFechamento;
 import com.igreja.financeiro.domain.model.DetalheDespesa;
 import com.igreja.financeiro.domain.model.DetalheOferta;
 import com.igreja.financeiro.domain.model.Membro;
@@ -63,4 +64,7 @@ public interface GeradorRelatorioPdfPort {
 
     /** PDF do relatório por tipo de oferta: total de ofertas e despesas vinculadas a cada tipo. */
     byte[] gerarRelatorioTiposOferta(List<TipoOfertaResumo> resumo, LocalDate inicio, LocalDate fim);
+
+    /** PDF do Demonstrativo de Fechamento: entradas, PIX/Dinheiro, 70%/30%, despesas e investimentos. */
+    byte[] gerarDemonstrativoFechamento(DemonstrativoFechamento demonstrativo);
 }

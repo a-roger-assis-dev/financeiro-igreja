@@ -5,6 +5,7 @@ import com.igreja.financeiro.domain.model.Campanha;
 import com.igreja.financeiro.domain.model.ConsultaMembro;
 import com.igreja.financeiro.domain.model.Dizimo;
 import com.igreja.financeiro.domain.model.CategoriaPatrimonio;
+import com.igreja.financeiro.domain.model.DemonstrativoFechamento;
 import com.igreja.financeiro.domain.model.DetalheDespesa;
 import com.igreja.financeiro.domain.model.DetalheOferta;
 import com.igreja.financeiro.domain.model.FormaPagamento;
@@ -42,6 +43,8 @@ import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -70,6 +73,12 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
     private static final Color COR_CABECALHO = new Color(0x1F, 0x29, 0x37);
     private static final Color COR_TOTAL = new Color(0xDB, 0xEA, 0xFE);
     private static final Color COR_DESTAQUE_ANIVERSARIO = new Color(0xD1, 0xFA, 0xE5);
+
+    // Cores do Demonstrativo de Fechamento (mesma lógica visual da planilha da igreja)
+    private static final Color COR_FECHAMENTO_VERDE = new Color(0x92, 0xD0, 0x50);
+    private static final Color COR_FECHAMENTO_AZUL = new Color(0x5B, 0x9B, 0xD5);
+    private static final Color COR_FECHAMENTO_ROSA = new Color(0xF4, 0x9C, 0xB0);
+    private static final Color COR_FECHAMENTO_AMARELO = new Color(0xFF, 0xD9, 0x66);
 
     @Override
     public byte[] gerarRelatorioDizimosOfertas(List<RelatorioMembro> linhas,
@@ -1130,7 +1139,7 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
 
         Paragraph responsaveis = new Paragraph(
                 "Responsáveis: Missões — Diácono Gil, Danilo e Andressa; EBD — Evangelista Alessandro; "
-                        + "Assistência Social — Presbítero Jailson.", FONTE_SUBTITULO);
+                        + "Assistência Social — Evangelista Jailson.", FONTE_SUBTITULO);
         responsaveis.setAlignment(Element.ALIGN_CENTER);
         responsaveis.setSpacingAfter(14);
         document.add(responsaveis);
@@ -1949,6 +1958,141 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
         document.add(tabela);
     }
 
+    @Override
+    public byte[] gerarDemonstrativoFechamento(DemonstrativoFechamento demonstrativo) {
+        try {
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            Document document = new Document(PageSize.A4, 40, 40, 40, 40);
+            PdfWriter.getInstance(document, baos);
+            document.open();
+
+            adicionarLogo(document);
+            adicionarTituloGenerico(document, "Demonstrativo do Fechamento",
+                    "Mês/Ano: " + periodoFechamento(demonstrativo.inicio(), demonstrativo.fim())
+                            + "   |   Gerado em: " + LocalDate.now().format(DATA_FMT));
+            adicionarTabelaFechamento(document, demonstrativo);
+            adicionarResumoFechamento(document, demonstrativo);
+
+            document.close();
+            return baos.toByteArray();
+        } catch (Exception e) {
+            throw new IllegalStateException("Erro ao gerar demonstrativo de fechamento PDF: " + e.getMessage(), e);
+        }
+    }
+
+    /** Mês/Ano quando o período cobre um mês inteiro; senão, o intervalo de datas. */
+    private String periodoFechamento(LocalDate inicio, LocalDate fim) {
+        if (inicio == null && fim == null) {
+            return "Todo o período";
+        }
+        if (inicio != null && fim != null
+                && inicio.getDayOfMonth() == 1
+                && inicio.getYear() == fim.getYear()
+                && inicio.getMonth() == fim.getMonth()
+                && fim.equals(inicio.with(TemporalAdjusters.lastDayOfMonth()))) {
+            String mes = inicio.getMonth().getDisplayName(TextStyle.FULL, new Locale("pt", "BR"));
+            mes = mes.substring(0, 1).toUpperCase(new Locale("pt", "BR")) + mes.substring(1);
+            return mes + "/" + inicio.getYear();
+        }
+        return (inicio == null ? "…" : inicio.format(DATA_FMT))
+                + " a " + (fim == null ? "…" : fim.format(DATA_FMT));
+    }
+
+    private void adicionarTabelaFechamento(Document document, DemonstrativoFechamento d) {
+        PdfPTable tabela = new PdfPTable(new float[]{2.7f, 2.7f, 1.5f});
+        tabela.setWidthPercentage(100);
+        for (String coluna : new String[]{"Descrição", "Detalhe", "Valor"}) {
+            tabela.addCell(cabecalho(coluna));
+        }
+
+        // Verde: entradas totais (dízimos + ofertas contabilizadas no Dashboard)
+        PdfPCell entradas = celulaFechamento("Total de Entradas de Ofertas e Dízimos",
+                COR_FECHAMENTO_VERDE, FONTE_DESTAQUE, Element.ALIGN_LEFT);
+        entradas.setColspan(2);
+        tabela.addCell(entradas);
+        tabela.addCell(celulaFechamento(moeda(d.totalEntradas()), COR_FECHAMENTO_VERDE, FONTE_TOTAL, Element.ALIGN_RIGHT));
+        linhaEmBrancoFechamento(tabela);
+
+        // Azul: PIX e Dinheiro para a Sede + total 70%
+        linhaFechamento(tabela, "Pix para a Sede", "Dízimos + ofertas via PIX",
+                moeda(d.pixSede()), COR_FECHAMENTO_AZUL, FONTE_NORMAL);
+        linhaFechamento(tabela, "Dinheiro para a Sede", "Dízimos + Ofertas em dinheiro",
+                moeda(d.dinheiroSede()), COR_FECHAMENTO_AZUL, FONTE_NORMAL);
+        linhaFechamento(tabela, "Total 70%", "70% das Entradas",
+                moeda(d.setentaPorCento()), COR_FECHAMENTO_AZUL, FONTE_TOTAL);
+        linhaEmBrancoFechamento(tabela);
+
+        // Rosa: total 30%, despesas e valor do investimento (30% - despesas)
+        linhaFechamento(tabela, "Total 30%", "30% das entradas",
+                moeda(d.trintaPorCento()), COR_FECHAMENTO_ROSA, FONTE_TOTAL);
+        linhaFechamento(tabela, "Despesas", "Valor das despesas",
+                moeda(d.despesas()), COR_FECHAMENTO_ROSA, FONTE_NORMAL);
+        linhaFechamento(tabela, "Valor para Investimentos (Investimento 1)", "30% das entradas – despesas",
+                moeda(d.investimento()), COR_FECHAMENTO_ROSA, FONTE_NORMAL);
+        linhaEmBrancoFechamento(tabela);
+
+        // Amarelo: investimentos cadastrados no sistema
+        List<ReservaInvestimento> investimentos = d.investimentos();
+        if (investimentos == null || investimentos.isEmpty()) {
+            linhaFechamento(tabela, "Investimentos cadastrados", "Nenhum investimento cadastrado no sistema",
+                    moeda(BigDecimal.ZERO), COR_FECHAMENTO_AMARELO, FONTE_NORMAL);
+        } else {
+            for (ReservaInvestimento investimento : investimentos) {
+                String nome = investimento.getNome() == null || investimento.getNome().isBlank()
+                        ? "Investimento" : investimento.getNome();
+                linhaFechamento(tabela, nome, "",
+                        moeda(investimento.saldoAtual()), COR_FECHAMENTO_AMARELO, FONTE_NORMAL);
+            }
+            linhaFechamento(tabela, "Total de Investimentos", "Valor investimentos",
+                    moeda(d.totalInvestimentos()), COR_FECHAMENTO_AMARELO, FONTE_TOTAL);
+        }
+
+        document.add(tabela);
+    }
+
+    /** Linha em branco entre os blocos de cor (como na planilha modelo do fechamento). */
+    private void linhaEmBrancoFechamento(PdfPTable tabela) {
+        PdfPCell vazia = new PdfPCell(new Phrase(" ", FONTE_NORMAL));
+        vazia.setColspan(3);
+        vazia.setFixedHeight(12f);
+        vazia.setBorder(Rectangle.NO_BORDER);
+        vazia.setPadding(0);
+        tabela.addCell(vazia);
+    }
+
+    private void linhaFechamento(PdfPTable tabela, String descricao, String detalhe, String valor,
+                                 Color cor, Font fonteValor) {
+        tabela.addCell(celulaFechamento(descricao, cor, FONTE_DESTAQUE, Element.ALIGN_LEFT));
+        tabela.addCell(celulaFechamento(detalhe, cor, FONTE_NORMAL, Element.ALIGN_LEFT));
+        tabela.addCell(celulaFechamento(valor, cor, fonteValor, Element.ALIGN_RIGHT));
+    }
+
+    private PdfPCell celulaFechamento(String texto, Color cor, Font fonte, int alinhamento) {
+        PdfPCell celula = new PdfPCell(new Phrase(texto, fonte));
+        celula.setBackgroundColor(cor);
+        celula.setHorizontalAlignment(alinhamento);
+        celula.setVerticalAlignment(Element.ALIGN_MIDDLE);
+        celula.setPadding(8);
+        return celula;
+    }
+
+    private void adicionarResumoFechamento(Document document, DemonstrativoFechamento d) {
+        Paragraph composicao = new Paragraph(
+                "Composição das entradas: dízimos " + moeda(d.totalDizimos())
+                        + " + ofertas (contabilizadas no Dashboard) " + moeda(d.totalOfertas())
+                        + " = " + moeda(d.totalEntradas()) + ".",
+                FONTE_SUBTITULO);
+        composicao.setSpacingBefore(14);
+        document.add(composicao);
+
+        Paragraph legenda = new Paragraph(
+                "Regra do fechamento: 70% das entradas + 30% das entradas = total de entradas; "
+                        + "Valor para Investimentos (Investimento 1) = 30% das entradas menos as despesas do período.",
+                FONTE_SUBTITULO);
+        legenda.setSpacingBefore(4);
+        document.add(legenda);
+    }
+
     private void adicionarTituloGenerico(Document document, String tituloRelatorio, String subtituloTexto) {
         Paragraph igreja = new Paragraph("ASSEMBLEIA DE DEUS PSV", FONTE_TITULO);
         igreja.setAlignment(Element.ALIGN_CENTER);
@@ -2127,7 +2271,7 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
                 "Destino = para onde a oferta foi direcionada (missionária, Escola Bíblica Dominical, "
                         + "assistência social, uso interno congregação, alçada ou especial). "
                         + "Responsáveis: Missões — Diácono Gil, Danilo e Andressa; EBD — Evangelista Alessandro; "
-                        + "Assistência Social — Presbítero Jailson. "
+                        + "Assistência Social — Evangelista Jailson. "
                         + "A observação registra quem recebeu, quando informada no lançamento.",
                 FONTE_SUBTITULO);
         legenda.setSpacingAfter(8);

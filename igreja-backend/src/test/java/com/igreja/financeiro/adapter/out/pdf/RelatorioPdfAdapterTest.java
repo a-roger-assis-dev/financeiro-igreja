@@ -216,6 +216,23 @@ class RelatorioPdfAdapterTest {
         assertTrue(vazio.length > 1000, "PDF vazio deve conter a logo e o titulo");
     }
     @Test
+    void geraPdfDemonstrativoFechamentoComLogoECores() {
+        ReservaInvestimento investimento = new ReservaInvestimento(1L, "CDB Banco X",
+                TipoReservaInvestimento.INVESTIMENTO, "Banco X", new BigDecimal("1000.00"),
+                LocalDate.of(2026, 1, 1), true, null);
+        var demonstrativo = new com.igreja.financeiro.domain.model.DemonstrativoFechamento(
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31),
+                new BigDecimal("1000.00"), new BigDecimal("600.00"), new BigDecimal("400.00"),
+                new BigDecimal("700.00"), new BigDecimal("300.00"), new BigDecimal("700.00"),
+                new BigDecimal("120.00"), new BigDecimal("180.00"), new BigDecimal("300.00"),
+                List.of(investimento));
+
+        byte[] pdf = new RelatorioPdfAdapter().gerarDemonstrativoFechamento(demonstrativo);
+
+        assertTrue(pdf.length > 5000, "PDF deve conter logo, tabela colorida e investimentos");
+        assertEquals("%PDF", new String(pdf, 0, 4));
+    }
+    @Test
     void geraPdfDoReciboDePagamentoComLogo() {
         Recibo recibo = new Recibo(1L, new BigDecimal("150.00"), "cento e cinquenta reais",
                 "Compra de material de limpeza", LocalDate.of(2026, 12, 15),

@@ -123,4 +123,11 @@ public class UseCaseConfig {
                                                              MembroRepositoryPort membroRepository) {
         return new ResumoFinanceiroService(dizimoRepository, ofertaRepository, despesaRepository, membroRepository);
     }
+
+    @Bean
+    public DemonstrativoFechamentoUseCase demonstrativoFechamentoUseCase(
+            ResumoFinanceiroUseCase resumoFinanceiroUseCase,
+            ReservaInvestimentoUseCase reservaInvestimentoUseCase) {
+        return new DemonstrativoFechamentoService(resumoFinanceiroUseCase, reservaInvestimentoUseCase);
+    }
 }

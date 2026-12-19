@@ -1,12 +1,50 @@
 /* You can add global styles to this file, and also import other style files */
+/* Design system em design-system/igreja-financeiro/MASTER.md (ui-ux-pro-max):
+   Minimalismo/Swiss, paleta sóbria, foco visível, transições curtas e
+   respeito a prefers-reduced-motion. Tokens mantêm a identidade azul atual. */
+:root {
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-secondary: #334155;
+  --color-accent: #15803d;
+  --color-background: #f3f5f7;
+  --color-card: #ffffff;
+  --color-foreground: #1f2937;
+  --color-muted-foreground: #6b7280;
+  --color-border: #e5e7eb;
+  --color-destructive: #dc2626;
+  --color-ring: #2563eb;
+  --space-xs: .125rem;
+  --space-sm: .25rem;
+  --space-md: .5rem;
+  --space-lg: .75rem;
+  --space-xl: 1rem;
+  --space-2xl: 1.5rem;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow-md: 0 4px 6px rgba(15, 23, 42, .08);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  background: #f3f5f7;
-  color: #1f2937;
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
+
+a { cursor: pointer; transition: color var(--duration-fast) ease; }
+
+:where(button, .btn, nav a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Ícones SVG inline em botões/links (sem emojis como ícone). */
+.icone { width: 1.05em; height: 1.05em; flex-shrink: 0; vertical-align: -.15em; }
+.btn-com-icone { display: inline-flex; align-items: center; gap: .4rem; }
 
 h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
 h2 { font-size: 1.1rem; margin: 1.5rem 0 .75rem; }
@@ -14,11 +52,12 @@ p.muted, .muted { color: #6b7280; }
 
 .card {
   position: relative;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Botão ✕ no canto do card do Dashboard: oculta temporariamente o card. */
@@ -76,18 +115,19 @@ button, .btn {
   padding: .55rem 1rem;
   border: 0;
   border-radius: 8px;
-  background: #1d4ed8;
+  background: var(--color-primary);
   color: #fff;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   font-size: .9rem;
+  transition: background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
-button:hover, .btn:hover { background: #1e40af; }
+button:hover, .btn:hover { background: var(--color-primary-hover); }
 button:disabled { opacity: .6; cursor: not-allowed; }
-.btn-secondary { background: #e5e7eb; color: #1f2937; }
+.btn-secondary { background: #e5e7eb; color: var(--color-foreground); }
 .btn-secondary:hover { background: #d1d5db; }
-.btn-danger { background: #dc2626; }
+.btn-danger { background: var(--color-destructive); }
 .btn-danger:hover { background: #b91c1c; }
 .btn-sm { padding: .3rem .6rem; font-size: .82rem; }
 
@@ -187,3 +227,13 @@ tr:hover td { background: #f9fafb; }
 :root[data-theme="dark"] .dashboard-fundo { background: #12263f; }
 :root[data-theme="dark"] .barra-trilha { background: #334155; }
 :root[data-theme="dark"] .rodape { background: #0b1220 !important; color: #cbd5e1 !important; border-top-color: #334155 !important; }
+
+/* Acessibilidade: usuários que preferem menos movimento não recebem transições. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

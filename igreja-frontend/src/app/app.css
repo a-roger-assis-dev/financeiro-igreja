@@ -35,6 +35,7 @@ nav { display: flex; flex-direction: column; gap: .35rem; }
 nav a {
   color: #d1d5db; text-decoration: none; padding: .6rem .8rem;
   border-radius: 8px; font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 nav a:hover { background: #1f2937; color: #fff; }
 nav a.ativo { background: #2563eb; color: #fff; }

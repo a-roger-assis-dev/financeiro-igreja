@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FechamentoService } from '../../core/fechamento.service';
 import { MembroService } from '../../core/membro.service';
+import { RelatorioService } from '../../core/relatorio.service';
 import { FechamentoMes, Membro, mensagemErro, rotuloCargoMembro } from '../../core/models';
 
 /**
@@ -18,6 +19,7 @@ import { FechamentoMes, Membro, mensagemErro, rotuloCargoMembro } from '../../co
 export class FechamentoComponent implements OnInit {
   private readonly service = inject(FechamentoService);
   private readonly membroService = inject(MembroService);
+  private readonly relatorioService = inject(RelatorioService);
 
   fechamentos = signal<FechamentoMes[]>([]);
   /** Somente pastor/tesoureiro podem fechar o mês — puxados da lista de membros. */
@@ -26,6 +28,7 @@ export class FechamentoComponent implements OnInit {
   erro = signal('');
   sucesso = signal('');
   fechando = signal(false);
+  gerandoDemonstrativo = signal(false);
 
   /** Competência selecionada no formato yyyy-MM (input type=month). */
   competencia = new Date().toISOString().substring(0, 7);
@@ -59,6 +62,36 @@ export class FechamentoComponent implements OnInit {
     const am = this.anoMes();
     if (!am) return null;
     return this.fechamentos().find((f) => f.ano === am.ano && f.mes === am.mes) ?? null;
+  }
+
+  /** Baixa o PDF do Demonstrativo de Fechamento da competência selecionada (mês/ano). */
+  baixarDemonstrativoFechamento(): void {
+    const am = this.anoMes();
+    if (!am) {
+      this.erro.set('Selecione o mês/ano da competência.');
+      return;
+    }
+    this.erro.set('');
+    this.sucesso.set('');
+    this.gerandoDemonstrativo.set(true);
+    const inicio = `${am.ano}-${String(am.mes).padStart(2, '0')}-01`;
+    const ultimoDia = new Date(am.ano, am.mes, 0).getDate();
+    const fim = `${am.ano}-${String(am.mes).padStart(2, '0')}-${String(ultimoDia).padStart(2, '0')}`;
+    this.relatorioService.gerarDemonstrativoFechamentoPdf(inicio, fim).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `demonstrativo-fechamento_${this.competencia}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.gerandoDemonstrativo.set(false);
+      },
+      error: (err) => {
+        this.gerandoDemonstrativo.set(false);
+        this.erro.set(mensagemErro(err));
+      },
+    });
   }
 
   fechar(): void {

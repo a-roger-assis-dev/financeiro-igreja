@@ -418,13 +418,13 @@ export const FORMAS_PAGAMENTO: { valor: FormaPagamento; rotulo: string }[] = [
 export const RESPONSAVEIS_OFERTA: Partial<Record<TipoOferta, string>> = {
   MISSIONARIA: 'Diácono Gil, Danilo e Andressa',
   ESCOLA_BIBLICA_DOMINICAL: 'Evangelista Alessandro',
-  ASSISTENCIA_SOCIAL: 'Presbítero Jailson',
+  ASSISTENCIA_SOCIAL: 'Evangelista Jailson',
 };
 
 export const RESPONSAVEIS_OFERTA_LISTA: { tipo: TipoOferta; responsaveis: string }[] = [
   { tipo: 'MISSIONARIA', responsaveis: 'Diácono Gil, Danilo e Andressa' },
   { tipo: 'ESCOLA_BIBLICA_DOMINICAL', responsaveis: 'Evangelista Alessandro' },
-  { tipo: 'ASSISTENCIA_SOCIAL', responsaveis: 'Presbítero Jailson' },
+  { tipo: 'ASSISTENCIA_SOCIAL', responsaveis: 'Evangelista Jailson' },
 ];
 
 export const rotuloTipoOferta = (tipo: TipoOferta): string =>
