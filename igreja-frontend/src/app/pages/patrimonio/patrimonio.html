@@ -96,7 +96,7 @@
     <button type="button" (click)="carregar()">Filtrar</button>
     <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF do patrimônio com os filtros selecionados, com o logotipo e o nome Assembleia de Deus PSV">
-      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+      {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF' }}
     </button>
     <div class="spacer"></div>
     <strong>{{ totalItens() }} item(ns) • {{ totalValor() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>

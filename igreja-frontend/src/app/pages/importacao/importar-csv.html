@@ -1,9 +1,9 @@
 @if (fechado()) {
-  <button type="button" class="btn-secondary" (click)="fechado.set(false)" style="margin-bottom:1rem">📥 Importar CSV</button>
+  <button type="button" class="btn-secondary" (click)="fechado.set(false)" style="margin-bottom:1rem"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Importar CSV</button>
 } @else {
 <div class="card">
-  <button type="button" class="btn-ocultar-card" (click)="fechar()" title="Fechar caixa de importação" aria-label="Fechar importação">✕</button>
-  <h2 style="margin-top:0">📥 Importar CSV (dízimos e ofertas)</h2>
+  <button type="button" class="btn-ocultar-card" (click)="fechar()" title="Fechar caixa de importação" aria-label="Fechar importação"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 style="margin-top:0">Importar CSV (dízimos e ofertas)</h2>
   <p class="muted" style="margin-top:0">
     Formato: <code>nome,valor,formaPagamento,data,tipoRegistro,tipoOferta</code> · data <code>2026-12-01</code> ou <code>01/12/2026</code> ·
     forma <code>PIX</code>/<code>DINHEIRO</code> · tipoRegistro <code>dizimo</code>/<code>oferta</code> ·

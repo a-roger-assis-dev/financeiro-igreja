@@ -1,48 +1,62 @@
 <div class="login-fundo">
-  <div class="login-card">
-    <img class="login-logo" src="logoAssembleiaDeusMaua.jpeg" alt="Logotipo Assembleia de Deus Mauá" />
-    <h1>Igreja Ev. Assembléia de Deus PSV Mauá</h1>
-    <p class="muted">Controle Financeiro</p>
+  <div class="login-composicao">
+    <section class="login-apresentacao">
+      <img class="login-logo" src="logoAssembleiaDeusMaua.jpeg" alt="Logotipo Assembleia de Deus Mauá" />
+      <h1>Igreja Ev. Assembléia de Deus PSV Mauá</h1>
+      <p class="login-subtitulo">Controle Financeiro</p>
+      <p class="login-descricao">
+        Entradas, saídas, patrimônio, reservas e prestação de contas da tesouraria
+        em um só lugar.
+      </p>
+      <div class="login-brasa" aria-hidden="true"></div>
+    </section>
 
-    @if (erro()) { <div class="alert alert-error">{{ erro() }}</div> }
+    <section class="login-card" aria-label="Acesso ao sistema">
+      <h2 class="login-titulo">Acesso restrito</h2>
 
-    @if (!modoEsqueci()) {
-      <form (ngSubmit)="entrar()">
-        <div class="field">
-          <label for="email">E-mail (login)</label>
-          <input id="email" type="email" [(ngModel)]="email" name="email" autocomplete="username"
-                 placeholder="E-mail do pastor ou tesoureiro" />
-        </div>
-        <div class="field">
-          <label for="senha">Senha</label>
-          <input id="senha" type="password" [(ngModel)]="senha" name="senha" autocomplete="current-password"
-                 placeholder="Sua senha" />
-        </div>
-        <button class="login-btn" type="submit" [disabled]="enviando()">
-          {{ enviando() ? 'Entrando…' : '🔐 Entrar' }}
-        </button>
-      </form>
-      <p class="login-links">
-        <a href="#" (click)="$event.preventDefault(); alternarEsqueci()">Esqueci minha senha</a>
-      </p>
-      <p class="muted login-aviso">Acesso restrito ao <strong>Pastor</strong> e ao <strong>Tesoureiro</strong>.</p>
-    } @else {
-      <p class="muted">
-        Informe o e-mail cadastrado. Por segurança, a nova senha é definida pelo outro responsável
-        (Pastor ou Tesoureiro) na tela <strong>Trocar Senhas</strong>, depois que ele entrar no sistema.
-      </p>
-      @if (mensagemEsqueci()) { <div class="alert alert-success">{{ mensagemEsqueci() }}</div> }
-      <form (ngSubmit)="enviarEsqueci()">
-        <div class="field">
-          <label for="emailEsqueci">E-mail cadastrado</label>
-          <input id="emailEsqueci" type="email" [(ngModel)]="emailEsqueci" name="emailEsqueci" autocomplete="username"
-                 placeholder="Seu e-mail no cadastro de membros" />
-        </div>
-        <button class="login-btn" type="submit">Enviar orientação</button>
-      </form>
-      <p class="login-links">
-        <a href="#" (click)="$event.preventDefault(); alternarEsqueci()">← Voltar ao login</a>
-      </p>
-    }
+      @if (erro()) { <div class="alert alert-error" role="alert">{{ erro() }}</div> }
+
+      @if (!modoEsqueci()) {
+        <form (ngSubmit)="entrar()">
+          <div class="field">
+            <label for="email">E-mail (login)</label>
+            <input id="email" type="email" [(ngModel)]="email" name="email" autocomplete="username"
+                   placeholder="E-mail do pastor ou tesoureiro" />
+          </div>
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" [(ngModel)]="senha" name="senha" autocomplete="current-password"
+                   placeholder="Sua senha" />
+          </div>
+          <button class="login-btn btn-com-icone" type="submit" [disabled]="enviando()">
+            @if (!enviando()) {
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg>
+            }
+            {{ enviando() ? 'Entrando…' : 'Entrar' }}
+          </button>
+        </form>
+        <p class="login-links">
+          <a href="#" (click)="$event.preventDefault(); alternarEsqueci()">Esqueci minha senha</a>
+        </p>
+        <p class="muted login-aviso">Acesso restrito ao <strong>Pastor</strong> e ao <strong>Tesoureiro</strong>.</p>
+      } @else {
+        <p class="muted login-orientacao">
+          Informe o e-mail cadastrado. Por segurança, a nova senha é definida pelo outro responsável
+          (Pastor ou Tesoureiro) na tela <strong>Trocar Senhas</strong>, depois que ele entrar no sistema.
+        </p>
+        @if (mensagemEsqueci()) { <div class="alert alert-success">{{ mensagemEsqueci() }}</div> }
+        <form (ngSubmit)="enviarEsqueci()">
+          <div class="field">
+            <label for="emailEsqueci">E-mail cadastrado</label>
+            <input id="emailEsqueci" type="email" [(ngModel)]="emailEsqueci" name="emailEsqueci" autocomplete="username"
+                   placeholder="Seu e-mail no cadastro de membros" />
+          </div>
+          <button class="login-btn" type="submit">Enviar orientação</button>
+        </form>
+        <p class="login-links">
+          <a href="#" (click)="$event.preventDefault(); alternarEsqueci()">← Voltar ao login</a>
+        </p>
+      }
+    </section>
   </div>
 </div>

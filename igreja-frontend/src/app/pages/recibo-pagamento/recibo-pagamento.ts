@@ -116,7 +116,7 @@ export class ReciboPagamentoComponent implements OnInit {
     const operacao = id ? this.service.atualizar(id, dados) : this.service.cadastrar(dados);
     operacao.subscribe({
       next: () => {
-        this.sucesso.set(id ? 'Recibo atualizado.' : 'Recibo cadastrado — clique em 📄 PDF para imprimir.');
+        this.sucesso.set(id ? 'Recibo atualizado.' : 'Recibo cadastrado — clique em PDF para imprimir.');
         this.cancelar();
         this.carregar();
       },

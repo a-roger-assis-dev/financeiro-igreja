@@ -31,7 +31,7 @@
       <div class="field inline">
         <button type="submit" [disabled]="fechando() || !fechadoPor || !!fechamentoSelecionado()"
                 title="Fecha o mês: trava todos os lançamentos do período">
-          {{ fechando() ? 'Fechando…' : '🔒 Fechar mês' }}
+          {{ fechando() ? 'Fechando…' : 'Fechar mês' }}
         </button>
       </div>
     </div>
@@ -39,7 +39,7 @@
 
   @if (fechamentoSelecionado(); as fechamento) {
     <div class="alert alert-success" style="margin-top:1rem; margin-bottom:0">
-      🔒 Mês {{ fechamento.mes | number:'2.0' }}/{{ fechamento.ano }} <strong>FECHADO</strong>
+      Mês {{ fechamento.mes | number:'2.0' }}/{{ fechamento.ano }} <strong>FECHADO</strong>
       por {{ fechamento.fechadoPor }} em {{ fechamento.fechadoEm | date:'dd/MM/yyyy HH:mm:ss' }}.
       Lançamentos desse período não podem ser incluídos, editados ou excluídos.
     </div>
@@ -74,7 +74,7 @@
       <tbody>
         @for (f of fechamentos(); track f.id) {
           <tr>
-            <td><span class="badge">🔒 {{ f.mes | number:'2.0' }}/{{ f.ano }}</span></td>
+            <td><span class="badge">{{ f.mes | number:'2.0' }}/{{ f.ano }}</span></td>
             <td>{{ f.fechadoPor }}</td>
             <td>{{ f.fechadoEm | date:'dd/MM/yyyy HH:mm:ss' }}</td>
           </tr>

@@ -55,7 +55,7 @@
         @if (comprovanteSelecionado()) {
           <span class="muted">Selecionado: {{ comprovanteSelecionado()?.name }}</span>
         } @else if (comprovanteDoEditando()) {
-          <span class="muted">Atual: 📎 {{ comprovanteDoEditando() }} (envie outro para substituir)</span>
+          <span class="muted">Atual: {{ comprovanteDoEditando() }} (envie outro para substituir)</span>
         }
       </div>
     </div>
@@ -100,7 +100,7 @@
     <button type="button" (click)="filtrar()">Filtrar</button>
     <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF somente com dízimos e nomes dos dizimistas no período selecionado, com o logotipo e o nome Assembleia de Deus PSV">
-      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+      {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF' }}
     </button>
     <div class="spacer"></div>
     <strong>Total: {{ total() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
@@ -129,7 +129,7 @@
             <td>
               <button type="button" class="btn-secondary btn-sm" (click)="editar(d)">Editar</button>
               @if (d.temComprovante) {
-                <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(d)" [title]="'Comprovante: ' + (d.comprovanteNome || '')">📎 Ver</button>
+                <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(d)" [title]="'Comprovante: ' + (d.comprovanteNome || '')">Ver</button>
                 <button type="button" class="btn-danger btn-sm" (click)="removerComprovante(d)" title="Remover comprovante">Remover anexo</button>
               }
               <button type="button" class="btn-danger btn-sm" (click)="excluir(d)">Excluir</button>

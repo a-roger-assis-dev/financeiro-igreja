@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <title>Assembleia de Deus PSV — Controle Financeiro</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0907">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('igreja-tema') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch (e) { /* tema escuro permanece como padrão */ }
+  </script>
 </head>
 <body>
   <app-root></app-root>

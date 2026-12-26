@@ -71,7 +71,7 @@
         @if (comprovanteSelecionado()) {
           <span class="muted">Selecionado: {{ comprovanteSelecionado()?.name }}</span>
         } @else if (comprovanteDoEditando()) {
-          <span class="muted">Atual: 📎 {{ comprovanteDoEditando() }} (envie outro para substituir)</span>
+          <span class="muted">Atual: {{ comprovanteDoEditando() }} (envie outro para substituir)</span>
         }
       </div>
       <div class="field" style="flex:1; min-width:200px">
@@ -144,11 +144,11 @@
     <button type="button" (click)="filtrar()">Filtrar</button>
     <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF somente de ofertas, com os filtros selecionados (período, tipo, membro e campanha), com o logotipo e o nome Assembleia de Deus PSV">
-      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+      {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF' }}
     </button>
     <button type="button" class="btn-secondary" (click)="baixarRelatorioTiposPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF por tipo de oferta: total de ofertas de cada tipo e as despesas vinculadas a ele, no período selecionado">
-      📊 Relatório por Tipo
+      Relatório por Tipo
     </button>
     <div class="spacer"></div>
     <strong>Total: {{ total() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
@@ -174,7 +174,7 @@
             </td>
             <td>
               @if (o.campanhaNome) {
-                <span class="badge">🎯 {{ o.campanhaNome }}</span>
+                <span class="badge">{{ o.campanhaNome }}</span>
               } @else {
                 <span class="muted">—</span>
               }
@@ -192,7 +192,7 @@
             <td>
               <button type="button" class="btn-secondary btn-sm" (click)="editar(o)">Editar</button>
               @if (o.temComprovante) {
-                <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(o)" [title]="'Comprovante: ' + (o.comprovanteNome || '')">📎 Ver</button>
+                <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(o)" [title]="'Comprovante: ' + (o.comprovanteNome || '')">Ver</button>
                 <button type="button" class="btn-danger btn-sm" (click)="removerComprovante(o)" title="Remover comprovante">Remover anexo</button>
               }
               <button type="button" class="btn-danger btn-sm" (click)="excluir(o)">Excluir</button>

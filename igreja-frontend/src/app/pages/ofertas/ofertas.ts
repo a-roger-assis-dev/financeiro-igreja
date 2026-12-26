@@ -162,7 +162,7 @@ export class OfertasComponent implements OnInit {
         }
         this.service.anexarComprovante(salva.id, arquivo).subscribe({
           next: () => {
-            this.sucesso.set((id ? 'Oferta atualizada.' : 'Oferta lançada com sucesso.') + ' Comprovante anexado. 📎');
+            this.sucesso.set((id ? 'Oferta atualizada.' : 'Oferta lançada com sucesso.') + ' Comprovante anexado.');
             this.cancelar();
             this.carregar();
           },

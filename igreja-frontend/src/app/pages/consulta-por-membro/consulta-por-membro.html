@@ -17,7 +17,7 @@
                placeholder="Digite parte do nome, ex.: Maria" autocomplete="off" />
       </div>
       <div class="field inline">
-        <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : '🔎 Buscar' }}</button>
+        <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
       </div>
     </div>
   </form>
@@ -83,7 +83,7 @@
   <div class="row" style="margin-top:1rem; align-items:center">
     <button type="button" (click)="gerarPdf()" [disabled]="(!todosMembros && !selecionado()) || gerandoPdf()"
             title="Baixa o PDF do histórico (dízimos, ofertas e despesas vinculadas) no período filtrado: do membro selecionado ou de todos os membros">
-      {{ gerandoPdf() ? 'Gerando PDF…' : (todosMembros ? '📄 Consulta Histórico — Todos os Membros' : '📄 Consulta Histórico Membro') }}
+      {{ gerandoPdf() ? 'Gerando PDF…' : (todosMembros ? 'Consulta Histórico — Todos os Membros' : 'Consulta Histórico Membro') }}
     </button>
     @if (todosMembros) {
       <span class="muted">

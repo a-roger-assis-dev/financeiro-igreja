@@ -64,7 +64,7 @@
     <div class="spacer"></div>
     <button type="button" (click)="baixarPdfTodas()" [disabled]="gerandoPdfTodas()"
             title="Baixa o PDF com meta x arrecadado de todas as campanhas, com o logotipo e o nome Assembleia de Deus PSV">
-      {{ gerandoPdfTodas() ? 'Gerando PDF…' : '📄 Relatório PDF (todas)' }}
+      {{ gerandoPdfTodas() ? 'Gerando PDF…' : 'Relatório PDF (todas)' }}
     </button>
   </div>
 
@@ -101,7 +101,7 @@
             <td>
               <button type="button" (click)="baixarPdfCampanha(c)" [disabled]="gerandoPdfCampanhaId() === c.id"
                       title="Baixa o PDF desta campanha com as ofertas recebidas">
-                {{ gerandoPdfCampanhaId() === c.id ? 'Gerando…' : '📄 PDF' }}
+                {{ gerandoPdfCampanhaId() === c.id ? 'Gerando…' : 'PDF' }}
               </button>
               <button type="button" class="btn-secondary btn-sm" (click)="editar(c)">Editar</button>
               <button type="button" class="btn-danger btn-sm" (click)="excluir(c)">Excluir</button>

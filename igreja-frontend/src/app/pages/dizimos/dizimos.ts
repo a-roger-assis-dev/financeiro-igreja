@@ -136,7 +136,7 @@ export class DizimosComponent implements OnInit {
         }
         this.service.anexarComprovante(salvo.id, arquivo).subscribe({
           next: () => {
-            this.sucesso.set((id ? 'Dízimo atualizado.' : 'Dízimo lançado com sucesso.') + ' Comprovante anexado. 📎');
+            this.sucesso.set((id ? 'Dízimo atualizado.' : 'Dízimo lançado com sucesso.') + ' Comprovante anexado.');
             this.cancelar();
             this.carregar();
           },

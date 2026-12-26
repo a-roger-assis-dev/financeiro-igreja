@@ -1,4 +1,5 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, effect, inject, signal } from '@angular/core';
+import { BrasaService } from '../../shared/brasa-fundo';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -88,6 +89,16 @@ export class DashboardComponent implements OnInit {
   rotuloForma = rotuloFormaPagamento;
   rotuloCategoria = rotuloCategoriaDespesa;
   rotuloCargo = rotuloCargoMembro;
+
+  private readonly brasa = inject(BrasaService);
+
+  constructor() {
+    const ref = inject(DestroyRef);
+    effect(() => {
+      this.brasa.definir(this.despesasVencidas().length > 0 ? 'alerta' : 'calmo');
+    });
+    ref.onDestroy(() => this.brasa.restaurar());
+  }
 
   ngOnInit(): void {
     // F5 (recarga da pagina) deixa os valores visiveis; a primeira entrada comeca mascarada.

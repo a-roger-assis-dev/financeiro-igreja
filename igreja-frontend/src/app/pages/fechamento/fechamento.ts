@@ -1,4 +1,5 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { BrasaService } from '../../shared/brasa-fundo';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FechamentoService } from '../../core/fechamento.service';
@@ -33,6 +34,12 @@ export class FechamentoComponent implements OnInit {
   /** Competência selecionada no formato yyyy-MM (input type=month). */
   competencia = new Date().toISOString().substring(0, 7);
   fechadoPor = '';
+
+  constructor() {
+    const brasa = inject(BrasaService);
+    brasa.definir('selado');
+    inject(DestroyRef).onDestroy(() => brasa.restaurar());
+  }
 
   ngOnInit(): void {
     this.carregar();

@@ -23,7 +23,7 @@
   <div class="alert alert-error">{{ erro() }}</div>
 }
 
-<div class="card">
+<div class="card card-filtros">
   <div class="row">
     <div class="field inline">
       <label for="inicio">Início</label>
@@ -52,7 +52,7 @@
 
 @if (despesasVencidas().length > 0) {
   <div class="lembrete-vencidas" role="alert">
-    <strong>🚨 Lembrete: {{ despesasVencidas().length === 1 ? 'esta conta está vencida' : 'estas contas estão vencidas' }} e não foram pagas:</strong>
+    <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg> Lembrete: {{ despesasVencidas().length === 1 ? 'esta conta está vencida' : 'estas contas estão vencidas' }} e não foram pagas:</strong>
     <ul>
       @for (c of despesasVencidas(); track c.id) {
         <li>
@@ -70,7 +70,7 @@
 
 @if (contasVencendoHoje().length > 0) {
   <div class="lembrete-vencimento" role="alert">
-    <strong>🔔 Lembrete: {{ contasVencendoHoje().length === 1 ? 'esta conta vence hoje' : 'estas contas vencem hoje' }}:</strong>
+    <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg> Lembrete: {{ contasVencendoHoje().length === 1 ? 'esta conta vence hoje' : 'estas contas vencem hoje' }}:</strong>
     <ul>
       @for (c of contasVencendoHoje(); track c.id) {
         <li>
@@ -91,7 +91,7 @@
 
 @if (despesasVencendoEm5Dias().length > 0) {
   <div class="lembrete-proximas" role="alert">
-    <strong>⏳ Lembrete: {{ despesasVencendoEm5Dias().length === 1 ? 'esta conta vence em até 5 dias' : 'estas contas vencem em até 5 dias' }}:</strong>
+    <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Lembrete: {{ despesasVencendoEm5Dias().length === 1 ? 'esta conta vence em até 5 dias' : 'estas contas vencem em até 5 dias' }}:</strong>
     <ul>
       @for (c of despesasVencendoEm5Dias(); track c.id) {
         <li>
@@ -110,7 +110,7 @@
 @if (espacoComprovantes(); as espaco) {
   @if (espaco.usoPercentual >= 85) {
     <div class="lembrete-proximas" role="alert">
-      <strong>💾 Atenção ao disco:</strong>
+      <strong>Atenção ao disco:</strong>
       os comprovantes ocupam {{ formatarBytes(espaco.arquivosBytes) }} em {{ espaco.arquivosQuantidade }} arquivo(s)
       e o disco do servidor está com {{ espaco.usoPercentual | number:'1.0-0' }}% de uso
       ({{ formatarBytes(espaco.discoLivreBytes) }} livres de {{ formatarBytes(espaco.discoTotalBytes) }}).
@@ -119,11 +119,233 @@
   }
 }
 
+@if (resumo(); as r) {
+  <div class="grid-dash grid-resumo">
+    <div class="card card-saldo" [hidden]="cardsService.estaOculto('saldo-periodo')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('saldo-periodo')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Saldo no período</div>
+      <div class="stat-valor" [class.positivo]="r.saldo >= 0" [class.negativo]="r.saldo < 0">
+        {{ moeda(r.saldo) }}
+      </div>
+      <div class="selo-periodo">Entradas menos despesas no período selecionado.</div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('entradas')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('entradas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Entradas</div>
+      <div class="stat-valor positivo">{{ moeda(r.entradas) }}</div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('despesas')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('despesas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Despesas</div>
+      <div class="stat-valor negativo">{{ moeda(r.totalDespesas) }}</div>
+    </div>
+    <div class="card card-membros" [hidden]="cardsService.estaOculto('membros-cadastrados')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('membros-cadastrados')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Membros cadastrados</div>
+      <div class="stat-valor">{{ r.totalMembros }}</div>
+    </div>
+  </div>
+
+  <div class="grid-dash">
+    <div class="card" [hidden]="cardsService.estaOculto('total-dizimos')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('total-dizimos')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Total em dízimos</div>
+      <div class="stat-valor">{{ moeda(r.totalDizimos) }}</div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('total-ofertas')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('total-ofertas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Total em ofertas</div>
+      <div class="stat-valor">{{ moeda(r.totalOfertas) }}</div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('pix')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('pix')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Entradas via PIX</div>
+      <div class="stat-valor">{{ moeda((r.entradasPorFormaPagamento.PIX ?? 0)) }}</div>
+      <div class="muted" style="font-size:.82rem; margin-top:.35rem">
+        Dízimos: {{ moeda((r.dizimosPorFormaPagamento?.PIX ?? 0)) }}<br />
+        Ofertas: {{ moeda((r.ofertasPorFormaPagamento?.PIX ?? 0)) }}
+      </div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('dinheiro')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('dinheiro')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Entradas em dinheiro</div>
+      <div class="stat-valor">{{ moeda((r.entradasPorFormaPagamento.DINHEIRO ?? 0)) }}</div>
+      <div class="muted" style="font-size:.82rem; margin-top:.35rem">
+        Dízimos: {{ moeda((r.dizimosPorFormaPagamento?.DINHEIRO ?? 0)) }}<br />
+        Ofertas: {{ moeda((r.ofertasPorFormaPagamento?.DINHEIRO ?? 0)) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-dash grid-duplo">
+    <div class="card" [hidden]="cardsService.estaOculto('patrimonio-valor')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('patrimonio-valor')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Patrimônio (valor total)</div>
+      <div class="stat-valor">{{ moeda(patrimonioValor()) }}</div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('patrimonio-itens')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('patrimonio-itens')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Itens do patrimônio</div>
+      <div class="stat-valor">{{ patrimonioItens() }}</div>
+      <a routerLink="/patrimonio">Ver patrimônio</a>
+    </div>
+  </div>
+
+  <div class="grid-dash grid-trio">
+    <div class="card" [hidden]="cardsService.estaOculto('reservas')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('reservas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Reservas (saldo total)</div>
+      <div class="stat-valor">{{ moeda(reservasTotal()) }}</div>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('investimentos')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('investimentos')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Investimentos (saldo total)</div>
+      <div class="stat-valor">{{ moeda(investimentosTotal()) }}</div>
+      <a routerLink="/reservas-investimentos">Ver reservas e investimentos</a>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('planejamento')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('planejamento')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Planejamento {{ planejamentoAno() }} — execução receitas</div>
+      <div class="stat-valor">
+        @if (planejamentoExecucao() !== null) {
+          {{ percentualMascarado(planejamentoExecucao()) }}%
+        } @else {
+          <span class="muted" style="font-size:1rem">sem planejamento</span>
+        }
+      </div>
+      <a routerLink="/planejamento">Ver planejamento</a>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('campanhas')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('campanhas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Campanhas ativas ({{ campanhasAtivas().length }})</div>
+      @if (campanhasAtivas().length === 0) {
+        <div class="muted" style="margin-top:.35rem">Nenhuma campanha ativa</div>
+      } @else {
+        <ul style="margin:.5rem 0 0; padding-left:1.2rem">
+          @for (campanha of campanhasAtivas(); track campanha.id) {
+            <li style="margin:.3rem 0">
+              <strong>{{ campanha.nome }}</strong> —
+              {{ percentualFormatado(campanha.percentual) }}%
+              <span class="muted">({{ moeda(campanha.totalArrecadado) }} de {{ moeda(campanha.meta) }})</span>
+            </li>
+          }
+        </ul>
+        <div class="muted" style="margin-top:.4rem">
+          Total arrecadado: {{ moeda(totalArrecadadoCampanhasAtivas()) }}
+        </div>
+      }
+      <a routerLink="/campanhas">Ver campanhas</a>
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('dolar')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('dolar')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Dólar hoje (USD/BRL)</div>
+      @if (dolarHoje(); as dolar) {
+        <div class="stat-valor">{{ dolar.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
+        <span [class.positivo]="dolar.variacaoPct >= 0" [class.negativo]="dolar.variacaoPct < 0">
+          {{ dolar.variacaoPct >= 0 ? '▲' : '▼' }} {{ dolar.variacaoPct | number:'1.2-2' }}% hoje
+        </span>
+        · <span class="muted">{{ formatarDataHora(dolar.atualizadoEm) }}</span>
+      } @else {
+        <div class="stat-valor muted" style="font-size:1rem">
+          {{ carregandoIndicadores() ? 'Buscando cotação…' : 'Indisponível no momento' }}
+        </div>
+      }
+    </div>
+    <div class="card" [hidden]="cardsService.estaOculto('selic')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('selic')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <div class="stat-rotulo">Taxa Selic (a.a.)</div>
+      @if (taxaSelic() !== null) {
+        <div class="stat-valor">{{ taxaSelic() | number:'1.2-2' }}% a.a.</div>
+        <span class="muted">Banco Central · taxa do dia</span>
+      } @else {
+        <div class="stat-valor muted" style="font-size:1rem">
+          {{ carregandoIndicadores() ? 'Buscando taxa…' : 'Indisponível no momento' }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="dash-detalhes">
+    <div class="card card-70-30" [hidden]="cardsService.estaOculto('entradas-70-30')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('entradas-70-30')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <h2 style="margin-top:0">Entradas no período — divisão 70% / 30%</h2>
+      <p class="muted">Duas visualizações das entradas do período selecionado: 70% e 30%.</p>
+
+      <div class="split-layout">
+        <div class="donut" role="img"
+             aria-label="Gráfico de rosca: 70% das entradas e Valor para Despesas 30%"
+             [style.background]="'conic-gradient(var(--brasa) 0% 70%, var(--ambar) 70% 100%)'">
+          <div class="donut-centro">
+            <span>Entradas</span>
+            <strong>{{ moeda(r.entradas) }}</strong>
+          </div>
+        </div>
+
+        <div class="split-detalhes">
+          <div class="split-item">
+            <div class="split-cabecalho">
+              <span><span class="split-ponto ponto-70"></span><strong>70% das entradas</strong></span>
+              <strong>{{ moeda(valorSetentaPorCento()) }}</strong>
+            </div>
+            <div class="barra-trilha"><div class="barra barra-70" style="width: 70%"></div></div>
+          </div>
+
+          <div class="split-item">
+            <div class="split-cabecalho">
+              <span><span class="split-ponto ponto-30"></span><strong>Valor para Despesas 30%</strong></span>
+              <strong>{{ moeda(valorTrintaPorCento()) }}</strong>
+            </div>
+            <div class="barra-trilha"><div class="barra barra-30" style="width: 30%"></div></div>
+          </div>
+
+          <p class="muted" style="margin:0">
+            70% + 30% = {{ moeda(r.entradas) }} (entradas de
+            {{ inicio || 'todo o período' }}@if (fim) { até {{ fim }} }).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-investimento" [hidden]="cardsService.estaOculto('valor-para-investimento')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('valor-para-investimento')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <h2 style="margin-top:0">Valor para Investimento</h2>
+      <div class="stat-valor" [class.positivo]="valorParaInvestimento() >= 0" [class.negativo]="valorParaInvestimento() < 0">
+        {{ moeda(valorParaInvestimento()) }}
+      </div>
+      <p class="muted" style="margin-top:.6rem">
+        Valor para Despesas 30% ({{ moeda(valorTrintaPorCento()) }}) − despesas do período
+        ({{ moeda(r.totalDespesas) }}) = <strong>{{ moeda(valorParaInvestimento()) }}</strong>.
+      </p>
+    </div>
+
+    <div class="card card-ofertas" [hidden]="cardsService.estaOculto('ofertas-por-tipo')">
+      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('ofertas-por-tipo')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
+      <h2 style="margin-top:0">Ofertas por tipo</h2>
+      @if (entradasPorTipo().length === 0) {
+        <p class="muted">Nenhuma oferta no período selecionado.</p>
+      } @else {
+        @for (item of entradasPorTipo(); track item.tipo) {
+          <div class="barra-linha">
+            <span>{{ rotuloTipo(item.tipo) }}</span>
+            <div class="barra-trilha"><div class="barra" [style.width.%]="percentual(item.valor)"></div></div>
+            <span class="barra-valor">{{ moeda(item.valor) }}</span>
+          </div>
+        }
+      }
+      <p class="muted" style="margin-top:1rem">
+        Tipos de oferta: missionária, Escola Bíblica Dominical, assistência social, uso interno congregação e alçada.
+        Pagamentos aceitos: PIX e dinheiro.
+      </p>
+    </div>
+  </div>
+} @else if (!erro()) {
+  <p class="muted">Carregando resumo…</p>
+}
 @if (aniversariantesMes().length + casamentosMes().length > 0) {
 <div class="card" aria-label="Aniversariantes do mês" [hidden]="cardsService.estaOculto('aniversariantes')">
-  <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('aniversariantes')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
+  <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('aniversariantes')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
   <h2 style="margin-top:0">
-    🎂 Aniversariantes do mês — {{ mesAtualNome() }}
+    Aniversariantes do mês — {{ mesAtualNome() }}
     @if (aniversariantesMes().length + casamentosMes().length > 0) {
       <span class="badge badge-paga">{{ aniversariantesMes().length + casamentosMes().length }}</span>
     }
@@ -138,14 +360,14 @@
               <span class="muted">(faz {{ idadeQueFara(aniv) }} anos)</span>
             }
             @if (aniversarioHoje(aniv)) {
-              <span class="badge badge-paga">🎉 hoje!</span>
+              <span class="badge badge-paga">Hoje</span>
             }
           </li>
         }
       </ul>
     }
     @if (casamentosMes().length > 0) {
-      <h3 style="margin:1rem 0 .35rem">💍 Aniversários de casamento</h3>
+      <h3 style="margin:1rem 0 .35rem">Aniversários de casamento</h3>
       <ul style="margin:0; padding-left:1.2rem">
         @for (cas of casamentosMes(); track cas.id) {
           <li style="margin:.35rem 0">
@@ -155,7 +377,7 @@
               <span class="muted">(faz {{ anosDeCasamento(cas) }} anos de casado)</span>
             }
             @if (aniversarioHojeEm(cas.dataCasamento)) {
-              <span class="badge badge-paga">🎉 hoje!</span>
+              <span class="badge badge-paga">Hoje</span>
             }
           </li>
         }
@@ -166,9 +388,9 @@
 
 @if (membrosPararamDeContribuir().length > 0) {
 <div class="card" aria-label="Dizimistas faltantes há mais de 60 dias" [hidden]="cardsService.estaOculto('visita-pastoral')">
-  <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('visita-pastoral')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
+  <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('visita-pastoral')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
   <h2 style="margin-top:0">
-    🙏 Dizimistas faltantes &gt; 60 dias
+    Dizimistas faltantes &gt; 60 dias
     @if (membrosPararamDeContribuir().length > 0) {
       <span class="badge badge-paga">{{ membrosPararamDeContribuir().length }}</span>
     }
@@ -192,225 +414,4 @@
 </div>
 }
 
-@if (resumo(); as r) {
-  <div class="grid grid-4">
-    <div class="card" [hidden]="cardsService.estaOculto('saldo-periodo')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('saldo-periodo')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Saldo no período</div>
-      <div class="stat-valor" [class.positivo]="r.saldo >= 0" [class.negativo]="r.saldo < 0">
-        {{ moeda(r.saldo) }}
-      </div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('entradas')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('entradas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Entradas</div>
-      <div class="stat-valor positivo">{{ moeda(r.entradas) }}</div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('despesas')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('despesas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Despesas</div>
-      <div class="stat-valor negativo">{{ moeda(r.totalDespesas) }}</div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('membros-cadastrados')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('membros-cadastrados')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Membros cadastrados</div>
-      <div class="stat-valor">{{ r.totalMembros }}</div>
-    </div>
-  </div>
-
-  <div class="grid grid-4">
-    <div class="card" [hidden]="cardsService.estaOculto('total-dizimos')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('total-dizimos')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Total em dízimos</div>
-      <div class="stat-valor">{{ moeda(r.totalDizimos) }}</div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('total-ofertas')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('total-ofertas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Total em ofertas</div>
-      <div class="stat-valor">{{ moeda(r.totalOfertas) }}</div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('pix')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('pix')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Entradas via PIX</div>
-      <div class="stat-valor">{{ moeda((r.entradasPorFormaPagamento.PIX ?? 0)) }}</div>
-      <div class="muted" style="font-size:.82rem; margin-top:.35rem">
-        Dízimos: {{ moeda((r.dizimosPorFormaPagamento?.PIX ?? 0)) }}<br />
-        Ofertas: {{ moeda((r.ofertasPorFormaPagamento?.PIX ?? 0)) }}
-      </div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('dinheiro')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('dinheiro')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Entradas em dinheiro</div>
-      <div class="stat-valor">{{ moeda((r.entradasPorFormaPagamento.DINHEIRO ?? 0)) }}</div>
-      <div class="muted" style="font-size:.82rem; margin-top:.35rem">
-        Dízimos: {{ moeda((r.dizimosPorFormaPagamento?.DINHEIRO ?? 0)) }}<br />
-        Ofertas: {{ moeda((r.ofertasPorFormaPagamento?.DINHEIRO ?? 0)) }}
-      </div>
-    </div>
-  </div>
-
-  <div class="grid grid-4">
-    <div class="card" [hidden]="cardsService.estaOculto('patrimonio-valor')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('patrimonio-valor')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Patrimônio (valor total)</div>
-      <div class="stat-valor">{{ moeda(patrimonioValor()) }}</div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('patrimonio-itens')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('patrimonio-itens')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Itens do patrimônio</div>
-      <div class="stat-valor">{{ patrimonioItens() }}</div>
-      <a routerLink="/patrimonio">Ver patrimônio</a>
-    </div>
-  </div>
-
-  <div class="grid grid-4">
-    <div class="card" [hidden]="cardsService.estaOculto('reservas')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('reservas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Reservas (saldo total)</div>
-      <div class="stat-valor">{{ moeda(reservasTotal()) }}</div>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('investimentos')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('investimentos')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Investimentos (saldo total)</div>
-      <div class="stat-valor">{{ moeda(investimentosTotal()) }}</div>
-      <a routerLink="/reservas-investimentos">Ver reservas e investimentos</a>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('planejamento')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('planejamento')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">Planejamento {{ planejamentoAno() }} — execução receitas</div>
-      <div class="stat-valor">
-        @if (planejamentoExecucao() !== null) {
-          {{ percentualMascarado(planejamentoExecucao()) }}%
-        } @else {
-          <span class="muted" style="font-size:1rem">sem planejamento</span>
-        }
-      </div>
-      <a routerLink="/planejamento">Ver planejamento</a>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('campanhas')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('campanhas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">🎯 Campanhas ativas ({{ campanhasAtivas().length }})</div>
-      @if (campanhasAtivas().length === 0) {
-        <div class="muted" style="margin-top:.35rem">Nenhuma campanha ativa</div>
-      } @else {
-        <ul style="margin:.5rem 0 0; padding-left:1.2rem">
-          @for (campanha of campanhasAtivas(); track campanha.id) {
-            <li style="margin:.3rem 0">
-              <strong>{{ campanha.nome }}</strong> —
-              {{ percentualFormatado(campanha.percentual) }}%
-              <span class="muted">({{ moeda(campanha.totalArrecadado) }} de {{ moeda(campanha.meta) }})</span>
-            </li>
-          }
-        </ul>
-        <div class="muted" style="margin-top:.4rem">
-          Total arrecadado: {{ moeda(totalArrecadadoCampanhasAtivas()) }}
-        </div>
-      }
-      <a routerLink="/campanhas">Ver campanhas</a>
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('dolar')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('dolar')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">💵 Dólar hoje (USD/BRL)</div>
-      @if (dolarHoje(); as dolar) {
-        <div class="stat-valor">{{ dolar.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</div>
-        <span [class.positivo]="dolar.variacaoPct >= 0" [class.negativo]="dolar.variacaoPct < 0">
-          {{ dolar.variacaoPct >= 0 ? '▲' : '▼' }} {{ dolar.variacaoPct | number:'1.2-2' }}% hoje
-        </span>
-        · <span class="muted">{{ formatarDataHora(dolar.atualizadoEm) }}</span>
-      } @else {
-        <div class="stat-valor muted" style="font-size:1rem">
-          {{ carregandoIndicadores() ? 'Buscando cotação…' : 'Indisponível no momento' }}
-        </div>
-      }
-    </div>
-    <div class="card" [hidden]="cardsService.estaOculto('selic')">
-      <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('selic')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-      <div class="stat-rotulo">🎯 Taxa Selic (a.a.)</div>
-      @if (taxaSelic() !== null) {
-        <div class="stat-valor">{{ taxaSelic() | number:'1.2-2' }}% a.a.</div>
-        <span class="muted">Banco Central · taxa do dia</span>
-      } @else {
-        <div class="stat-valor muted" style="font-size:1rem">
-          {{ carregandoIndicadores() ? 'Buscando taxa…' : 'Indisponível no momento' }}
-        </div>
-      }
-    </div>
-  </div>
-
-  <div class="card" [hidden]="cardsService.estaOculto('entradas-70-30')">
-    <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('entradas-70-30')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-    <h2 style="margin-top:0">Entradas no período — divisão 70% / 30%</h2>
-    <p class="muted">Duas visualizações das entradas do período selecionado: 70% e 30%.</p>
-
-    <div class="split-layout">
-      <!-- Visualização 1: gráfico de rosca 70% x 30% -->
-      <div class="donut" role="img"
-           aria-label="Gráfico de rosca: 70% das entradas e Valor para Despesas 30%"
-           [style.background]="'conic-gradient(#2563eb 0% 70%, #f59e0b 70% 100%)'">
-        <div class="donut-centro">
-          <span>Entradas</span>
-          <strong>{{ moeda(r.entradas) }}</strong>
-        </div>
-      </div>
-
-      <!-- Visualização 2: cartões + barras dos 70% e dos 30% -->
-      <div class="split-detalhes">
-        <div class="split-item">
-          <div class="split-cabecalho">
-            <span><span class="split-ponto ponto-70"></span><strong>70% das entradas</strong></span>
-            <strong>{{ moeda(valorSetentaPorCento()) }}</strong>
-          </div>
-          <div class="barra-trilha"><div class="barra barra-70" style="width: 70%"></div></div>
-        </div>
-
-        <div class="split-item">
-          <div class="split-cabecalho">
-            <span><span class="split-ponto ponto-30"></span><strong>Valor para Despesas 30%</strong></span>
-            <strong>{{ moeda(valorTrintaPorCento()) }}</strong>
-          </div>
-          <div class="barra-trilha"><div class="barra barra-30" style="width: 30%"></div></div>
-        </div>
-
-        <p class="muted" style="margin:0">
-          70% + 30% = {{ moeda(r.entradas) }} (entradas de
-          {{ inicio || 'todo o período' }}@if (fim) { até {{ fim }} }).
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" [hidden]="cardsService.estaOculto('valor-para-investimento')">
-    <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('valor-para-investimento')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-    <h2 style="margin-top:0">Valor para Investimento</h2>
-    <div class="stat-valor" [class.positivo]="valorParaInvestimento() >= 0" [class.negativo]="valorParaInvestimento() < 0">
-      {{ moeda(valorParaInvestimento()) }}
-    </div>
-    <p class="muted" style="margin:0">
-      Valor para Despesas 30% ({{ moeda(valorTrintaPorCento()) }}) − despesas do período
-      ({{ moeda(r.totalDespesas) }}) = <strong>{{ moeda(valorParaInvestimento()) }}</strong>.
-    </p>
-  </div>
-
-  <div class="card" [hidden]="cardsService.estaOculto('ofertas-por-tipo')">
-    <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('ofertas-por-tipo')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card">✕</button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card">⠿</span>
-    <h2 style="margin-top:0">Ofertas por tipo</h2>
-    @if (entradasPorTipo().length === 0) {
-      <p class="muted">Nenhuma oferta no período selecionado.</p>
-    } @else {
-      @for (item of entradasPorTipo(); track item.tipo) {
-        <div class="barra-linha">
-          <span>{{ rotuloTipo(item.tipo) }}</span>
-          <div class="barra-trilha"><div class="barra" [style.width.%]="percentual(item.valor)"></div></div>
-          <span class="barra-valor">{{ moeda(item.valor) }}</span>
-        </div>
-      }
-    }
-    <p class="muted" style="margin-top:1rem">
-      Tipos de oferta: missionária, Escola Bíblica Dominical, assistência social, uso interno congregação e alçada.
-      Pagamentos aceitos: PIX e dinheiro.
-    </p>
-  </div>
-} @else if (!erro()) {
-  <p class="muted">Carregando resumo…</p>
-}
 </div>

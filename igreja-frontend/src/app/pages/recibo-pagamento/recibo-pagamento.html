@@ -87,7 +87,7 @@
               <button type="button" class="btn-secondary btn-sm" (click)="baixarPdf(r)"
                       [disabled]="gerandoPdfId() === r.id"
                       title="Baixa o PDF idêntico ao recibo em papel, com o logo Assembleia de Deus">
-                {{ gerandoPdfId() === r.id ? 'Gerando PDF…' : '📄 PDF' }}
+                {{ gerandoPdfId() === r.id ? 'Gerando PDF…' : 'PDF' }}
               </button>
               <button type="button" class="btn-secondary btn-sm" (click)="editar(r)">Editar</button>
               <button type="button" class="btn-danger btn-sm" (click)="excluir(r)">Excluir</button>

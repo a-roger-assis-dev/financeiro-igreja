@@ -85,7 +85,7 @@
     <button type="button" (click)="buscar()">Buscar</button>
     <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF com a relação de membros, com o logotipo e o nome Assembleia de Deus PSV">
-      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF de Membros' }}
+      {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF de Membros' }}
     </button>
   </div>
 
@@ -106,7 +106,7 @@
             <td>{{ m.telefone }}</td>
             <td>
               @if (m.dataNascimento) {
-                🎂 {{ m.dataNascimento | date:'dd/MM/yyyy' }}
+                {{ m.dataNascimento | date:'dd/MM/yyyy' }}
                 @if (idadeAnos(m.dataNascimento) !== null) {
                   <span class="muted">({{ idadeAnos(m.dataNascimento) }} anos)</span>
                 }
@@ -119,7 +119,7 @@
             </td>
             <td>
               @if (m.dataCasamento) {
-                💍 {{ m.dataCasamento | date:'dd/MM/yyyy' }}
+                {{ m.dataCasamento | date:'dd/MM/yyyy' }}
                 @if (aniversarioEsteMes(m.dataCasamento)) {
                   <span class="badge pix">este mês</span>
                 }

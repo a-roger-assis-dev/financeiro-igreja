@@ -158,7 +158,7 @@
     <button type="button" (click)="filtrar()">Filtrar</button>
     <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF de despesas no período selecionado, com o logotipo e o nome Assembleia de Deus PSV">
-      {{ gerandoPdf() ? 'Gerando PDF…' : '📄 Relatório PDF' }}
+      {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF' }}
     </button>
     <div class="spacer"></div>
     <strong>Total: {{ total() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
@@ -195,14 +195,14 @@
             <td>
               @if (d.reciboId) {
                 @if (reciboDaDespesa(d); as recibo) {
-                  <span class="badge">🧾 {{ rotuloRecibo(recibo) }}</span>
+                  <span class="badge">{{ rotuloRecibo(recibo) }}</span>
                 } @else {
-                  <span class="badge">🧾 Recibo #{{ d.reciboId }}</span>
+                  <span class="badge">Recibo #{{ d.reciboId }}</span>
                 }
                 <button type="button" class="btn-secondary btn-sm" (click)="baixarPdfRecibo(d)"
                         [disabled]="gerandoPdfReciboId() === d.reciboId"
                         title="Baixa o PDF do recibo de pagamento vinculado a esta despesa">
-                  {{ gerandoPdfReciboId() === d.reciboId ? 'Gerando…' : '📄 PDF' }}
+                  {{ gerandoPdfReciboId() === d.reciboId ? 'Gerando…' : 'PDF' }}
                 </button>
               } @else {
                 —
@@ -210,7 +210,7 @@
             </td>
             <td>
               @if (d.tipoOfertaUtilizada) {
-                <span class="badge">🎁 {{ rotuloTipoOfertaUtilizada(d.tipoOfertaUtilizada) }}</span>
+                <span class="badge">{{ rotuloTipoOfertaUtilizada(d.tipoOfertaUtilizada) }}</span>
               } @else {
                 —
               }

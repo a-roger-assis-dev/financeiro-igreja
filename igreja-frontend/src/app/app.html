@@ -1,53 +1,109 @@
+<app-brasa-fundo />
+
 @if (telaLogin()) {
-  <router-outlet />
+  <div class="login-shell">
+    <button type="button" class="tema-flutuante" (click)="alternarTema()"
+            [attr.aria-label]="modoEscuro() ? 'Ativar modo claro' : 'Ativar modo escuro'"
+            [attr.title]="modoEscuro() ? 'Ativar modo claro' : 'Ativar modo escuro'">
+      @if (modoEscuro()) {
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span>Modo claro</span>
+      } @else {
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span>Modo escuro</span>
+      }
+    </button>
+    <router-outlet />
+  </div>
 } @else {
-<div class="app-shell">
-  <div class="layout">
-    <aside class="sidebar">
+  <div class="app-shell">
+    @if (menuAberto()) {
+      <button type="button" class="sidebar-scrim" (click)="fecharMenu()" aria-label="Fechar menu de navegação"></button>
+    }
+
+    <aside class="sidebar" [class.aberto]="menuAberto()" id="menu-lateral">
       <div class="brand">
         <img class="brand-logo" src="logoAssembleiaDeusMaua.jpeg" alt="Logotipo Assembleia de Deus Mauá" />
-        <div>
-          <strong>Igreja Ev.Assembléia de Deus PSV Mauá</strong>
-          <small>Controle Financeiro</small>
-          <small class="brand-pastor">Pastor: Marcos Barreto</small>
+        <div class="brand-texto">
+          <strong>Assembleia de Deus</strong>
+          <small>PSV Mauá · Tesouraria</small>
+          <small class="brand-pastor">Pastor Marcos Barreto</small>
         </div>
+        <button type="button" class="fechar-gaveta" (click)="fecharMenu()" aria-label="Fechar menu">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
-      <nav>
-        <a routerLink="/dashboard" routerLinkActive="ativo" (click)="aoClicarDashboard()">📊 Dashboard</a>
-        <a routerLink="/membros" routerLinkActive="ativo">👥 Membros</a>
-        <a routerLink="/departamentos" routerLinkActive="ativo">🤝 Departamentos / Responsáveis</a>
-        <a routerLink="/dizimos" routerLinkActive="ativo">💒 Dízimos</a>
-        <a routerLink="/ofertas" routerLinkActive="ativo">🎁 Ofertas</a>
-        <a routerLink="/despesas" routerLinkActive="ativo">🧾 Despesas</a>
-        <a routerLink="/patrimonio" routerLinkActive="ativo">🏛️ Patrimônio</a>
-        <a routerLink="/reservas-investimentos" routerLinkActive="ativo">💰 Reservas e Investimentos</a>
-        <a routerLink="/planejamento" routerLinkActive="ativo">📋 Planejamento</a>
-      <a routerLink="/campanhas" routerLinkActive="ativo">🎯 Campanhas</a>
-      <a routerLink="/consulta-por-membro" routerLinkActive="ativo">🔎 Consulta Histórico Membro</a>
-      <a routerLink="/recibo-pagamento" routerLinkActive="ativo">🧾 RECIBO PAGAMENTO</a>
-      <a routerLink="/fechamento" routerLinkActive="ativo">🔒 Fechamento do Mês</a>
-      <a routerLink="/historico" routerLinkActive="ativo">🕵️ Auditoria</a>
-      <a routerLink="/trocar-senha" routerLinkActive="ativo">🔐 Trocar Senhas</a>
-      <button type="button" class="tema-toggle" (click)="alternarTema()"
-              [attr.title]="modoEscuro() ? 'Voltar ao modo claro' : 'Ativar o modo escuro'">
-        {{ modoEscuro() ? '☀️ Modo claro' : '🌙 Modo escuro' }}
-      </button>
+
+      <nav aria-label="Navegação principal">
+        @for (grupo of grupos; track grupo.titulo) {
+          <div class="nav-grupo">
+            <p class="nav-grupo-titulo">{{ grupo.titulo }}</p>
+            @for (item of grupo.itens; track item.rota) {
+              <a [routerLink]="item.rota" routerLinkActive="ativo"
+                 [attr.aria-current]="null"
+                 (click)="item.rota === '/dashboard' && aoClicarDashboard()">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  @for (d of item.icone; track d) {
+                    <path [attr.d]="d" />
+                  }
+                </svg>
+                <span>{{ item.rotulo }}</span>
+              </a>
+            }
+          </div>
+        }
       </nav>
-      @if (usuario(); as u) {
-        <div class="sidebar-user">
-          <strong>{{ u.nome }}</strong>
-          <small>{{ rotuloCargo(u.cargo) }} · {{ u.email }}</small>
-          <button type="button" class="btn-sair" (click)="sair()">Sair</button>
-        </div>
-      } @else {
-        <p class="sidebar-foot">Acesso restrito ao Pastor e ao Tesoureiro</p>
-      }
+
+      <div class="sidebar-rodape">
+        <button type="button" class="tema-toggle" (click)="alternarTema()"
+                [attr.title]="modoEscuro() ? 'Voltar ao modo claro' : 'Ativar o modo escuro'">
+          @if (modoEscuro()) {
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Modo claro</span>
+          } @else {
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Modo escuro</span>
+          }
+        </button>
+
+        @if (usuario(); as u) {
+          <div class="sidebar-user">
+            <span class="avatar" aria-hidden="true">{{ u.nome.charAt(0) }}</span>
+            <div class="sidebar-user-texto">
+              <strong>{{ u.nome }}</strong>
+              <small>{{ rotuloCargo(u.cargo) }} · {{ u.email }}</small>
+            </div>
+            <button type="button" class="btn-sair" (click)="sair()" title="Encerrar sessão">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+              <span>Sair</span>
+            </button>
+          </div>
+        } @else {
+          <p class="sidebar-foot">Acesso restrito ao Pastor e ao Tesoureiro</p>
+        }
+      </div>
     </aside>
 
-    <main class="conteudo">
-      <router-outlet />
-    </main>
-  </div>
+    <div class="area-principal">
+      <header class="topbar">
+        <button type="button" class="btn-menu" (click)="alternarMenu()"
+                [attr.aria-expanded]="menuAberto()" aria-controls="menu-lateral" aria-label="Abrir menu de navegação">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-contexto">
+          <span class="topbar-rota">{{ tituloRota() }}</span>
+          <span class="topbar-data">{{ hoje }}</span>
+        </div>
+        <span class="topbar-selo">
+          <span class="topbar-ponto" aria-hidden="true"></span>
+          Sessão protegida
+        </span>
+      </header>
 
-</div>
+      <main class="conteudo">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
 }
