@@ -10,12 +10,10 @@
     <div class="row">
       <div class="field" style="flex:2; min-width:220px">
         <label for="membroId">Membro *</label>
-        <select id="membroId" formControlName="membroId">
-          <option value="" disabled>Selecione o membro</option>
-          @for (m of membros(); track m.id) {
-            <option [value]="m.id">{{ m.nome }}</option>
-          }
-        </select>
+        <app-membro-autocomplete inputId="membroId" listaId="dizimo-membro-lista"
+                                 [membros]="membros()" formControlName="membroId"
+                                 placeholder="Digite o nome, e-mail ou CPF do membro"
+                                 ariaLabel="Membro" />
         @if (form.controls.membroId.invalid && form.controls.membroId.touched) {
           <span class="campo-erro">Selecione o membro.</span>
         }
@@ -80,14 +78,12 @@
       <label for="fFim">Fim</label>
       <input id="fFim" type="date" [(ngModel)]="filtroFim" />
     </div>
-    <div class="field inline">
+    <div class="field inline" style="min-width:250px">
       <label for="fMembro">Membro</label>
-      <select id="fMembro" [(ngModel)]="filtroMembroId">
-        <option value="">Todos</option>
-        @for (m of membros(); track m.id) {
-          <option [value]="m.id">{{ m.nome }}</option>
-        }
-      </select>
+      <app-membro-autocomplete inputId="fMembro" listaId="dizimo-filtro-membro-lista"
+                               [membros]="membros()" [(ngModel)]="filtroMembroId"
+                               placeholder="Todos (digite para buscar)"
+                               ariaLabel="Filtrar por membro" />
     </div>
     <div class="field inline">
       <label for="fFormaPagamento">Moeda / Forma</label>

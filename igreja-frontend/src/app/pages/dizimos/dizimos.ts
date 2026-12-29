@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DizimoService } from '../../core/lancamento.service';
 import { ImportarCsvComponent } from '../importacao/importar-csv';
+import { MembroAutocompleteComponent } from '../../shared/membro-autocomplete';
 import { MembroService } from '../../core/membro.service';
 import { RelatorioService } from '../../core/relatorio.service';
 import {
@@ -18,7 +19,7 @@ import {
 
 @Component({
   selector: 'app-dizimos',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, ImportarCsvComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, ImportarCsvComponent, MembroAutocompleteComponent],
   templateUrl: './dizimos.html',
 })
 export class DizimosComponent implements OnInit {

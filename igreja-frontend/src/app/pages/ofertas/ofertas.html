@@ -21,12 +21,10 @@
       </div>
       <div class="field" style="flex:2; min-width:220px">
         <label for="membroId">Membro (opcional)</label>
-        <select id="membroId" formControlName="membroId">
-          <option value="">Anônima / visitante</option>
-          @for (m of membros(); track m.id) {
-            <option [value]="m.id">{{ m.nome }}</option>
-          }
-        </select>
+        <app-membro-autocomplete inputId="membroId" listaId="oferta-membro-lista"
+                                 [membros]="membros()" formControlName="membroId"
+                                 placeholder="Anônima / visitante · buscar"
+                                 ariaLabel="Membro da oferta" />
       </div>
       <div class="field inline">
         <label for="valor">Valor (R$) *</label>
@@ -114,14 +112,12 @@
         }
       </select>
     </div>
-    <div class="field inline">
+    <div class="field inline" style="min-width:250px">
       <label for="fMembro">Membro</label>
-      <select id="fMembro" [(ngModel)]="filtroMembroId">
-        <option value="">Todos</option>
-        @for (m of membros(); track m.id) {
-          <option [value]="m.id">{{ m.nome }}</option>
-        }
-      </select>
+      <app-membro-autocomplete inputId="fMembro" listaId="oferta-filtro-membro-lista"
+                               [membros]="membros()" [(ngModel)]="filtroMembroId"
+                               placeholder="Todos (digite para buscar)"
+                               ariaLabel="Filtrar por membro" />
     </div>
     <div class="field inline">
       <label for="fCampanha">Campanha</label>

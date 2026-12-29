@@ -78,11 +78,50 @@
     <span class="muted">Todos os aniversários de nascimento e de casamento aparecem ou nenhum aparece.</span>
   </div>
   <div class="row" style="margin-bottom:1rem">
-    <div class="field" style="flex:1; min-width:220px">
+    <div class="field busca-autocomplete" (focusout)="aoSairDoCampo($event)">
       <label for="busca">Buscar por nome, e-mail ou CPF</label>
-      <input id="busca" [(ngModel)]="buscando" (keyup.enter)="buscar()" placeholder="Digite e pressione Enter" />
+      <div class="busca-campo">
+        <svg class="icone busca-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input #buscaInput id="busca" type="text" role="combobox" autocomplete="off"
+               aria-autocomplete="list" aria-controls="busca-sugestoes"
+               [attr.aria-expanded]="sugestoesAbertas()"
+               [attr.aria-activedescendant]="indiceSugestao() >= 0 ? 'busca-sugestao-' + sugestoes()[indiceSugestao()].id : null"
+               [(ngModel)]="buscando"
+               (ngModelChange)="aoDigitar($event)"
+               (focus)="aoFocar()"
+               (keydown)="aoTeclarBusca($event)"
+               placeholder="Digite para buscar por nome, e-mail ou CPF" />
+        @if (buscando) {
+          <button type="button" class="btn-limpar-busca" (click)="limparBusca()"
+                  title="Limpar busca" aria-label="Limpar busca">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        }
+      </div>
+      @if (sugestoesAbertas()) {
+        <ul class="busca-sugestoes" id="busca-sugestoes" role="listbox" aria-label="Sugestões de membros">
+          @if (sugestoes().length === 0) {
+            <li class="sugestao-vazia">Nenhum membro encontrado.</li>
+          } @else {
+            @for (m of sugestoes(); track m.id; let i = $index) {
+              <li role="option" [id]="'busca-sugestao-' + m.id"
+                  [attr.aria-selected]="indiceSugestao() === i"
+                  [class.ativa]="indiceSugestao() === i"
+                  (mousedown)="$event.preventDefault()"
+                  (mouseenter)="indiceSugestao.set(i)"
+                  (click)="selecionarSugestao(m)">
+                <span class="sugestao-nome">{{ m.nome }}</span>
+                <span class="sugestao-meta">
+                  {{ rotuloCargo(m.cargo ?? 'MEMBRO') }}
+                  @if (m.email) { · {{ m.email }} }
+                  @if (m.cpf) { · CPF {{ m.cpf }} }
+                </span>
+              </li>
+            }
+          }
+        </ul>
+      }
     </div>
-    <button type="button" (click)="buscar()">Buscar</button>
     <button type="button" (click)="baixarRelatorioPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF com a relação de membros, com o logotipo e o nome Assembleia de Deus PSV">
       {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF de Membros' }}

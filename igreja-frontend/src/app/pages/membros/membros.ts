@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MembroService } from '../../core/membro.service';
@@ -17,7 +17,7 @@ import {
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './membros.html',
 })
-export class MembrosComponent implements OnInit {
+export class MembrosComponent implements OnInit, OnDestroy {
   private readonly service = inject(MembroService);
   private readonly relatorioService = inject(RelatorioService);
   private readonly configuracaoService = inject(ConfiguracaoService);
@@ -36,6 +36,13 @@ export class MembrosComponent implements OnInit {
   sucesso = signal('');
   editandoId = signal<number | null>(null);
   buscando = '';
+  /** Sugestões do autocomplete de busca. */
+  sugestoes = signal<Membro[]>([]);
+  sugestoesAbertas = signal(false);
+  indiceSugestao = signal(-1);
+  private timerBusca: ReturnType<typeof setTimeout> | null = null;
+  private buscaSeq = 0;
+  @ViewChild('buscaInput') buscaInput?: ElementRef<HTMLInputElement>;
 
   readonly cargos = CARGOS_MEMBRO;
   rotuloCargo = rotuloCargoMembro;
@@ -74,20 +81,130 @@ export class MembrosComponent implements OnInit {
     });
   }
 
+  ngOnDestroy(): void {
+    this.cancelarTimerBusca();
+  }
+
+  private cancelarTimerBusca(): void {
+    if (this.timerBusca) {
+      clearTimeout(this.timerBusca);
+      this.timerBusca = null;
+    }
+  }
+
   carregar(pagina: number = this.paginaAtual()): void {
+    this.consultar(this.buscando.trim(), pagina, false);
+  }
+
+  private consultar(termo: string, pagina: number, comSugestoes: boolean): void {
+    const seq = ++this.buscaSeq;
     this.erro.set('');
-    this.service.listarPaginado(this.buscando || undefined, pagina, this.tamanhoPagina).subscribe({
+    this.service.listarPaginado(termo || undefined, pagina, this.tamanhoPagina).subscribe({
       next: (res) => {
+        if (seq !== this.buscaSeq) return;
         this.membros.set(res.conteudo);
         this.paginaAtual.set(res.pagina);
         this.totalPaginas.set(res.totalPaginas);
         this.totalElementos.set(res.totalElementos);
+        if (comSugestoes) {
+          this.sugestoes.set(res.conteudo.slice(0, 6));
+          this.sugestoesAbertas.set(true);
+          this.indiceSugestao.set(-1);
+        } else {
+          this.sugestoesAbertas.set(false);
+          this.indiceSugestao.set(-1);
+        }
       },
-      error: (err) => this.erro.set(mensagemErro(err)),
+      error: (err) => {
+        if (seq !== this.buscaSeq) return;
+        this.erro.set(mensagemErro(err));
+      },
     });
   }
 
+  /** Digitou na busca: filtra a tabela e abre sugestões após uma breve pausa. */
+  aoDigitar(valor: string): void {
+    this.buscando = valor;
+    this.indiceSugestao.set(-1);
+    this.cancelarTimerBusca();
+    const termo = valor.trim();
+    if (!termo) {
+      this.sugestoes.set([]);
+      this.sugestoesAbertas.set(false);
+    }
+    this.timerBusca = setTimeout(() => {
+      this.timerBusca = null;
+      this.consultar(termo, 0, termo.length > 0);
+    }, 250);
+  }
+
+  aoFocar(): void {
+    if (this.buscando.trim() && this.sugestoes().length > 0) {
+      this.sugestoesAbertas.set(true);
+    }
+  }
+
+  aoSairDoCampo(event: FocusEvent): void {
+    const atual = event.currentTarget as HTMLElement | null;
+    const destino = event.relatedTarget as Node | null;
+    if (!atual || !destino || !atual.contains(destino)) {
+      this.sugestoesAbertas.set(false);
+      this.indiceSugestao.set(-1);
+    }
+  }
+
+  aoTeclarBusca(event: KeyboardEvent): void {
+    const sugestoes = this.sugestoes();
+    const aberto = this.sugestoesAbertas();
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (!aberto && this.buscando.trim()) {
+        this.sugestoesAbertas.set(true);
+      }
+      if (sugestoes.length > 0) {
+        this.indiceSugestao.update((i) => (i + 1) % sugestoes.length);
+      }
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (sugestoes.length > 0) {
+        this.indiceSugestao.update((i) => (i - 1 + sugestoes.length) % sugestoes.length);
+      }
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const indice = this.indiceSugestao();
+      if (aberto && indice >= 0 && sugestoes[indice]) {
+        this.selecionarSugestao(sugestoes[indice]);
+      } else {
+        this.buscar();
+      }
+    } else if (event.key === 'Escape') {
+      this.sugestoesAbertas.set(false);
+      this.indiceSugestao.set(-1);
+    }
+  }
+
+  selecionarSugestao(membro: Membro): void {
+    this.cancelarTimerBusca();
+    this.buscando = membro.nome;
+    this.sugestoesAbertas.set(false);
+    this.indiceSugestao.set(-1);
+    this.paginaAtual.set(0);
+    this.consultar(membro.nome, 0, false);
+  }
+
+  limparBusca(): void {
+    this.cancelarTimerBusca();
+    this.buscando = '';
+    this.sugestoes.set([]);
+    this.sugestoesAbertas.set(false);
+    this.indiceSugestao.set(-1);
+    this.paginaAtual.set(0);
+    this.consultar('', 0, false);
+    this.buscaInput?.nativeElement.focus();
+  }
+
   buscar(): void {
+    this.cancelarTimerBusca();
     this.paginaAtual.set(0);
     this.carregar(0);
   }
