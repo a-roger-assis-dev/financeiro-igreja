@@ -55,14 +55,12 @@
         <label for="observacao">Observação</label>
         <input id="observacao" formControlName="observacao" placeholder="Opcional" />
       </div>
-      <div class="field inline">
+      <div class="field inline" style="min-width:240px">
         <label for="membroId">Membro vinculado</label>
-        <select id="membroId" formControlName="membroId" title="Opcional — vincule a despesa a um membro quando aplicável">
-          <option value="">Nenhum membro</option>
-          @for (m of membros(); track m.id) {
-            <option [value]="m.id">{{ m.nome }} · {{ cargoDoMembroId(m.id) }}</option>
-          }
-        </select>
+        <app-membro-autocomplete inputId="membroId" listaId="despesa-membro-lista"
+                                 [membros]="membros()" formControlName="membroId"
+                                 placeholder="Nenhum membro · buscar"
+                                 ariaLabel="Membro vinculado à despesa" />
       </div>
       <div class="field inline">
         <label for="buscaRecibo">Recibo de pagamento — buscar por nome</label>

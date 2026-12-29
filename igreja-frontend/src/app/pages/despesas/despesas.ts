@@ -5,6 +5,7 @@ import { DespesaService } from '../../core/lancamento.service';
 import { MembroService } from '../../core/membro.service';
 import { ReciboService } from '../../core/recibo.service';
 import { RelatorioService } from '../../core/relatorio.service';
+import { MembroAutocompleteComponent } from '../../shared/membro-autocomplete';
 import {
   CATEGORIAS_DESPESA,
   CategoriaDespesa,
@@ -25,7 +26,7 @@ import {
 
 @Component({
   selector: 'app-despesas',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, MembroAutocompleteComponent],
   templateUrl: './despesas.html',
 })
 export class DespesasComponent implements OnInit {
