@@ -254,6 +254,13 @@ export class DespesasComponent implements OnInit {
       reciboId: d.reciboId != null ? String(d.reciboId) : '',
       tipoOfertaUtilizada: d.tipoOfertaUtilizada ?? '',
     });
+    this.rolarParaTopo();
+  }
+
+  /** Leva o usuário ao topo da página para ver o formulário de edição. */
+  private rolarParaTopo(): void {
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
   }
 
   cancelar(): void {

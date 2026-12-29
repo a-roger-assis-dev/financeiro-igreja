@@ -226,6 +226,13 @@ export class OfertasComponent implements OnInit {
       campanhaId: o.campanhaId ? String(o.campanhaId) : '',
       contabilizarDashboard: o.contabilizarDashboard !== false,
     });
+    this.rolarParaTopo();
+  }
+
+  /** Leva o usuário ao topo da página para ver o formulário de edição. */
+  private rolarParaTopo(): void {
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
   }
 
   cancelar(): void {

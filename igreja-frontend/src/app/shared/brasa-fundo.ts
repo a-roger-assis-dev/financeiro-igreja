@@ -57,19 +57,17 @@ interface Ember {
       overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(120% 70% at 50% 112%, color-mix(in srgb, var(--brasa) 26%, transparent) 0%, transparent 62%),
-        radial-gradient(70% 45% at 88% -8%, color-mix(in srgb, var(--ambar) 10%, transparent) 0%, transparent 70%),
+        radial-gradient(115% 62% at 50% 114%, color-mix(in srgb, var(--brasa) 13%, transparent) 0%, transparent 64%),
         var(--color-bg);
     }
     :host(.alerta) {
       background:
-        radial-gradient(130% 80% at 50% 116%, color-mix(in srgb, var(--negativo) 34%, transparent) 0%, transparent 66%),
-        radial-gradient(70% 45% at 88% -8%, color-mix(in srgb, var(--brasa) 12%, transparent) 0%, transparent 70%),
+        radial-gradient(120% 70% at 50% 116%, color-mix(in srgb, var(--negativo) 20%, transparent) 0%, transparent 66%),
         var(--color-bg);
     }
     :host(.selado) {
       background:
-        radial-gradient(120% 60% at 50% 110%, color-mix(in srgb, var(--ambar) 14%, transparent) 0%, transparent 58%),
+        radial-gradient(115% 56% at 50% 112%, color-mix(in srgb, var(--ambar) 9%, transparent) 0%, transparent 60%),
         var(--color-bg);
     }
     .brasa-canvas {
@@ -93,9 +91,9 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
   private raf = 0;
   private ultimoQuadro = 0;
   private reduzido = false;
-  private corBrasa = '#ff6a2b';
-  private corAmbar = '#ffb24a';
-  private corNegativo = '#ff7a66';
+  private corBrasa = '#e8602a';
+  private corAmbar = '#d3a04a';
+  private corNegativo = '#e88474';
   private observadorTema: MutationObserver | null = null;
   private limparTema: (() => void) | null = null;
   private visivel = true;
@@ -165,9 +163,9 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
 
   private lerCores(): void {
     const estilo = getComputedStyle(document.documentElement);
-    this.corBrasa = estilo.getPropertyValue('--brasa').trim() || '#ff6a2b';
-    this.corAmbar = estilo.getPropertyValue('--ambar').trim() || '#ffb24a';
-    this.corNegativo = estilo.getPropertyValue('--negativo').trim() || '#ff7a66';
+    this.corBrasa = estilo.getPropertyValue('--brasa').trim() || '#e8602a';
+    this.corAmbar = estilo.getPropertyValue('--ambar').trim() || '#d3a04a';
+    this.corNegativo = estilo.getPropertyValue('--negativo').trim() || '#e88474';
     if (this.reduzido) this.desenhar(0);
   }
 
@@ -191,9 +189,9 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
 
   private quantidade(): number {
     const estado = this.brasa.estado();
-    const base = Math.round((this.largura / 1440) * 34) + 10;
-    const fator = estado === 'selado' ? 0.55 : estado === 'alerta' ? 1.35 : 1;
-    return Math.max(8, Math.min(64, Math.round(base * fator)));
+    const base = Math.round((this.largura / 1440) * 20) + 6;
+    const fator = estado === 'selado' ? 0.5 : estado === 'alerta' ? 1.3 : 1;
+    return Math.max(5, Math.min(36, Math.round(base * fator)));
   }
 
   private povoar(): void {
@@ -205,19 +203,19 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
   private novoEmber(inicial: boolean): Ember {
     const estado = this.brasa.estado();
     const faixa = this.altura;
-    const alturaBrasa = Math.min(132, Math.max(64, faixa * 0.13));
-    const quente = estado === 'alerta' ? Math.random() < 0.55 : Math.random() < 0.22;
-    const duracao = (estado === 'selado' ? 7 : estado === 'alerta' ? 3.4 : 5.4) + Math.random() * 3.6;
+    const alturaBrasa = Math.min(84, Math.max(44, faixa * 0.09));
+    const quente = estado === 'alerta' ? Math.random() < 0.5 : Math.random() < 0.2;
+    const duracao = (estado === 'selado' ? 8 : estado === 'alerta' ? 4 : 6.2) + Math.random() * 3.2;
     return {
       x: Math.random() * this.largura,
-      y: inicial ? this.altura - Math.random() * alturaBrasa : this.altura - Math.random() * 14,
-      vx: (Math.random() - 0.5) * (estado === 'alerta' ? 16 : 8),
-      vy: -(estado === 'selado' ? 7 : estado === 'alerta' ? 24 : 13) * (0.6 + Math.random() * 0.7),
-      r: 0.8 + Math.random() * (estado === 'alerta' ? 2.8 : 2.1),
+      y: inicial ? this.altura - Math.random() * alturaBrasa : this.altura - Math.random() * 10,
+      vx: (Math.random() - 0.5) * (estado === 'alerta' ? 10 : 5),
+      vy: -(estado === 'selado' ? 3 : estado === 'alerta' ? 15 : 8) * (0.6 + Math.random() * 0.6),
+      r: 0.7 + Math.random() * (estado === 'alerta' ? 2 : 1.5),
       vida: inicial ? Math.random() * duracao : 0,
       duracao,
       fase: Math.random() * Math.PI * 2,
-      brilho: 0.35 + Math.random() * 0.65,
+      brilho: 0.3 + Math.random() * 0.55,
       quente,
     };
   }
@@ -256,7 +254,7 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
     for (let i = 0; i < this.embers.length; i++) {
       const e = this.embers[i];
       e.vida += dt;
-      e.x += (e.vx + Math.sin(e.vida * 1.4 + e.fase) * (estado === 'alerta' ? 14 : 7)) * dt;
+      e.x += (e.vx + Math.sin(e.vida * 1.3 + e.fase) * (estado === 'alerta' ? 9 : 4)) * dt;
       e.y += e.vy * dt * (estado === 'selado' ? Math.max(0.25, 1 - e.vida / e.duracao) : 1);
       if (estado === 'selado') e.vy += 4 * dt;
       if (e.vida >= e.duracao || e.y > this.altura + 12) {
@@ -270,10 +268,10 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
     if (!ctx) return;
     ctx.clearRect(0, 0, this.largura, this.altura);
     const estado = this.brasa.estado();
-    const alturaBrasa = Math.min(132, Math.max(64, this.altura * 0.13));
+    const alturaBrasa = Math.min(84, Math.max(44, this.altura * 0.09));
 
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = 'source-over';
 
     for (const e of this.embers) {
       if (this.reduzido) {
@@ -285,19 +283,19 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
       const entrada = Math.min(1, progresso * 6);
       const saida = 1 - Math.max(0, (progresso - 0.55) / 0.45);
       const vida = this.reduzido ? 0.62 : entrada * saida;
-      const cintilar = this.reduzido ? 0.72 : 0.72 + Math.sin(tempo * 2.6 + e.fase) * 0.28;
-      const alfa = Math.max(0, Math.min(0.62, vida * e.brilho * cintilar * (estado === 'selado' ? 0.55 : 1)));
+      const cintilar = this.reduzido ? 0.76 : 0.78 + Math.sin(tempo * 2.2 + e.fase) * 0.22;
+      const alfa = Math.max(0, Math.min(0.4, vida * e.brilho * cintilar * (estado === 'selado' ? 0.5 : 1)));
       if (alfa <= 0.01) continue;
 
       const corBase = e.quente || estado === 'alerta' ? this.corNegativo : this.corBrasa;
       const corPonta = e.quente ? this.corAmbar : this.corAmbar;
-      const gradiente = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4.2);
+      const gradiente = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4.6);
       gradiente.addColorStop(0, this.comAlfa(corPonta, alfa));
-      gradiente.addColorStop(0.35, this.comAlfa(corBase, alfa * 0.75));
+      gradiente.addColorStop(0.38, this.comAlfa(corBase, alfa * 0.7));
       gradiente.addColorStop(1, this.comAlfa(corBase, 0));
       ctx.fillStyle = gradiente;
       ctx.beginPath();
-      ctx.arc(e.x, e.y, e.r * 4.2, 0, Math.PI * 2);
+      ctx.arc(e.x, e.y, e.r * 4.6, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -308,7 +306,7 @@ export class BrasaFundo implements AfterViewInit, OnDestroy {
     const limpo = hex.replace('#', '');
     const cheio = limpo.length === 3 ? limpo.split('').map((c) => c + c).join('') : limpo;
     const n = parseInt(cheio.substring(0, 6), 16);
-    if (isNaN(n)) return `rgba(255, 106, 43, ${alfa})`;
+    if (isNaN(n)) return `rgba(232, 96, 42, ${alfa})`;
     const r = (n >> 16) & 255;
     const g = (n >> 8) & 255;
     const b = n & 255;

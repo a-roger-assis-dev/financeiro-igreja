@@ -379,7 +379,10 @@ export const rotuloStatusCampanha = (status: StatusCampanha): string => {
 export interface ResumoFinanceiro {
   totalDizimos: number;
   totalOfertas: number;
+  /** Todas as despesas do período (pagas e não pagas), exibidas no card. */
   totalDespesas: number;
+  /** Somente despesas pagas do período, usadas nas bases de cálculo do dashboard. */
+  totalDespesasPagas: number;
   entradas: number;
   saldo: number;
   ofertasPorTipo: Partial<Record<TipoOferta, number>>;

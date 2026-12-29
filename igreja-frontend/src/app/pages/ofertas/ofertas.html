@@ -157,9 +157,10 @@
   @if (ofertas().length === 0) {
     <p class="muted">Nenhuma oferta encontrada.</p>
   } @else {
+    <div class="tabela-rolagem">
     <table>
       <thead>
-        <tr><th>Data</th><th>Tipo</th><th>Membro</th><th>Campanha</th><th>Dashboard</th><th>Forma</th><th>Observação</th><th class="valor">Valor</th><th>Ações</th></tr>
+        <tr><th>Data</th><th>Tipo</th><th>Membro</th><th>Campanha</th><th>Dashboard</th><th>Forma</th><th>Observação</th><th class="valor">Valor</th><th class="acoes-coluna">Ações</th></tr>
       </thead>
       <tbody>
         @for (o of ofertas(); track o.id) {
@@ -189,18 +190,21 @@
             <td><span class="badge" [class.pix]="o.formaPagamento === 'PIX'" [class.dinheiro]="o.formaPagamento === 'DINHEIRO'">{{ rotuloForma(o.formaPagamento) }}</span></td>
             <td>{{ o.observacao || '—' }}</td>
             <td class="valor">{{ o.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
-            <td>
-              <button type="button" class="btn-secondary btn-sm" (click)="editar(o)">Editar</button>
-              @if (o.temComprovante) {
-                <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(o)" [title]="'Comprovante: ' + (o.comprovanteNome || '')">Ver</button>
-                <button type="button" class="btn-danger btn-sm" (click)="removerComprovante(o)" title="Remover comprovante">Remover anexo</button>
-              }
-              <button type="button" class="btn-danger btn-sm" (click)="excluir(o)">Excluir</button>
+            <td class="acoes-coluna">
+              <div class="acoes-celula">
+                <button type="button" class="btn-secondary btn-sm" (click)="editar(o)">Editar</button>
+                @if (o.temComprovante) {
+                  <button type="button" class="btn-secondary btn-sm" (click)="verComprovante(o)" [title]="'Comprovante: ' + (o.comprovanteNome || '')">Ver</button>
+                  <button type="button" class="btn-danger btn-sm" (click)="removerComprovante(o)" title="Remover comprovante">Remover anexo</button>
+                }
+                <button type="button" class="btn-danger btn-sm" (click)="excluir(o)">Excluir</button>
+              </div>
             </td>
           </tr>
         }
       </tbody>
     </table>
+    </div>
 
     <div class="row" style="margin-top:1rem; align-items:center">
       <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"

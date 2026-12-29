@@ -40,6 +40,7 @@ class DespesaServiceTest {
         }
         public void deleteById(Long id) { dados.removeIf(d -> id.equals(d.getId())); }
         public BigDecimal somar(LocalDate i, LocalDate f) { return BigDecimal.ZERO; }
+        public BigDecimal somarPagas(LocalDate i, LocalDate f) { return BigDecimal.ZERO; }
     }
 
     private Despesa despesa(String descricao, LocalDate vencimento, boolean paga) {

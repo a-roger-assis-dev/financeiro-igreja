@@ -1,268 +1,268 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T14:10:00.000Z",
+  "generatedAt": "2026-12-27T16:10:00.000Z",
   "title": "Design System: Igreja Financeiro",
   "extensions": {
     "colorMeta": {
-      "noite": {
+      "grafite": {
         "role": "neutral",
-        "displayName": "Noite quente",
-        "canonical": "#0d0907",
+        "displayName": "Grafite quente",
+        "canonical": "#0b0a09",
         "tonalRamp": [
-          "#0d0907",
-          "#1a110c",
-          "#2a1c13",
-          "#3e2a1d",
-          "#5c4030",
-          "#7f604b",
-          "#ab9179",
-          "#e6d7c9"
+          "#0b0a09",
+          "#1c1a17",
+          "#2d2925",
+          "#433d37",
+          "#5f574e",
+          "#877a6e",
+          "#b1a8a0",
+          "#dad6d2"
         ]
       },
       "carvao": {
         "role": "neutral",
         "displayName": "Carvão",
-        "canonical": "#18110d",
+        "canonical": "#12100e",
         "tonalRamp": [
-          "#0f0a08",
-          "#18110d",
-          "#261a13",
-          "#38271c",
-          "#4f3828",
-          "#72543f",
-          "#9f856f",
-          "#e2d4c6"
+          "#12100e",
+          "#1d1a16",
+          "#2e2924",
+          "#453d36",
+          "#62574c",
+          "#8a7a6b",
+          "#b3a89d",
+          "#dbd6d1"
         ]
       },
       "carvao-alto": {
         "role": "neutral",
         "displayName": "Carvão alto",
-        "canonical": "#221711",
+        "canonical": "#1a1613",
         "tonalRamp": [
-          "#120c09",
-          "#1c130e",
-          "#221711",
-          "#33231a",
-          "#4a3325",
-          "#6b4e3b",
-          "#967a64",
-          "#d9c8b9"
+          "#0f0c0b",
+          "#1a1613",
+          "#2f2822",
+          "#473c34",
+          "#645549",
+          "#8d7867",
+          "#b6a69b",
+          "#ddd5d0"
         ]
       },
       "areia": {
         "role": "neutral",
         "displayName": "Areia",
-        "canonical": "#f8efe6",
+        "canonical": "#f1e9df",
         "tonalRamp": [
-          "#3a2a1e",
-          "#5a4332",
-          "#806550",
-          "#a98d76",
-          "#cdb7a5",
-          "#e4d5c8",
-          "#f1e6db",
-          "#f8efe6"
+          "#110d08",
+          "#221a11",
+          "#372a1b",
+          "#534028",
+          "#755a38",
+          "#a57f50",
+          "#c7ac8a",
+          "#f1e9df"
         ]
       },
       "areia-suave": {
         "role": "neutral",
         "displayName": "Areia suave",
-        "canonical": "#d9c7b6",
+        "canonical": "#cdbfb1",
         "tonalRamp": [
-          "#3b2c21",
-          "#594334",
-          "#7d624f",
-          "#a48670",
-          "#bda490",
-          "#cdb8a6",
-          "#d9c7b6",
-          "#eadfd4"
+          "#100d0a",
+          "#1f1a14",
+          "#322920",
+          "#4b3d30",
+          "#6a5744",
+          "#957a60",
+          "#cdbfb1",
+          "#dfd6cd"
         ]
       },
-      "cinza-dourado": {
+      "cinza-quente": {
         "role": "neutral",
-        "displayName": "Cinza-dourado",
-        "canonical": "#a99685",
+        "displayName": "Cinza quente",
+        "canonical": "#93867a",
         "tonalRamp": [
-          "#3a2d24",
-          "#564438",
-          "#755f4f",
-          "#8f7866",
-          "#a99685",
-          "#bfae9f",
-          "#d3c6ba",
-          "#e8dfd7"
+          "#0e0d0b",
+          "#1c1917",
+          "#2d2925",
+          "#443d37",
+          "#60564e",
+          "#93867a",
+          "#b1a89f",
+          "#dad6d2"
         ]
       },
       "brasa": {
         "role": "primary",
         "displayName": "Brasa",
-        "canonical": "#ff6a2b",
+        "canonical": "#e8602a",
         "tonalRamp": [
-          "#3a1306",
-          "#611f08",
-          "#8a2f0c",
-          "#b74314",
-          "#e2561f",
-          "#ff6a2b",
-          "#ff9365",
-          "#ffc3a8"
+          "#531e09",
+          "#812f0e",
+          "#af3f13",
+          "#d44d17",
+          "#e8602a",
+          "#eb7647",
+          "#f19f7e",
+          "#f8cbba"
         ]
       },
       "brasa-hover": {
         "role": "primary",
         "displayName": "Brasa hover",
-        "canonical": "#ff8449",
+        "canonical": "#f2733e",
         "tonalRamp": [
-          "#40200e",
-          "#642f12",
-          "#8a4218",
-          "#b05620",
-          "#dd6c30",
-          "#ff8449",
-          "#ffa477",
-          "#ffc9ad"
+          "#561d06",
+          "#862e09",
+          "#b63e0c",
+          "#dc4b0f",
+          "#f06023",
+          "#f2733e",
+          "#f69e79",
+          "#facbb7"
         ]
       },
-      "ambar": {
+      "latao": {
         "role": "secondary",
-        "displayName": "Âmbar",
-        "canonical": "#ffb24a",
+        "displayName": "Latão",
+        "canonical": "#d3a04a",
         "tonalRamp": [
-          "#3d2608",
-          "#603b0a",
-          "#85540f",
-          "#ab6f16",
-          "#d58d22",
-          "#ffb24a",
-          "#ffc77a",
-          "#ffe0b5"
+          "#422f10",
+          "#6b4d1a",
+          "#946a24",
+          "#bd882e",
+          "#d3a04a",
+          "#dbb16b",
+          "#e7cb9d",
+          "#f2e3ca"
         ]
       },
       "oliva": {
         "role": "tertiary",
         "displayName": "Oliva",
-        "canonical": "#b3cf7d",
+        "canonical": "#a4c08a",
         "tonalRamp": [
-          "#2d3a18",
-          "#435726",
-          "#5c7735",
-          "#769647",
-          "#94b260",
-          "#b3cf7d",
-          "#c8de9f",
-          "#e1efc6"
+          "#2d3c20",
+          "#475d32",
+          "#607e44",
+          "#799f56",
+          "#93b474",
+          "#a4c08a",
+          "#c6d8b6",
+          "#e0ead7"
         ]
       },
-      "coral": {
+      "terracota": {
         "role": "tertiary",
-        "displayName": "Coral",
-        "canonical": "#ff8b78",
+        "displayName": "Terracota",
+        "canonical": "#e88474",
         "tonalRamp": [
-          "#3e1711",
-          "#63241a",
-          "#8b3527",
-          "#b34a38",
-          "#e26853",
-          "#ff8b78",
-          "#ffaca0",
-          "#ffd2cb"
+          "#4f160d",
+          "#7b2214",
+          "#a62f1c",
+          "#d23b23",
+          "#e15c47",
+          "#e88474",
+          "#efaa9f",
+          "#f6d1ca"
         ]
       },
-      "bordo": {
+      "borda": {
         "role": "neutral",
-        "displayName": "Bordô",
-        "canonical": "#33241b",
+        "displayName": "Borda",
+        "canonical": "#28221d",
         "tonalRamp": [
-          "#140e0a",
-          "#211710",
-          "#33241b",
-          "#4a3528",
-          "#634a39",
-          "#826653",
-          "#a38a77",
-          "#c9b8aa"
+          "#0f0d0b",
+          "#1e1915",
+          "#28221d",
+          "#473c33",
+          "#655549",
+          "#8e7967",
+          "#b6a79a",
+          "#ddd6d0"
         ]
       },
-      "bordo-forte": {
+      "borda-forte": {
         "role": "neutral",
-        "displayName": "Bordô forte",
-        "canonical": "#513829",
+        "displayName": "Borda forte",
+        "canonical": "#3e342c",
         "tonalRamp": [
-          "#1e140f",
-          "#2f2018",
-          "#422d21",
-          "#513829",
-          "#6c4d3a",
-          "#8d6a55",
-          "#b08f7a",
-          "#d6beaf"
+          "#0f0d0b",
+          "#1e1915",
+          "#302822",
+          "#3e342c",
+          "#655548",
+          "#8f7866",
+          "#b7a79a",
+          "#ddd5cf"
         ]
       },
       "entrada": {
         "role": "neutral",
         "displayName": "Entrada",
-        "canonical": "#120c09",
+        "canonical": "#0e0c0b",
         "tonalRamp": [
-          "#0b0705",
-          "#120c09",
-          "#1e140f",
-          "#312017",
-          "#483023",
-          "#644634",
-          "#886651",
-          "#b79d8a"
+          "#0e0c0b",
+          "#1d1816",
+          "#2e2724",
+          "#453b36",
+          "#61534c",
+          "#89766c",
+          "#b3a59e",
+          "#dbd5d1"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Títulos de página e marca em Unbounded."
+        "purpose": "Títulos de página e marca em Libre Bodoni."
       },
       "saldo": {
         "displayName": "Saldo monumental",
-        "purpose": "Número-âncora do card Saldo no período."
+        "purpose": "Número-âncora do card Saldo no período em Libre Bodoni."
       },
       "valor": {
         "displayName": "Valor",
-        "purpose": "Totais e números de destaque em cartões e gráficos."
+        "purpose": "Totais e números de destaque em Libre Bodoni."
       },
       "interface": {
         "displayName": "Interface",
-        "purpose": "Corpo, formulários, tabelas e navegação em Onest."
+        "purpose": "Corpo, formulários, tabelas e navegação em Archivo."
       },
       "rotulo": {
         "displayName": "Rótulo",
-        "purpose": "Métricas de cartão, cabeçalhos de tabela e grupos de navegação."
+        "purpose": "Métricas de cartão, cabeçalhos de tabela e grupos de navegação em Archivo."
       }
     },
     "shadows": [
       {
         "name": "shadow-sm",
-        "value": "0 1px 2px rgba(0, 0, 0, .45)",
-        "purpose": "Superfícies discretas e lembretes no tema escuro."
+        "value": "0 1px 0 rgba(255, 255, 255, .03)",
+        "purpose": "Superfícies discretas e logo do login no tema escuro."
       },
       {
         "name": "shadow-md",
-        "value": "0 12px 34px -18px rgba(0, 0, 0, .85), 0 2px 8px rgba(0, 0, 0, .35)",
-        "purpose": "Cartões, gaveta e controles principais."
+        "value": "0 1px 0 rgba(255, 255, 255, .03), 0 16px 40px -30px rgba(0, 0, 0, .9)",
+        "purpose": "Cartão de login e superfícies focais."
       },
       {
         "name": "shadow-lg",
-        "value": "0 30px 70px -30px rgba(0, 0, 0, .9), 0 8px 22px rgba(0, 0, 0, .45)",
-        "purpose": "Cartão de login e peças focais."
+        "value": "0 28px 70px -36px rgba(0, 0, 0, .95)",
+        "purpose": "Peças focais e gaveta off-canvas."
       }
     ],
     "motion": [
       {
         "name": "duration-fast",
-        "value": "150ms",
+        "value": "140ms",
         "purpose": "Hover, foco e transições de cor."
       },
       {
         "name": "duration-normal",
-        "value": "220ms",
+        "value": "200ms",
         "purpose": "Gaveta off-canvas e mudanças de estado."
       },
       {
@@ -299,120 +299,121 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ação principal em brasa com texto escuro no tema escuro.",
-      "html": "<button class=\"ds-btn-primary\">Filtrar</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .56rem 1rem; border: 1px solid transparent; border-radius: 10px; background: linear-gradient(180deg, #ff7f45, #ff6a2b); color: #1c0c05; font-family: Onest, Segoe UI, system-ui, sans-serif; font-weight: 650; font-size: .86rem; line-height: 1.25; cursor: pointer; box-shadow: 0 6px 18px -10px rgba(255,106,43,.8); transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease; } .ds-btn-primary:hover { background: linear-gradient(180deg, #ff9461, #ff8449); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #ffb24a; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; transform: none; }"
+      "description": "Ação primária sólida em brasa, sem gradiente nem sombra colorida.",
+      "html": "<button class=\"ds-btn\">Filtrar</button> <button class=\"ds-btn ds-btn-hover\">Relatório PDF</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .54rem .95rem; border: 1px solid transparent; border-radius: 8px; background: #e8602a; color: #160b06; font-family: Archivo, Segoe UI, system-ui, sans-serif; font-weight: 600; font-size: .84rem; line-height: 1.25; cursor: pointer; box-shadow: none; transition: background-color 140ms ease; } .ds-btn:hover, .ds-btn-hover { background: #f2733e; color: #160b06; } .ds-btn:focus-visible { outline: 2px solid #d3a04a; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Ação de apoio em carvão alto com borda quente.",
-      "html": "<button class=\"ds-btn-secondary\">Limpar período</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .56rem 1rem; border: 1px solid #513829; border-radius: 10px; background: #221711; color: #d9c7b6; font-family: Onest, Segoe UI, system-ui, sans-serif; font-weight: 650; font-size: .86rem; line-height: 1.25; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-btn-secondary:hover { background: #3a2a21; border-color: #ff6a2b; color: #f8efe6; } .ds-btn-secondary:focus-visible { outline: 2px solid #ffb24a; outline-offset: 2px; }"
+      "description": "Ação secundária em carvão alto com borda forte.",
+      "html": "<button class=\"ds-btn-sec\">Limpar período</button>",
+      "css": ".ds-btn-sec { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .54rem .95rem; border: 1px solid #3e342c; border-radius: 8px; background: #1a1613; color: #cdbfb1; font-family: Archivo, Segoe UI, system-ui, sans-serif; font-weight: 600; font-size: .84rem; line-height: 1.25; cursor: pointer; } .ds-btn-sec:hover { background: #2a211b; border-color: #e8602a; color: #f1e9df; } .ds-btn-sec:focus-visible { outline: 2px solid #d3a04a; outline-offset: 2px; }"
     },
     {
       "name": "Danger Button",
       "kind": "button",
-      "description": "Ação destrutiva com preenchimento coral-tijolo e texto claro.",
+      "refersTo": null,
+      "description": "Ação destrutiva em terracota-tijolo com texto claro.",
       "html": "<button class=\"ds-btn-danger\">Excluir</button>",
-      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .56rem 1rem; border: 1px solid transparent; border-radius: 10px; background: #c9432f; color: #fff8f3; font-family: Onest, Segoe UI, system-ui, sans-serif; font-weight: 650; font-size: .86rem; line-height: 1.25; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-danger:hover { background: #dd523c; } .ds-btn-danger:focus-visible { outline: 2px solid #ffb24a; outline-offset: 2px; }"
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .6rem; border: 1px solid transparent; border-radius: 6px; background: #b8452f; color: #fff8f3; font-family: Archivo, Segoe UI, system-ui, sans-serif; font-weight: 600; font-size: .77rem; cursor: pointer; } .ds-btn-danger:hover { background: #cf533c; color: #fff8f3; }"
     },
     {
       "name": "Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Campo de formulário com fundo de entrada e foco em brasa.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Descrição</span><input class=\"ds-input\" type=\"text\" placeholder=\"Ex.: Conta de energia do mês\" /></label>",
-      "css": ".ds-field { display: flex; flex-direction: column; gap: .35rem; } .ds-label { font-family: Onest, Segoe UI, system-ui, sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .01em; color: #d9c7b6; } .ds-input { width: 100%; padding: .56rem .72rem; border: 1px solid #513829; border-radius: 10px; background: #120c09; color: #f8efe6; font-family: Onest, Segoe UI, system-ui, sans-serif; font-size: .92rem; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: #a99685; opacity: .85; } .ds-input:hover { border-color: #915437; } .ds-input:focus { outline: none; border-color: #ff6a2b; box-shadow: 0 0 0 3px rgba(255,106,43,.22); }"
+      "description": "Campo padrão em entrada escura com foco em brasa e anel de latão.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">E-mail (login)</label><input id=\"ds-email\" class=\"ds-input\" placeholder=\"E-mail do pastor ou tesoureiro\" />",
+      "css": ".ds-label { display: block; margin-bottom: .35rem; color: #cdbfb1; font-family: Archivo, Segoe UI, system-ui, sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .015em; } .ds-input { width: 100%; padding: .54rem .7rem; border: 1px solid #3e342c; border-radius: 8px; background: #0e0c0b; color: #f1e9df; font-family: Archivo, Segoe UI, system-ui, sans-serif; font-size: .9rem; } .ds-input::placeholder { color: #93867a; } .ds-input:focus { outline: none; border-color: #e8602a; box-shadow: 0 0 0 3px rgba(211,160,74,.2); }"
     },
     {
       "name": "Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Superfície opaca em carvão para cartões e formulários.",
-      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Nova despesa</h2><p class=\"ds-card-text\">Descrição e valor da saída.</p></section>",
-      "css": ".ds-card { position: relative; padding: 1.15rem 1.3rem; border: 1px solid #33241b; border-radius: 16px; background: #18110d; color: #f8efe6; box-shadow: 0 12px 34px -18px rgba(0,0,0,.85), 0 2px 8px rgba(0,0,0,.35); font-family: Onest, Segoe UI, system-ui, sans-serif; } .ds-card-title { margin: 0 0 .5rem; font-family: Unbounded, Onest, system-ui, sans-serif; font-size: 1.02rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; } .ds-card-text { margin: 0; color: #a99685; font-size: .9rem; }"
+      "description": "Superfície opaca plana com borda fina e raio contido.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-stat-label\">Entradas</span><strong class=\"ds-stat-value ds-positive\">R$ 55.191,05</strong></article>",
+      "css": ".ds-card { background: #12100e; border: 1px solid #28221d; border-radius: 12px; padding: 1.2rem 1.35rem; color: #f1e9df; font-family: Archivo, Segoe UI, system-ui, sans-serif; } .ds-stat-label { color: #93867a; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; } .ds-stat-value { display: block; margin-top: .35rem; font-family: Libre Bodoni, Georgia, Times New Roman, serif; font-size: 1.42rem; font-weight: 600; line-height: 1.15; } .ds-positive { color: #a4c08a; }"
     },
     {
       "name": "Saldo Card",
       "kind": "card",
       "refersTo": "card-saldo",
-      "description": "Cartão focal do dashboard com saldo monumental e filete de brasa.",
-      "html": "<article class=\"ds-card-saldo\"><span class=\"ds-stat-label\">Saldo no período</span><strong class=\"ds-stat-value\">R$ 36.570,65</strong><p class=\"ds-card-text\">Entradas menos despesas no período selecionado.</p></article>",
-      "css": ".ds-card-saldo { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 1.6rem 1.6rem 1.5rem; border: 1px solid #33241b; border-radius: 16px; background: radial-gradient(110% 130% at 100% 110%, rgba(255,106,43,.16) 0%, transparent 58%), #18110d; color: #f8efe6; box-shadow: 0 12px 34px -18px rgba(0,0,0,.85), 0 2px 8px rgba(0,0,0,.35); font-family: Onest, Segoe UI, system-ui, sans-serif; } .ds-card-saldo::after { content: \"\"; position: absolute; inset: auto 1.6rem 1.1rem 1.6rem; height: 1px; background: linear-gradient(90deg, #ff6a2b, #ffb24a 45%, transparent); opacity: .55; } .ds-stat-label { color: #d9c7b6; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; } .ds-stat-value { margin-top: .55rem; font-family: Unbounded, Onest, system-ui, sans-serif; font-size: clamp(1.85rem, 3.6vw, 3.15rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.08; font-variant-numeric: tabular-nums; } .ds-card-text { margin: .6rem 0 1.2rem; color: #a99685; font-size: .9rem; }"
+      "description": "Cartão focal do dashboard com saldo monumental em Libre Bodoni e filete de brasa.",
+      "html": "<article class=\"ds-card-saldo\"><span class=\"ds-stat-label\">Saldo no período</span><strong class=\"ds-stat-valor\">R$ 36.570,65</strong><p class=\"ds-card-text\">Entradas menos despesas no período selecionado.</p></article>",
+      "css": ".ds-card-saldo { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 1.55rem 1.55rem 1.7rem; border: 1px solid #28221d; border-radius: 12px; background: linear-gradient(180deg, #12100e 0%, #12100e 100%); color: #f1e9df; font-family: Archivo, Segoe UI, system-ui, sans-serif; } .ds-card-saldo::after { content: \"\"; position: absolute; inset: auto 1.55rem 1.05rem 1.55rem; height: 1px; background: linear-gradient(90deg, #e8602a, #d3a04a 35%, transparent 78%); opacity: .55; } .ds-stat-label { color: #cdbfb1; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; } .ds-stat-valor { margin-top: .55rem; font-family: Libre Bodoni, Georgia, Times New Roman, serif; font-size: clamp(2.05rem, 3.7vw, 3.35rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.05; font-variant-numeric: tabular-nums; } .ds-card-text { margin: .65rem 0 1.2rem; color: #93867a; font-size: .8rem; }"
     },
     {
       "name": "Badge",
       "kind": "chip",
       "refersTo": "badge",
-      "description": "Pílula de status e forma de pagamento; variantes tintadas por cor semântica.",
+      "description": "Etiqueta retida de status e forma de pagamento; variantes tintadas por cor semântica.",
       "html": "<span class=\"ds-badge\">PIX</span> <span class=\"ds-badge ds-badge-danger\">Não paga</span>",
-      "css": ".ds-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .16rem .55rem; border: 1px solid #33241b; border-radius: 999px; background: #221711; color: #d9c7b6; font-family: Onest, Segoe UI, system-ui, sans-serif; font-size: .7rem; font-weight: 650; letter-spacing: .02em; white-space: nowrap; } .ds-badge-pix { background: rgba(179,207,125,.16); color: #b3cf7d; border-color: rgba(179,207,125,.38); } .ds-badge-danger { background: rgba(255,139,120,.15); color: #ff8b78; border-color: rgba(255,139,120,.4); }"
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .17rem .48rem; border: 1px solid #28221d; border-radius: 5px; background: #1a1613; color: #cdbfb1; font-family: Archivo, Segoe UI, system-ui, sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; } .ds-badge-pix { background: rgba(164,192,138,.13); color: #a4c08a; border-color: rgba(164,192,138,.36); } .ds-badge-danger { background: rgba(232,132,116,.13); color: #e88474; border-color: rgba(232,132,116,.38); }"
     },
     {
       "name": "Sidebar Navigation",
       "kind": "nav",
       "refersTo": "sidebar",
-      "description": "Rail lateral carvão de 276px com grupos e item ativo em brasa.",
+      "description": "Rail lateral grafite de 252px com grupos e item ativo em brasa.",
       "html": "<aside class=\"ds-sidebar\"><p class=\"ds-nav-group\">Visão geral</p><a class=\"ds-nav-item ds-nav-item-ativo\" href=\"#\">Dashboard</a><a class=\"ds-nav-item\" href=\"#\">Membros</a></aside>",
-      "css": ".ds-sidebar { width: 276px; padding: 1rem .9rem .85rem; display: flex; flex-direction: column; gap: .55rem; background: linear-gradient(180deg, #140e0a 0%, #0e0907 100%); border-right: 1px solid #33241b; font-family: Onest, Segoe UI, system-ui, sans-serif; } .ds-nav-group { margin: 0 0 .15rem; padding: 0 .65rem; color: #a99685; font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; } .ds-nav-item { display: flex; align-items: center; gap: .65rem; padding: .39rem .62rem; border: 1px solid transparent; border-radius: 9px; color: #d9c7b6; font-size: .85rem; font-weight: 500; line-height: 1.3; text-decoration: none; } .ds-nav-item:hover { background: #221711; color: #f8efe6; } .ds-nav-item-ativo { background: #3a2117; border-color: rgba(255,106,43,.38); color: #f8efe6; font-weight: 600; } .ds-nav-item:focus-visible { outline: 2px solid #ffb24a; outline-offset: 2px; }"
+      "css": ".ds-sidebar { width: 252px; padding: .95rem .75rem .8rem; display: flex; flex-direction: column; gap: .5rem; background: linear-gradient(180deg, #0f0d0c 0%, #0b0a09 100%); border-right: 1px solid #28221d; font-family: Archivo, Segoe UI, system-ui, sans-serif; } .ds-nav-group { margin: 0 0 .2rem; padding: 0 .55rem; color: #93867a; font-size: .6rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; } .ds-nav-item { display: flex; align-items: center; gap: .6rem; padding: .4rem .55rem; border-radius: 6px; color: #cdbfb1; font-size: .83rem; font-weight: 500; line-height: 1.3; text-decoration: none; } .ds-nav-item:hover { background: #1a1613; color: #f1e9df; } .ds-nav-item-ativo { background: #1a1613; color: #f1e9df; font-weight: 600; box-shadow: inset 2px 0 0 #e8602a; } .ds-nav-item:focus-visible { outline: 2px solid #d3a04a; outline-offset: 2px; }"
     },
     {
       "name": "Brasa Background",
       "kind": "custom",
-      "description": "Canvas fixo de partículas de brasa contido na faixa inferior, com estados calmo, alerta e selado.",
+      "description": "Canvas fixo de brasas contido na faixa inferior (~84px), com estados calmo, alerta e selado.",
       "html": "<div class=\"ds-brasa-campo\" aria-hidden=\"true\"></div>",
-      "css": ".ds-brasa-campo { position: fixed; inset: auto 0 0 0; height: 132px; pointer-events: none; z-index: 0; background: radial-gradient(60% 120% at 50% 100%, rgba(255,106,43,.18), transparent 70%); } .ds-brasa-campo::before, .ds-brasa-campo::after { content: \"\"; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffb24a; box-shadow: 0 0 10px rgba(255,106,43,.9); } .ds-brasa-campo::before { left: 14%; bottom: 24%; opacity: .8; } .ds-brasa-campo::after { right: 22%; bottom: 14%; width: 3px; height: 3px; background: #ff6a2b; opacity: .7; } .ds-brasa-campo.alerta { background: radial-gradient(60% 120% at 50% 100%, rgba(255,139,120,.22), transparent 70%); } .ds-brasa-campo.selado { background: radial-gradient(60% 120% at 50% 100%, rgba(255,178,74,.14), transparent 70%); } @media (prefers-reduced-motion: reduce) { .ds-brasa-campo::before, .ds-brasa-campo::after { opacity: .45; } }"
+      "css": ".ds-brasa-campo { position: fixed; inset: auto 0 0 0; height: 84px; pointer-events: none; z-index: 0; background: radial-gradient(60% 140% at 50% 100%, rgba(232,96,42,.13), transparent 70%); } .ds-brasa-campo::before, .ds-brasa-campo::after { content: \"\"; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #d3a04a; box-shadow: 0 0 8px rgba(232,96,42,.55); opacity: .55; } .ds-brasa-campo::before { left: 14%; bottom: 24%; } .ds-brasa-campo::after { right: 22%; bottom: 14%; width: 3px; height: 3px; background: #e8602a; } .ds-brasa-campo.alerta { background: radial-gradient(60% 140% at 50% 100%, rgba(232,132,116,.2), transparent 70%); } .ds-brasa-campo.selado { background: radial-gradient(60% 140% at 50% 100%, rgba(211,160,74,.09), transparent 70%); } @media (prefers-reduced-motion: reduce) { .ds-brasa-campo::before, .ds-brasa-campo::after { opacity: .35; } }"
     }
   ],
   "narrative": {
-    "northStar": "Brasa de Pentecostes",
-    "overview": "O sistema financeiro da igreja como uma vigília noturna diante de uma fogueira: o livro-caixa continua sóbrio, rastreável e reverente, mas a luz vem da própria igreja — brasa laranja, âmbar quente e carvão — em vez do dashboard SaaS azul-marinho com vidro e ciano. A cena física é o escritório da tesouraria ao anoitecer, depois do culto, com a tela iluminando quem confere contas e presta contas. O tema escuro é o padrão da casa (noite quente `#0d0907`); o modo claro existe como alternativa salva no navegador e reinterpreta a mesma paleta em papel quente (`#f6ede2` de fundo, cartões `#fffaf4`, brasa `#cf4a12`). O movimento-assinatura é um campo de brasas em canvas, contido na faixa inferior da tela, atrás do shell e do login, que reage a estados de alerta e selagem sem nunca cruzar áreas de leitura. A navegação e os controles permanecem familiares (modo Operate): rail lateral com grupos, topbar com rota e selo de sessão, cartões, tabelas, formulários e filtros convencionais. O mundo novo empresta tipo, paleta, densidade e a assinatura em brasas; a pessoa usuária não precisa aprender um novo modelo mental para lançar, filtrar ou fechar o mês.",
+    "northStar": "Brasa de Conselho",
+    "overview": "O livro-caixa noturno de padrão institucional: a solenidade de uma sala de conselho ao anoitecer, com números gravados em serifa e uma única linha viva de brasa que lembra que por trás do registro há uma comunidade. O sistema financeiro da igreja abandona o brilho de demonstração e assume a sobriedade de uma ferramenta enterprise — bordas finas, superfícies planas, hierarquia tipográfica editorial — sem virar um dashboard SaaS azul-marinho. A inovação permanece no calor do mundo noturno, na serifa monumental dos números-âncora e no campo de brasas contido na borda inferior, agora mais lento e discreto. O tema escuro é o padrão da casa (grafite quente `#0b0a09`); o modo claro existe como alternativa salva no navegador e reinterpreta a mesma paleta em papel de ata (`#f2ece3` de fundo, cartões `#fbf8f2`, brasa `#b84516`). A navegação e os controles permanecem familiares (modo Operate): rail lateral com grupos, topbar com rota em microcaixa alta, data e selo de sessão, cartões, tabelas, formulários e filtros convencionais.",
     "keyCharacteristics": [
-      "Chão noturno quente com superfícies opacas em camadas e filetes cor de bordo.",
-      "Dois timbres: Unbounded para títulos e números-âncora; Onest para operar.",
-      "Brasa e âmbar como luz e ação; oliva para positivos e coral para negativos.",
-      "Movimento-assinatura contido na borda inferior, pausado com aba oculta e estático em `prefers-reduced-motion`.",
-      "Layout denso em grade de 12 colunas com respiro, sem glassmorphism decorativo nem contornos neon."
+      "Chão grafite quente com superfícies opacas em camadas e filetes finos cor de borda.",
+      "Dois timbres: Libre Bodoni para títulos e números-âncora; Archivo para operar.",
+      "Brasa e latão como luz e ação, em dose contida; oliva para positivos e terracota para negativos.",
+      "Geometria retida: raios de 8–12px, botões sólidos, sombras quase ausentes.",
+      "Movimento-assinatura discreto na borda inferior, pausado com aba oculta e estático em `prefers-reduced-motion`."
     ],
     "rules": [
       {
-        "name": "A luz vem da brasa",
-        "body": "Brasa e âmbar só aparecem onde há ação, foco ou dado vivo (entradas, gráficos, item ativo); não são confete decorativo espalhado pelo chão.",
+        "name": "A luz vem da brasa, em dose de conselho",
+        "body": "Brasa e latão só aparecem onde há ação, foco ou dado vivo; um único filete ou acento por superfície, nunca brilho radial decorativo espalhado pelos cartões.",
         "section": "colors"
       },
       {
         "name": "Chão quente, nunca azul",
-        "body": "O fundo escuro é um marrom-noite quente; azul-marinho, ciano e vidro translúcido estão fora do mundo, assim como o cream frio no modo claro.",
+        "body": "O fundo escuro é um grafite quente; azul-marinho, ciano, vidro translúcido e glow neon estão fora do mundo, assim como o cream frio no modo claro.",
         "section": "colors"
       },
       {
         "name": "The Opaque Ground Rule",
-        "body": "Superfície é chão sólido em camadas tonais; vidro translúcido, desfoque decorativo e brilho neon não pertencem ao sistema.",
+        "body": "Superfície é chão sólido em camadas tonais; vidro translúcido, desfoque decorativo e brilho neon não pertencem ao sistema. A exceção é o campo de brasas, confinado à faixa inferior.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do manter o tema escuro como padrão e preservar a alternância salva em `localStorage` (`igreja-tema`), com o modo claro em papel quente `#f6ede2`.",
-      "Do usar Unbounded para títulos e números-âncora e Onest para operar, com valores tabulares e fonte self-hosted.",
-      "Do manter as brasas contidas na faixa inferior, atrás do conteúdo, e pausá-las com aba oculta ou `prefers-reduced-motion`.",
-      "Do sinalizar positivos em oliva e negativos em coral com rótulo textual, nunca só pela cor.",
-      "Do preservar o logotipo oficial sobre placa clara `#fffaf4` com cantos arredondados.",
-      "Do manter a grade de 12 colunas, hierarquia monumental do saldo e todos os cartões/fluxos existentes do dashboard."
+      "Do usar Libre Bodoni para títulos e números-âncora e Archivo para operar, com valores tabulares e fontes self-hosted.",
+      "Do manter o tema escuro como padrão e preservar o modo claro em papel de ata salvo em `localStorage` (`igreja-tema`).",
+      "Do deixar brasa e latão para ação, foco e dado vivo; usar oliva/terracota com rótulo textual.",
+      "Do manter raios de 8–12px, botões sólidos e sombras quase ausentes para o tom institucional.",
+      "Do conter as brasas na faixa inferior e respeitar `prefers-reduced-motion` e aba oculta.",
+      "Do preservar todos os fluxos, textos de domínio, mascaramento de valores, ocultar/arrastar cards e relatórios PDF."
     ],
     "donts": [
-      "Don't usar azul-marinho, ciano, vidro translúcido ou brilho neon como decoração.",
-      "Don't usar emojis como ícones de interface; use SVG inline de traço fino.",
-      "Don't usar gradiente em texto, sombras duras deslocadas, faixas laterais coloridas ou polígonos muitos vértices no lugar de conteúdo.",
-      "Don't espalhar brasa/âmbar como confete sem função; a luz marca ação, foco e dado vivo.",
-      "Don't deixar o canvas de brasas cruzar texto, tabelas ou cartões, nem remover a pausa/estado estático de acessibilidade.",
-      "Don't trocar a tipografia por fontes de sistema como display ou voltar a um modal/overlay com blur decorativo."
+      "Don't usar emojis como ícones — usar SVG inline.",
+      "Don't usar vidro/glassmorphism, neon, azul-marinho, ciano ou brilho radial decorativo em cartões.",
+      "Don't usar gradiente em texto, sombras coloridas pesadas, side stripes decorativas ou polígonos recortados.",
+      "Don't deixar as brasas cruzarem texto/tabelas/cartões ou rodarem sem pausa/reduced-motion.",
+      "Don't remover `cursor: pointer` de clicáveis nem foco visível por teclado.",
+      "Don't baixar contraste abaixo de 4,5:1 em texto normal nos temas escuro e claro."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "0be40084c2d168fb5ba4d99b0573c1c4d2a0bd127d51be61e6a0ae9e16764ace"
+    "digest": "80cd985e040a68f4fcfee02ce32cb3d3459600229af6174939d160998e7a55d8"
   }
 }

@@ -94,6 +94,11 @@ public class DespesaPersistenceAdapter implements DespesaRepositoryPort {
         return repository.somar(inicio, fim);
     }
 
+    @Override
+    public BigDecimal somarPagas(LocalDate inicio, LocalDate fim) {
+        return repository.somarPagas(inicio, fim);
+    }
+
     private Despesa toDomain(DespesaJpaEntity e) {
         Despesa d = new Despesa(e.getId(), e.getDescricao(), e.getCategoria(), e.getValor(),
                 e.getFormaPagamento(), e.getData(), e.getObservacao(),

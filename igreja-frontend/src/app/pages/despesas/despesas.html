@@ -167,9 +167,10 @@
   @if (despesas().length === 0) {
     <p class="muted">Nenhuma despesa encontrada.</p>
   } @else {
+    <div class="tabela-rolagem">
     <table>
       <thead>
-        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th>Vencimento</th><th>Situação</th><th>Membro vinculado</th><th>Recibo</th><th>Oferta utilizada para Pagto</th><th>Observação</th><th class="valor">Valor</th><th>Ações</th></tr>
+        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th>Vencimento</th><th>Situação</th><th>Membro vinculado</th><th>Recibo</th><th>Oferta utilizada para Pagto</th><th>Observação</th><th class="valor">Valor</th><th class="acoes-coluna">Ações</th></tr>
       </thead>
       <tbody>
         @for (d of despesas(); track d.id) {
@@ -224,14 +225,17 @@
               }
             </td>
             <td class="valor">{{ d.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
-            <td>
-              <button type="button" class="btn-secondary btn-sm" (click)="editar(d)">Editar</button>
-              <button type="button" class="btn-danger btn-sm" (click)="excluir(d)">Excluir</button>
+            <td class="acoes-coluna">
+              <div class="acoes-celula">
+                <button type="button" class="btn-secondary btn-sm" (click)="editar(d)">Editar</button>
+                <button type="button" class="btn-danger btn-sm" (click)="excluir(d)">Excluir</button>
+              </div>
             </td>
           </tr>
         }
       </tbody>
     </table>
+    </div>
 
     <div class="row" style="margin-top:1rem; align-items:center">
       <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"

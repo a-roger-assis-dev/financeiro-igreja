@@ -7,18 +7,18 @@
 ---
 
 **Project:** Igreja Financeiro — Igreja Ev. Assembléia de Deus PSV Mauá
-**World:** Brasa viva (Brasa de Pentecostes)
-**Updated:** 2026-12-26
+**World:** Brasa de Conselho (livro-caixa noturno institucional)
+**Updated:** 2026-12-27
 **Mode:** Operate — familiar navigation and controls, new visual world
-**Design Dials:** Variance 6/10 (distinctive world, conventional flow) | Motion 4/10 (signature embers + restrained transitions) | Density 8/10 (dense dashboard)
+**Design Dials:** Variance 5/10 (institutional world, conventional flow) | Motion 3/10 (subtle embers + functional transitions) | Density 8/10 (dense dashboard)
 
 ---
 
 ## Creative North Star
 
-**"Brasa de Pentecostes"** — a vigília noturna diante de uma fogueira. O livro-caixa permanece sóbrio, rastreável e reverente; a luz vem da própria igreja: noite quente, carvão, brasa e âmbar. O tema escuro é o padrão da casa e o modo claro preserva a mesma temperatura em papel quente. A assinatura é um campo de brasas em canvas contido na faixa inferior da tela, atrás do shell/login, que nunca cruza áreas de leitura.
+**"Brasa de Conselho"** — a sala de conselho ao anoitecer com o livro-caixa aberto. O sistema é sóbrio e profissional para uso enterprise — bordas finas, superfícies planas, serifa editorial nos números, sem espetáculo — mas mantém o calor e a assinatura inovadora do mundo noturno: grafite quente, brasa e latão em dose contida e um horizonte discreto de brasas em canvas que nunca cruza áreas de leitura.
 
-Anti-referências: dashboard SaaS azul-marinho com cartões de vidro e acento ciano; estética de banco comercial genérico ou de startup de criptomoedas; emojis como ícones.
+Anti-referências: dashboard SaaS azul-marinho com cartões de vidro e acento ciano; banco comercial genérico; startup de criptomoedas; emojis como ícones; brilho radial decorativo e gradientes chamativos em cartões.
 
 Fonte de verdade complementar: `DESIGN.md` (tokens normativos) e `.impeccable/design.json` (sidecar de renderização).
 
@@ -32,69 +32,69 @@ Tema escuro padrão (`data-theme="dark"`); tokens em `igreja-frontend/src/styles
 
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Background / Noite | `#0D0907` | `--color-bg` |
-| Sidebar topo / base | `#140E0A` / `#0E0907` | `--color-sidebar-top` / `--color-sidebar-bottom` |
-| Surface / Card / Carvão | `#18110D` | `--color-surface`, `--color-card` |
-| Surface 2 / Carvão alto | `#221711` | `--color-surface-2` |
-| Input / Entrada | `#120C09` | `--color-input` |
-| Foreground / Areia | `#F8EFE6` | `--color-foreground` |
-| Foreground suave | `#D9C7B6` | `--color-foreground-soft` |
-| Muted / Cinza-dourado | `#A99685` | `--color-muted-foreground` |
-| Border / Bordô | `#33241B` | `--color-border` |
-| Border forte | `#513829` | `--color-border-strong` |
-| Primary / Brasa | `#FF6A2B` | `--color-primary`, `--brasa` |
-| Primary hover | `#FF8449` | `--color-primary-hover` |
-| On primary (escuro) | `#1C0C05` | `--color-primary-text` |
-| Accent / Âmbar | `#FFB24A` | `--color-accent`, `--ambar` |
-| Focus ring | `#FFB24A` | `--color-ring` |
-| Positive / Oliva | `#B3CF7D` | `--positivo` |
-| Negative / Coral | `#FF8B78` | `--negativo` |
-| Destructive | `#C9432F` | `--color-destructive` |
-| Destructive hover | `#DD523C` | `--color-destructive-hover` |
-| Brand plate | `#FFFAF4` | `--color-brand-plate` |
-| Row hover | `#1F1510` | `--color-row-hover` |
-| Table line | `#2A1D15` | `--color-table-line` |
+| Background / Grafite | `#0B0A09` | `--color-bg` |
+| Sidebar topo / base | `#0F0D0C` / `#0B0A09` | `--color-sidebar-top` / `--color-sidebar-bottom` |
+| Surface / Card / Carvão | `#12100E` | `--color-surface`, `--color-card` |
+| Surface 2 / Carvão alto | `#1A1613` | `--color-surface-2` |
+| Input / Entrada | `#0E0C0B` | `--color-input` |
+| Foreground / Areia | `#F1E9DF` | `--color-foreground` |
+| Foreground suave | `#CDBFB1` | `--color-foreground-soft` |
+| Muted / Cinza quente | `#93867A` | `--color-muted-foreground` |
+| Border / Borda | `#28221D` | `--color-border` |
+| Border forte | `#3E342C` | `--color-border-strong` |
+| Primary / Brasa | `#E8602A` | `--color-primary`, `--brasa` |
+| Primary hover | `#F2733E` | `--color-primary-hover` |
+| On primary (escuro) | `#160B06` | `--color-primary-text` |
+| Accent / Latão | `#D3A04A` | `--color-accent`, `--ambar` |
+| Focus ring | `#D3A04A` | `--color-ring` |
+| Positive / Oliva | `#A4C08A` | `--positivo` |
+| Negative / Terracota | `#E88474` | `--negativo` |
+| Destructive | `#B8452F` | `--color-destructive` |
+| Destructive hover | `#CF533C` | `--color-destructive-hover` |
+| Brand plate | `#F7F1E8` | `--color-brand-plate` |
+| Row hover | `#181411` | `--color-row-hover` |
+| Table line | `#221D19` | `--color-table-line` |
 
-**Tema claro (`:root[data-theme="light"]`):** papel quente `#F6EDE2` de fundo, cartões `#FFFAF4`, superfície 2 `#F2E4D5`, texto `#241610`, texto suave `#4F392B`, muted `#715B4A`, borda `#E2D0BF`, borda forte `#C8AD96`, brasa `#CF4A12` com hover `#B03D0C` e texto `#FFF9F4`, âmbar/foco `#A55F06`, oliva `#3E6B1E`, coral `#B83126`, input `#FFFDF9`.
+**Tema claro (`:root[data-theme="light"]`):** papel de ata `#F2ECE3` de fundo, cartões `#FBF8F2`, superfície 2 `#EAE2D6`, texto `#1E1915`, texto suave `#443A32`, muted `#6D6156`, borda `#DBD1C3`, borda forte `#B9AB99`, brasa `#B84516` com hover `#9D3810` e texto `#FDF8F2`, latão/foco `#8A5A12`, oliva `#3F6A2C`, terracota `#A63A2E`, input `#FFFDF9`.
 
-**Regra da luz:** brasa e âmbar só marcam ação, foco ou dado vivo; nada de confete decorativo.
+**Regra da luz:** brasa e latão só marcam ação, foco ou dado vivo; um único filete ou acento por superfície, nunca brilho radial decorativo.
 
 ### Typography
 
-Fontes variáveis self-hosted em `igreja-frontend/public/fonts/` (`/fonts/*.woff2`):
+Fontes estáticas self-hosted em `igreja-frontend/public/fonts/` (`/fonts/*.woff2`), com subconjuntos latin/latin-ext:
 
-- **Display e números-âncora:** **Unbounded** (200–900, pesos usados 500–700) — títulos `h1`/`h2`, marca, saldo monumental, totais e percentuais.
-- **Interface:** **Onest** (100–900, pesos usados 400–700) — corpo, formulários, tabelas, botões e navegação.
-- **Rótulos:** Onest 700, caixa alta, tracking 0.09em; grupos de navegação 0.64rem/0.14em.
+- **Display e números-âncora:** **Libre Bodoni** (500, 600) — títulos `h1`/`h2`, marca, saldo monumental, totais e percentuais.
+- **Interface:** **Archivo** (400, 500, 600, 700) — corpo, formulários, tabelas, botões e navegação.
+- **Rótulos:** Archivo 600, caixa alta, tracking 0.12em; grupos de navegação 0.6rem/0.15em; rota da topbar 0.72rem/0.1em.
 - **Números:** `font-variant-numeric: tabular-nums` em valores e colunas financeiras.
 
 Escala principal:
 
-- `h1`: `clamp(1.3rem, 2.2vw, 1.7rem)` / 650 / line-height 1.15 / tracking −0.025em.
-- Saldo do dashboard: `clamp(1.85rem, 3.6vw, 3.15rem)` / 650 / line-height 1.08 / tracking −0.035em (mobile `clamp(1.65rem, 9vw, 2.3rem)`).
-- Valor de cartão: `1.3rem` / 600 / Unbounded.
-- `h2`: `1.02rem` / 600 / Unbounded.
-- Interface: `0.92rem` / 400–650 / Onest.
-- Rótulo: `0.68rem` / 700 / caixa alta.
+- `h1`: `clamp(1.7rem, 2.6vw, 2.15rem)` / 600 / line-height 1.08 / tracking −0.015em.
+- Saldo do dashboard: `clamp(2.05rem, 3.7vw, 3.35rem)` / 500 / line-height 1.05 / tracking −0.025em (mobile `clamp(1.8rem, 9.5vw, 2.45rem)`).
+- Valor de cartão: `1.42rem` / 600 / Libre Bodoni.
+- `h2`: `1.24rem` / 600 / Libre Bodoni.
+- Interface: `0.9rem` / 400–600 / Archivo.
+- Rótulo: `0.66rem` / 600 / caixa alta.
 
 ### Spacing, Radius, Shadows
 
 - Espaço: `--space-xs` 2px, `--space-sm` 4px, `--space-md` 8px, `--space-lg` 12px, `--space-xl` 16px, `--space-2xl` 24px.
-- Raios: 8px (sm/btn-sm), 10px (md/controles), 16px (lg/cartões; 14px em mobile ≤680px), 22px (login), 999px (badges).
-- Sombras (escuro): `--shadow-sm` `0 1px 2px rgba(0,0,0,.45)`; `--shadow-md` `0 12px 34px -18px rgba(0,0,0,.85), 0 2px 8px rgba(0,0,0,.35)`; `--shadow-lg` `0 30px 70px -30px rgba(0,0,0,.9), 0 8px 22px rgba(0,0,0,.45)`.
-- Profundidade é tonal e opaca; sem glassmorphism, `backdrop-filter` decorativo ou neon.
+- Raios: 5px (badges), 6px (btn-sm), 8px (md/controles/inputs/botões), 12px (lg/cartões; 10px em mobile ≤680px), 14px (login), 999px (pílulas pontuais).
+- Sombras (escuro): `--shadow-sm` `0 1px 0 rgba(255,255,255,.03)`; `--shadow-md` `0 1px 0 rgba(255,255,255,.03), 0 16px 40px -30px rgba(0,0,0,.9)`; `--shadow-lg` `0 28px 70px -36px rgba(0,0,0,.95)`.
+- Profundidade é tonal e plana; cartões sem sombra, sem glassmorphism, `backdrop-filter` decorativo ou neon.
 
 ---
 
 ## Layout
 
-- **Shell:** rail lateral sticky de 276px em carvão com marca/logo, 4 grupos de navegação (Visão geral; Cadastros e lançamentos; Prestação de contas; Sistema), tema e usuário no rodapé. Topbar sticky com título da rota, data e selo "Sessão protegida".
-- **Gaveta mobile (≤1024px):** off-canvas de até 300px/86vw com scrim, fecha por clique/Escape; transição `translateX` 220ms `cubic-bezier(.16,1,.3,1)`.
-- **Conteúdo:** `main.conteudo` com máximo 1320px, padding `1.5rem 1.75rem 2.5rem` (mobile `1.15rem 1rem 2rem`).
+- **Shell:** rail lateral sticky de 252px em carvão com marca/logo, 4 grupos de navegação (Visão geral; Cadastros e lançamentos; Prestação de contas; Sistema), tema e usuário no rodapé. Topbar sticky com rota em microcaixa alta, data e selo "Sessão protegida".
+- **Gaveta mobile (≤1024px):** off-canvas de até 288px/86vw com scrim, fecha por clique/Escape; transição `translateX` 200ms `cubic-bezier(.16,1,.3,1)`.
+- **Conteúdo:** `main.conteudo` com máximo 1280px, padding `1.55rem 1.75rem 2.5rem` (mobile `1.15rem 1rem 2rem`).
 - **Dashboard:** grade de 12 colunas, `gap: 1rem`; `.grid-resumo` (saldo 6 colunas × 2 linhas; entradas/despesas 3 colunas; membros 6 colunas), `.grid-duplo` (2 × 6), `.grid-trio` (3 × 4) e `.dash-detalhes` (70/30: span 7 + span 5 acima de 1100px). Cartões ocultáveis e arrastáveis preservados; arrasto restrito ao mesmo pai.
 - **Quebras:** 1100px (grade em 2 colunas), 1024px (gaveta), 840px (login em 1 coluna), 680px (cartões em 1 coluna), 560px (selo oculto).
-- **Login:** composição em 2 colunas (máx. 1040px): apresentação com logo, título, subtítulo, descrição e filete brasa; cartão de acesso à direita.
-- **Fundo de brasas:** canvas fixo atrás da aplicação, contido na faixa inferior (~132px), pausado com aba oculta e estático em `prefers-reduced-motion`.
+- **Login:** composição em 2 colunas (máx. 1000px): apresentação com logo, título em Libre Bodoni, rótulo em microcaixa alta, descrição e filete brasa; cartão de acesso à direita.
+- **Fundo de brasas:** canvas fixo atrás da aplicação, contido na faixa inferior (44–84px, ~9% da altura), pausado com aba oculta e estático em `prefers-reduced-motion`.
 
 ---
 
@@ -102,10 +102,10 @@ Escala principal:
 
 ### Buttons
 
-- Primário: gradiente vertical brasa → primário, texto `--color-primary-text`, padding `.56rem 1rem`, raio 10px, peso 650, 0.86rem, sombra curta de brasa. Hover clareia; active desce 1px; disabled opacidade .5.
-- Secundário: `--color-surface-2`, borda forte, texto areia suave; hover mistura 18% de brasa na borda.
+- Primário: **sólido** em brasa, texto `--color-primary-text`, padding `.54rem .95rem`, raio 8px, peso 600, 0.84rem, sem gradiente e sem sombra colorida. Hover clareia para brasa-hover; active desce 1px; disabled opacidade .5.
+- Secundário: `--color-surface-2`, borda forte, texto areia suave; hover mistura 16% de brasa na borda.
 - Destrutivo: `--color-destructive` com texto claro; hover `--color-destructive-hover`.
-- Pequeno: `.btn-sm` `.32rem .64rem`, 0.78rem, raio 8px.
+- Pequeno: `.btn-sm` `.3rem .6rem`, 0.77rem, raio 6px.
 - Com ícone: `.btn-com-icone` + SVG `.icone` 1.05em, gap .45rem.
 
 ### Cards
@@ -114,40 +114,40 @@ Escala principal:
 .card {
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 1.15rem 1.3rem;
+  border-radius: 12px;
+  padding: 1.2rem 1.35rem;
   margin-bottom: 1rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 .card-saldo {
-  background: radial-gradient(110% 130% at 100% 110%, color-mix(in srgb, var(--brasa) 16%, transparent) 0%, transparent 58%), var(--color-card);
-  padding: 1.6rem 1.6rem 1.5rem;
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-card) 100%);
+  padding: 1.55rem 1.55rem 1.7rem;
 }
 ```
 
-O card de saldo ocupa 6 colunas e 2 linhas no resumo, exibe o número em Unbounded monumental e um filete brasa→âmbar na base. Cartões com tabela ganham rolagem horizontal interna; cartões ocultáveis reservam espaço para punho de arrastar e botão fechar.
+O card de saldo ocupa 6 colunas e 2 linhas no resumo, exibe o número em Libre Bodoni monumental e um filete brasa→latão na base. Cartões com tabela ganham rolagem horizontal interna; cartões ocultáveis reservam espaço para punho de arrastar e botão fechar.
 
 ### Inputs
 
-Fundo `--color-input`, borda `--color-border-strong`, raio 10px, padding `.56rem .72rem`, 0.92rem. Foco com borda brasa e halo de 3px a 22%; foco global `:focus-visible` com anel âmbar de 2px e offset 2px. Checkbox/radio com `accent-color: var(--brasa)`.
+Fundo `--color-input`, borda `--color-border-strong`, raio 8px, padding `.54rem .7rem`, 0.9rem. Foco com borda brasa e halo de 3px a 20% de latão; foco global `:focus-visible` com anel latão de 2px e offset 2px. Checkbox/radio com `accent-color: var(--color-primary)`.
 
 ### Badges e lembretes
 
-Badges em pílula com variantes `.pix`/`.badge-paga` (oliva), `.dinheiro` (âmbar) e `.badge-nao-paga` (coral). Lembretes de vencidas/vencendo/próximas usam superfície tingida, borda semântica e ícone SVG; nunca dependem só da cor.
+Etiquetas retidas (raio 5px, 0.64rem/600, caixa alta, tracking .06em) com variantes `.pix`/`.badge-paga` (oliva), `.dinheiro` (latão) e `.badge-nao-paga` (terracota). Lembretes de vencidas/vencendo/próximas usam superfície tingida, borda semântica e ícone SVG; nunca dependem só da cor.
 
 ### Navegação
 
-Item ativo: 15% de brasa sobre carvão, borda brasa a 38%, ícone brasa. Hover: carvão alto com ícone âmbar. Ícones SVG inline de traço 1.7–1.8 (sem emojis).
+Item ativo: fundo carvão alto, filete interno de 2px em brasa (`box-shadow: inset 2px 0 0 var(--brasa)`), texto areia e ícone brasa. Hover: carvão alto com ícone latão. Ícones SVG inline de traço 1.7–1.8 (sem emojis).
 
 ### Assinatura BrasaFundo
 
-Componente standalone `igreja-frontend/src/app/shared/brasa-fundo.ts` com `BrasaService` (`definir('calmo' | 'alerta' | 'selado')`, `restaurar()`). Desenha partículas em canvas com DPR, `ResizeObserver`, pausa em `visibilitychange`, dispersão estática em `prefers-reduced-motion` e observa `data-theme`. O dashboard ativa `alerta` quando há despesas vencidas; o fechamento ativa `selado`.
+Componente standalone `igreja-frontend/src/app/shared/brasa-fundo.ts` com `BrasaService` (`definir('calmo' | 'alerta' | 'selado')`, `restaurar()`). Desenha partículas em canvas com DPR, `ResizeObserver`, pausa em `visibilitychange`, dispersão estática em `prefers-reduced-motion` e observa `data-theme`. O dashboard ativa `alerta` quando há despesas vencidas; o fechamento ativa `selado`. Campo sóbrio: 26 partículas em desktop, alfa máximo 0.4, faixa de 84px, brilho inferior de 13% de brasa.
 
 ---
 
 ## Motion
 
-- Transições de cor/borda: 150ms; gaveta: 220ms com `--ease-saida: cubic-bezier(.16, 1, .3, 1)`.
+- Transições de cor/borda: 140ms; gaveta: 200ms com `--ease-saida: cubic-bezier(.16, 1, .3, 1)`.
 - Nenhum efeito de scroll reveal; movimento é a assinatura das brasas e as transições funcionais.
 - `prefers-reduced-motion: reduce` zera animações/transições e desenha as brasas como dispersão estática.
 - A aba oculta pausa o canvas.
@@ -157,8 +157,9 @@ Componente standalone `igreja-frontend/src/app/shared/brasa-fundo.ts` com `Brasa
 ## Anti-Patterns (Do NOT Use)
 
 - ❌ **Emojis como ícones** — usar SVG inline.
-- ❌ **Vidro/glassmorphism, neon, azul-marinho, ciano** — o mundo é opaco e quente.
-- ❌ **Gradiente em texto, sombras duras deslocadas, side stripes, polígonos muitos vértices** no lugar de conteúdo.
+- ❌ **Vidro/glassmorphism, neon, azul-marinho, ciano** — o mundo é opaco, plano e quente.
+- ❌ **Brilho radial decorativo em cartões, sombras coloridas pesadas, gradiente em botão ou texto** — sobriedade institucional.
+- ❌ **Gradiente em texto, sombras duras deslocadas, side stripes decorativas, polígonos muitos vértices** no lugar de conteúdo.
 - ❌ **Brasas cruzando texto/tabelas/cartões** ou sem pausa/reduced-motion.
 - ❌ **Ausência de `cursor: pointer`** em clicáveis e foco visível.
 - ❌ **Contraste abaixo de 4,5:1** em texto normal (textos semânticos sempre com rótulo textual).
@@ -170,7 +171,7 @@ Componente standalone `igreja-frontend/src/app/shared/brasa-fundo.ts` com `Brasa
 Before delivering any UI code, verify:
 
 - [ ] Tema escuro é o padrão; alternância de tema salva em `localStorage` (`igreja-tema`).
-- [ ] Fontes Unbounded/Onest self-hosted carregando de `/fonts/`.
+- [ ] Fontes Libre Bodoni/Archivo self-hosted carregando de `/fonts/`.
 - [ ] Sem emojis como ícones; SVG inline consistente.
 - [ ] `cursor: pointer` em clicáveis e foco visível por teclado.
 - [ ] Contraste mínimo 4,5:1 em texto normal nos temas escuro e claro.

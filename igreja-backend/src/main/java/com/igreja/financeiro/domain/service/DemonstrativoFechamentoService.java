@@ -37,7 +37,7 @@ public class DemonstrativoFechamentoService implements DemonstrativoFechamentoUs
         // para que 70% + 30% fechem exatamente o total de entradas.
         BigDecimal setenta = entradas.multiply(PERCENTUAL_SETENTA).setScale(2, RoundingMode.HALF_UP);
         BigDecimal trinta = entradas.subtract(setenta).setScale(2, RoundingMode.HALF_UP);
-        BigDecimal despesas = nz(resumo.totalDespesas()).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal despesas = nz(resumo.totalDespesasPagas()).setScale(2, RoundingMode.HALF_UP);
         BigDecimal investimento = trinta.subtract(despesas).setScale(2, RoundingMode.HALF_UP);
 
         Map<FormaPagamento, BigDecimal> porForma = resumo.entradasPorFormaPagamento() == null

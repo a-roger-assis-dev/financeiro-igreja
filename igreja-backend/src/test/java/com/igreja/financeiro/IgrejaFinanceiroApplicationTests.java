@@ -247,6 +247,12 @@ class IgrejaFinanceiroApplicationTests {
         performComSessao(get("/api/despesas?paga=true"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
 
+        // Despesa paga entra nas bases de cálculo do Dashboard; a não paga só é exibida.
+        performComSessao(post("/api/despesas").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"descricao\":\"Aluguel\",\"categoria\":\"ALUGUEL\",\"valor\":30.00,\"formaPagamento\":\"PIX\",\"data\":\"2026-12-03\",\"dataVencimento\":\"2026-12-05\",\"paga\":true}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.paga").value(true));
+
         performComSessao(post("/api/patrimonio").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"descricao\":\"Teclado\",\"categoria\":\"INSTRUMENTOS_MUSICAIS\",\"quantidade\":2,\"valorUnitario\":3000.00,\"dataAquisicao\":\"2026-01-10\",\"situacao\":\"BOM\",\"localizacao\":\"Templo\",\"numeroPatrimonio\":\"PAT-001\"}"))
                 .andExpect(status().isCreated())
@@ -312,15 +318,17 @@ class IgrejaFinanceiroApplicationTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalDizimos").value(200.00))
                 .andExpect(jsonPath("$.totalOfertas").value(250.00))
-                .andExpect(jsonPath("$.totalDespesas").value(120.00))
-                .andExpect(jsonPath("$.saldo").value(330.00))
+                // Card exibe todas as despesas; saldo considera só as pagas (30.00).
+                .andExpect(jsonPath("$.totalDespesas").value(150.00))
+                .andExpect(jsonPath("$.totalDespesasPagas").value(30.00))
+                .andExpect(jsonPath("$.saldo").value(420.00))
                 .andExpect(jsonPath("$.ofertasPorTipo.MISSIONARIA").value(50.00))
                 // O card "Ofertas por tipo" traz todas as ofertas, inclusive as
                 // com "contabilizar no dashboard" desmarcado
                 .andExpect(jsonPath("$.ofertasPorTipo.USO_INTERNO_CONGREGACAO").value(999.00));
 
-        // Demonstrativo de Fechamento em PDF: mesmos totais do Dashboard (200 + 250 = 450 de entradas;
-        // 70% = 315; 30% = 135; investimento = 15) e cores/logo no PDF
+        // Demonstrativo de Fechamento em PDF: mesmos totais de entradas do Dashboard
+        // (200 + 250 = 450; 70% = 315; 30% = 135) e cores/logo no PDF
         performComSessao(get("/api/relatorios/fechamento/pdf?inicio=2026-12-01&fim=2026-12-31"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_PDF))

@@ -587,9 +587,16 @@ export class DashboardComponent implements OnInit {
     return Math.round((entradas - this.valorSetentaPorCento()) * 100) / 100;
   }
 
-  /** Valor para investimento: o Valor para Despesas 30% menos o total de despesas do período. */
+  /** Despesas não pagas do período: total do card menos as pagas usadas nos cálculos. */
+  despesasNaoPagas(): number {
+    const r = this.resumo();
+    if (!r) return 0;
+    return Math.max(0, Math.round((r.totalDespesas - r.totalDespesasPagas) * 100) / 100);
+  }
+
+  /** Valor para investimento: o Valor para Despesas 30% menos as despesas pagas do período. */
   valorParaInvestimento(): number {
-    const despesas = this.resumo()?.totalDespesas ?? 0;
+    const despesas = this.resumo()?.totalDespesasPagas ?? 0;
     return Math.round((this.valorTrintaPorCento() - despesas) * 100) / 100;
   }
 }

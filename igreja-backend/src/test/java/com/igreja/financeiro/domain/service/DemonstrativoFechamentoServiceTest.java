@@ -57,12 +57,18 @@ class DemonstrativoFechamentoServiceTest {
 
     private ResumoFinanceiro resumo(String dizimos, String ofertas, String despesas,
                                     String pix, String dinheiro) {
+        return resumo(dizimos, ofertas, despesas, despesas, pix, dinheiro);
+    }
+
+    private ResumoFinanceiro resumo(String dizimos, String ofertas, String despesasTotais,
+                                    String despesasPagas, String pix, String dinheiro) {
         Map<FormaPagamento, BigDecimal> porForma = new EnumMap<>(FormaPagamento.class);
         porForma.put(FormaPagamento.PIX, new BigDecimal(pix));
         porForma.put(FormaPagamento.DINHEIRO, new BigDecimal(dinheiro));
         BigDecimal entradas = new BigDecimal(dizimos).add(new BigDecimal(ofertas));
         return new ResumoFinanceiro(new BigDecimal(dizimos), new BigDecimal(ofertas),
-                new BigDecimal(despesas), entradas, entradas.subtract(new BigDecimal(despesas)),
+                new BigDecimal(despesasTotais), new BigDecimal(despesasPagas), entradas,
+                entradas.subtract(new BigDecimal(despesasPagas)),
                 Map.of(TipoOferta.MISSIONARIA, new BigDecimal(ofertas)), porForma,
                 Map.of(), Map.of(), 10);
     }
@@ -91,6 +97,20 @@ class DemonstrativoFechamentoServiceTest {
         assertEquals(new BigDecimal("600.00"), d.totalInvestimentos());
         assertEquals(1, d.investimentos().size());
         assertEquals(TipoReservaInvestimento.INVESTIMENTO, reservas.tipoConsultado);
+    }
+
+    @Test
+    void usaSomenteDespesasPagasNoDemonstrativo() {
+        var resumo = new FakeResumo();
+        // R$ 500,00 no total, mas só R$ 120,00 pagos: o demonstrativo deve usar os pagos.
+        resumo.resumo = resumo("600.00", "400.00", "500.00", "120.00", "700.00", "300.00");
+        var reservas = new FakeReservas();
+
+        DemonstrativoFechamento d = new DemonstrativoFechamentoService(resumo, reservas)
+                .gerar(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31));
+
+        assertEquals(new BigDecimal("120.00"), d.despesas());
+        assertEquals(new BigDecimal("180.00"), d.investimento());
     }
 
     @Test

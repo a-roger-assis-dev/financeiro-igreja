@@ -321,6 +321,7 @@ class AuditoriaServiceTest {
         }
         public void deleteById(Long id) { unica = null; }
         public BigDecimal somar(LocalDate i, LocalDate f) { return BigDecimal.ZERO; }
+        public BigDecimal somarPagas(LocalDate i, LocalDate f) { return BigDecimal.ZERO; }
         public List<Despesa> findByDataVencimento(LocalDate data) { return List.of(); }
         public List<Despesa> findVencidasNaoPagasAntesDe(LocalDate data) { return List.of(); }
         public List<Despesa> findNaoPagasVencendoEntre(LocalDate inicio, LocalDate fim) { return List.of(); }

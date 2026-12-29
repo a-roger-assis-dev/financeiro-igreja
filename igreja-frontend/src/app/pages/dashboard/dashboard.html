@@ -69,24 +69,51 @@
 }
 
 @if (contasVencendoHoje().length > 0) {
-  <div class="lembrete-vencimento" role="alert">
-    <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg> Lembrete: {{ contasVencendoHoje().length === 1 ? 'esta conta vence hoje' : 'estas contas vencem hoje' }}:</strong>
-    <ul>
-      @for (c of contasVencendoHoje(); track c.id) {
-        <li>
-          <strong>{{ c.descricao }}</strong> ({{ rotuloCategoria(c.categoria) }}) —
-          vence hoje ({{ c.dataVencimento | date:'dd/MM/yyyy' }}) —
-          {{ moeda(c.valor) }} —
-          @if (c.paga) {
-            <span class="badge badge-paga">Paga{{ c.dataPagamento ? ' em ' + (c.dataPagamento | date:'dd/MM/yyyy') : '' }}</span>
+  @if (!cardsService.estaOculto('lembrete-vencendo-hoje')) {
+    <div class="lembrete-vencimento" role="alert">
+      <div class="lembrete-cabecalho">
+        <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg> Lembrete: {{ contasVencendoHoje().length === 1 ? 'esta conta vence hoje' : 'estas contas vencem hoje' }}:</strong>
+        <button type="button" class="btn-fechar-lembrete" (click)="cardsService.ocultar('lembrete-vencendo-hoje')"
+                title="Fechar o lembrete por enquanto (volta ao clicar em Dashboard ou atualizar a página)"
+                aria-label="Fechar lembrete de contas que vencem hoje">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          Fechar
+        </button>
+      </div>
+      <ul>
+        @for (c of contasVencendoHoje(); track c.id) {
+          <li>
+            <strong>{{ c.descricao }}</strong> ({{ rotuloCategoria(c.categoria) }}) —
+            vence hoje ({{ c.dataVencimento | date:'dd/MM/yyyy' }}) —
+            {{ moeda(c.valor) }} —
+            @if (c.paga) {
+              <span class="badge badge-paga">Paga{{ c.dataPagamento ? ' em ' + (c.dataPagamento | date:'dd/MM/yyyy') : '' }}</span>
+            } @else {
+              <span class="badge badge-nao-paga">Não paga</span>
+            }
+          </li>
+        }
+      </ul>
+      <a routerLink="/despesas">Ver despesas</a>
+    </div>
+  } @else {
+    <div class="lembrete-compacto" role="status">
+      <span class="lembrete-compacto-texto">
+        <span class="lembrete-pulso" aria-hidden="true"></span>
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>
+          @if (contasVencendoHoje().length === 1) {
+            Existe <strong>1 conta vencendo hoje</strong>.
           } @else {
-            <span class="badge badge-nao-paga">Não paga</span>
+            Existem <strong>{{ contasVencendoHoje().length }} contas vencendo hoje</strong>.
           }
-        </li>
-      }
-    </ul>
-    <a routerLink="/despesas">Ver despesas</a>
-  </div>
+        </span>
+      </span>
+      <button type="button" class="btn-rever-lembrete" (click)="cardsService.mostrar('lembrete-vencendo-hoje')">
+        Rever lembrete
+      </button>
+    </div>
+  }
 }
 
 @if (despesasVencendoEm5Dias().length > 0) {
@@ -127,17 +154,28 @@
       <div class="stat-valor" [class.positivo]="r.saldo >= 0" [class.negativo]="r.saldo < 0">
         {{ moeda(r.saldo) }}
       </div>
-      <div class="selo-periodo">Entradas menos despesas no período selecionado.</div>
+      <div class="selo-periodo">Entradas menos despesas pagas no período selecionado.</div>
     </div>
     <div class="card" [hidden]="cardsService.estaOculto('entradas')">
       <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('entradas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
       <div class="stat-rotulo">Entradas</div>
       <div class="stat-valor positivo">{{ moeda(r.entradas) }}</div>
     </div>
-    <div class="card" [hidden]="cardsService.estaOculto('despesas')">
+    <div class="card card-despesas" [hidden]="cardsService.estaOculto('despesas')">
       <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('despesas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
       <div class="stat-rotulo">Despesas</div>
       <div class="stat-valor negativo">{{ moeda(r.totalDespesas) }}</div>
+      <div class="despesas-quebra" aria-label="Despesas pagas e não pagas">
+        <div class="despesas-quebra-linha pagas">
+          <span class="despesas-quebra-rotulo">Pagas</span>
+          <strong class="despesas-quebra-valor positivo">{{ moeda(r.totalDespesasPagas) }}</strong>
+        </div>
+        <div class="despesas-quebra-linha nao-pagas">
+          <span class="despesas-quebra-rotulo">Não pagas</span>
+          <strong class="despesas-quebra-valor negativo">{{ moeda(despesasNaoPagas()) }}</strong>
+        </div>
+      </div>
+      <div class="selo-periodo">Somente as pagas entram nos cálculos.</div>
     </div>
     <div class="card card-membros" [hidden]="cardsService.estaOculto('membros-cadastrados')">
       <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('membros-cadastrados')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
@@ -313,8 +351,8 @@
         {{ moeda(valorParaInvestimento()) }}
       </div>
       <p class="muted" style="margin-top:.6rem">
-        Valor para Despesas 30% ({{ moeda(valorTrintaPorCento()) }}) − despesas do período
-        ({{ moeda(r.totalDespesas) }}) = <strong>{{ moeda(valorParaInvestimento()) }}</strong>.
+        Valor para Despesas 30% ({{ moeda(valorTrintaPorCento()) }}) − despesas pagas do período
+        ({{ moeda(r.totalDespesasPagas) }}) = <strong>{{ moeda(valorParaInvestimento()) }}</strong>.
       </p>
     </div>
 

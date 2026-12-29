@@ -22,6 +22,7 @@ Não é um ERP genérico nem um painel de vendas: é um livro-caixa eclesiástic
 
 - Uso em navegador desktop no escritório da igreja e na rotina do tesoureiro, com telas densas de dados, filtros por período, tabelas, formulários e muitos cards no dashboard. (Inferido do código e de `docs/context.md`.)
 - A pessoa usuária confirmou: tema escuro por padrão, com alternância de tema preservada e preferência salva no navegador.
+- A pessoa usuária pediu um redesenho mais sóbrio e profissional para usuários enterprise, sem perder o estilo inovador e disruptivo (contexto de tesouraria, prestação de contas e auditoria).
 - Rotina mensal: lançamentos recorrentes, conferência de contas vencidas/vencendo, importação CSV, fechamento do mês, geração de relatórios PDF, recibos, histórico de auditoria e consulta de histórico por membro.
 - Interface em português do Brasil, valores em R$, terminologia eclesiástica e nomes de ministério preservados.
 
@@ -39,7 +40,7 @@ Não é um ERP genérico nem um painel de vendas: é um livro-caixa eclesiástic
 - Nome exibido: Igreja Ev. Assembléia de Deus PSV Mauá.
 - Logotipo oficial disponível em `igreja-frontend/public/logoAssembleiaDeusMaua.jpeg` e `igreja-frontend/public/logoAssembleiaDeusMaua.jpeg`; o logotipo deve continuar reconhecível e legível.
 - Liderança referenciada na marca: Pastor Marcos Barreto.
-- Briefing vinculante da pessoa usuária: design futurista, com fundos chamativos e inovadores, para a aplicação financeira da igreja. (Confirmado na solicitação.)
+- Briefing vinculante da pessoa usuária: design futurista, com fundos chamativos e inovadores, para a aplicação financeira da igreja; na revisão seguinte, mais sóbrio e profissional para usuários enterprise, sem perder o estilo inovador e disruptivo. (Confirmado nas solicitações.)
 - Valores de marca: reverência, confiança, clareza, mordomia responsável e cuidado com pessoas; evitar aparência de banco comercial genérico ou de startup de criptomoedas. (Inferido do contexto e do posicionamento.)
 
 ## Evidence on Hand
@@ -47,7 +48,7 @@ Não é um ERP genérico nem um painel de vendas: é um livro-caixa eclesiástic
 - Aplicação funcional em `igreja-frontend/` com rotas, componentes e estilos existentes; frontend em execução em `http://localhost:4200` e backend em `http://localhost:8080` durante o desenvolvimento.
 - Documentação interna: `docs/context.md`, `docs/dominio-regras.md`, `docs/api-contratos.md`, `docs/relatorios-pdf.md`, `docs/tarefas.md`.
 - Logotipo da igreja em `igreja-frontend/public/logoAssembleiaDeusMaua.jpeg` e `igreja-frontend/logoAssembleiaDeusMaua.jpeg`.
-- Design system anterior em `design-system/igreja-financeiro/MASTER.md` (Minimalismo/Swiss, densidade de dashboard), tratado como evidência do estado atual, não como direção obrigatória.
+- Design system atual em `design-system/igreja-financeiro/MASTER.md` (mundo Brasa de Conselho, densidade de dashboard); `DESIGN.md` e `.impeccable/design.json` registram os tokens normativos.
 - Sem dados reais de produção disponíveis para demonstração visual; qualquer conteúdo de exemplo em capturas ou protótipos deve ser explicitamente identificado como sintético.
 
 ## Product Principles

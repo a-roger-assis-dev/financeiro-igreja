@@ -17,6 +17,15 @@ export class DashboardCardsService {
     this.ocultos.update((atual) => new Set(atual).add(id));
   }
 
+  mostrar(id: string): void {
+    this.ocultos.update((atual) => {
+      if (!atual.has(id)) return atual;
+      const proximo = new Set(atual);
+      proximo.delete(id);
+      return proximo;
+    });
+  }
+
   mostrarTodos(): void {
     this.ocultos.set(new Set());
   }

@@ -11,6 +11,7 @@ public record ResumoFinanceiroResponse(
         BigDecimal totalDizimos,
         BigDecimal totalOfertas,
         BigDecimal totalDespesas,
+        BigDecimal totalDespesasPagas,
         BigDecimal entradas,
         BigDecimal saldo,
         Map<TipoOferta, BigDecimal> ofertasPorTipo,
@@ -21,7 +22,7 @@ public record ResumoFinanceiroResponse(
 ) {
     public static ResumoFinanceiroResponse from(ResumoFinanceiro r) {
         return new ResumoFinanceiroResponse(r.totalDizimos(), r.totalOfertas(), r.totalDespesas(),
-                r.entradas(), r.saldo(), r.ofertasPorTipo(), r.entradasPorFormaPagamento(),
+                r.totalDespesasPagas(), r.entradas(), r.saldo(), r.ofertasPorTipo(), r.entradasPorFormaPagamento(),
                 r.dizimosPorFormaPagamento(), r.ofertasPorFormaPagamento(), r.totalMembros());
     }
 }

@@ -141,6 +141,13 @@ export class MembrosComponent implements OnInit {
     this.form.controls.email.disable();
     this.form.controls.cpf.disable();
     this.form.controls.telefone.disable();
+    this.rolarParaTopo();
+  }
+
+  /** Leva o usuário ao topo da página para ver o formulário de edição. */
+  private rolarParaTopo(): void {
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
   }
 
   cancelar(): void {

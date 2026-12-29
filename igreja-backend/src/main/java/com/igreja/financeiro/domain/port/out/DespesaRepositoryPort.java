@@ -22,5 +22,8 @@ public interface DespesaRepositoryPort {
     /** Despesas não pagas com vencimento depois de {@code apos} e até {@code ate} (inclusive), para o lembrete de até 5 dias. */
     List<Despesa> findNaoPagasVencendoEntre(LocalDate apos, LocalDate ate);
     void deleteById(Long id);
+    /** Soma de todas as despesas do período (pelo campo data), pagas ou não. */
     BigDecimal somar(LocalDate inicio, LocalDate fim);
+    /** Soma somente das despesas pagas do período (pelo campo data), usada nas bases de cálculo do Dashboard. */
+    BigDecimal somarPagas(LocalDate inicio, LocalDate fim);
 }

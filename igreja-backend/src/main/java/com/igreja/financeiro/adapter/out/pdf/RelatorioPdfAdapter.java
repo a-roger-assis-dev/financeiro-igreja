@@ -2020,9 +2020,9 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
         // Rosa: total 30%, despesas e valor do investimento (30% - despesas)
         linhaFechamento(tabela, "Total 30%", "30% das entradas",
                 moeda(d.trintaPorCento()), COR_FECHAMENTO_ROSA, FONTE_TOTAL);
-        linhaFechamento(tabela, "Despesas", "Valor das despesas",
+        linhaFechamento(tabela, "Despesas", "Valor das despesas pagas",
                 moeda(d.despesas()), COR_FECHAMENTO_ROSA, FONTE_NORMAL);
-        linhaFechamento(tabela, "Valor para Investimentos (Investimento 1)", "30% das entradas – despesas",
+        linhaFechamento(tabela, "Valor para Investimentos (Investimento 1)", "30% das entradas – despesas pagas",
                 moeda(d.investimento()), COR_FECHAMENTO_ROSA, FONTE_NORMAL);
         linhaEmBrancoFechamento(tabela);
 
@@ -2082,7 +2082,7 @@ public class RelatorioPdfAdapter implements GeradorRelatorioPdfPort {
 
         Paragraph legenda = new Paragraph(
                 "Regra do fechamento: 70% das entradas + 30% das entradas = total de entradas; "
-                        + "Valor para Investimentos (Investimento 1) = 30% das entradas menos as despesas do período.",
+                        + "Valor para Investimentos (Investimento 1) = 30% das entradas menos as despesas pagas do período.",
                 FONTE_SUBTITULO);
         legenda.setSpacingBefore(4);
         document.add(legenda);

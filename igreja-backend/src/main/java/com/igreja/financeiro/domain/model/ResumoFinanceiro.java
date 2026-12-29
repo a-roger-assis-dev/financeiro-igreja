@@ -7,6 +7,7 @@ public record ResumoFinanceiro(
         BigDecimal totalDizimos,
         BigDecimal totalOfertas,
         BigDecimal totalDespesas,
+        BigDecimal totalDespesasPagas,
         BigDecimal entradas,
         BigDecimal saldo,
         Map<TipoOferta, BigDecimal> ofertasPorTipo,

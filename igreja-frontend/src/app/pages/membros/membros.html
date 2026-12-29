@@ -92,9 +92,10 @@
   @if (membros().length === 0) {
     <p class="muted">Nenhum membro encontrado.</p>
   } @else {
+    <div class="tabela-rolagem">
     <table>
       <thead>
-        <tr><th>Nome</th><th>Ident. no Ministério</th><th>E-mail</th><th>CPF</th><th>Telefone</th><th>Aniversário</th><th>Casamento</th><th>Ações</th></tr>
+        <tr><th>Nome</th><th>Ident. no Ministério</th><th>E-mail</th><th>CPF</th><th>Telefone</th><th>Aniversário</th><th>Casamento</th><th class="acoes-coluna">Ações</th></tr>
       </thead>
       <tbody>
         @for (m of membros(); track m.id) {
@@ -127,14 +128,17 @@
                 <span class="muted">— não informado —</span>
               }
             </td>
-            <td>
-              <button type="button" class="btn-secondary btn-sm" (click)="editar(m)">Editar</button>
-              <button type="button" class="btn-danger btn-sm" (click)="excluir(m)">Excluir</button>
+            <td class="acoes-coluna">
+              <div class="acoes-celula compacta">
+                <button type="button" class="btn-secondary btn-sm" (click)="editar(m)">Editar</button>
+                <button type="button" class="btn-danger btn-sm" (click)="excluir(m)">Excluir</button>
+              </div>
             </td>
           </tr>
         }
       </tbody>
     </table>
+    </div>
 
     <div class="row" style="margin-top:1rem; align-items:center">
       <button type="button" class="btn-secondary" (click)="irParaPagina(paginaAtual() - 1)"

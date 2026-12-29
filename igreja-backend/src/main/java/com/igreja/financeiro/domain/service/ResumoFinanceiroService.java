@@ -37,7 +37,10 @@ public class ResumoFinanceiroService implements ResumoFinanceiroUseCase {
         // (entradas, saldo e por forma de pagamento); o detalhamento por tipo
         // mostra todas as ofertas do período, com ou sem a marcação.
         BigDecimal totalOfertas = nz(ofertaRepository.somarContabilizaveis(inicio, fim));
+        // O card de despesas exibe todas as despesas do período; as bases de cálculo
+        // (saldo e valor para investimento) consideram somente as despesas já pagas.
         BigDecimal totalDespesas = nz(despesaRepository.somar(inicio, fim));
+        BigDecimal totalDespesasPagas = nz(despesaRepository.somarPagas(inicio, fim));
         BigDecimal entradas = totalDizimos.add(totalOfertas);
 
         Map<FormaPagamento, BigDecimal> dizimosPorForma = new EnumMap<>(FormaPagamento.class);
@@ -51,8 +54,8 @@ public class ResumoFinanceiroService implements ResumoFinanceiroUseCase {
         dizimosPorForma.forEach((forma, valor) -> porForma.merge(forma, valor, BigDecimal::add));
         ofertasPorForma.forEach((forma, valor) -> porForma.merge(forma, valor, BigDecimal::add));
 
-        return new ResumoFinanceiro(totalDizimos, totalOfertas, totalDespesas, entradas,
-                entradas.subtract(totalDespesas), ofertaRepository.somarPorTipo(inicio, fim),
+        return new ResumoFinanceiro(totalDizimos, totalOfertas, totalDespesas, totalDespesasPagas,
+                entradas, entradas.subtract(totalDespesasPagas), ofertaRepository.somarPorTipo(inicio, fim),
                 porForma, dizimosPorForma, ofertasPorForma, membroRepository.count());
     }
 

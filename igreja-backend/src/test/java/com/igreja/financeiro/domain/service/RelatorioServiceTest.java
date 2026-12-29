@@ -107,6 +107,7 @@ class RelatorioServiceTest {
             public List<Despesa> findNaoPagasVencendoEntre(LocalDate a, LocalDate b) { return List.of(); }
             public void deleteById(Long id) { }
             public BigDecimal somar(LocalDate i, LocalDate f) { return BigDecimal.ZERO; }
+            public BigDecimal somarPagas(LocalDate i, LocalDate f) { return BigDecimal.ZERO; }
         };
     }
 
