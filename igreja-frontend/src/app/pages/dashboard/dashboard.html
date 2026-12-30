@@ -51,21 +51,49 @@
 </div>
 
 @if (despesasVencidas().length > 0) {
-  <div class="lembrete-vencidas" role="alert">
-    <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg> Lembrete: {{ despesasVencidas().length === 1 ? 'esta conta está vencida' : 'estas contas estão vencidas' }} e não foram pagas:</strong>
-    <ul>
-      @for (c of despesasVencidas(); track c.id) {
-        <li>
-          <strong>{{ c.descricao }}</strong> ({{ rotuloCategoria(c.categoria) }}) —
-          venceu em {{ c.dataVencimento | date:'dd/MM/yyyy' }}
-          ({{ diasEmAtraso(c.dataVencimento) }} {{ diasEmAtraso(c.dataVencimento) === 1 ? 'dia' : 'dias' }} em atraso) —
-          {{ moeda(c.valor) }} —
-          <span class="badge badge-nao-paga">Não paga</span>
-        </li>
-      }
-    </ul>
-    <a routerLink="/despesas">Ver despesas</a>
-  </div>
+  @if (!cardsService.estaOculto('lembrete-vencidas')) {
+    <div class="lembrete-vencidas" role="alert">
+      <div class="lembrete-cabecalho">
+        <strong><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg> Lembrete: {{ despesasVencidas().length === 1 ? 'esta conta está vencida' : 'estas contas estão vencidas' }} e não foram pagas:</strong>
+        <button type="button" class="btn-fechar-lembrete btn-fechar-lembrete-vencida"
+                (click)="cardsService.ocultar('lembrete-vencidas')"
+                title="Fechar o lembrete por enquanto (volta ao clicar em Dashboard ou atualizar a página)"
+                aria-label="Fechar lembrete de contas vencidas e não pagas">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          Fechar
+        </button>
+      </div>
+      <ul>
+        @for (c of despesasVencidas(); track c.id) {
+          <li>
+            <strong>{{ c.descricao }}</strong> ({{ rotuloCategoria(c.categoria) }}) —
+            venceu em {{ c.dataVencimento | date:'dd/MM/yyyy' }}
+            ({{ diasEmAtraso(c.dataVencimento) }} {{ diasEmAtraso(c.dataVencimento) === 1 ? 'dia' : 'dias' }} em atraso) —
+            {{ moeda(c.valor) }} —
+            <span class="badge badge-nao-paga">Não paga</span>
+          </li>
+        }
+      </ul>
+      <a routerLink="/despesas">Ver despesas</a>
+    </div>
+  } @else {
+    <div class="lembrete-compacto vencido" role="status">
+      <span class="lembrete-compacto-texto">
+        <span class="lembrete-pulso" aria-hidden="true"></span>
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <span>
+          @if (despesasVencidas().length === 1) {
+            Existe <strong>1 conta vencida e não paga</strong>.
+          } @else {
+            Existem <strong>{{ despesasVencidas().length }} contas vencidas e não pagas</strong>.
+          }
+        </span>
+      </span>
+      <button type="button" class="btn-rever-lembrete" (click)="cardsService.mostrar('lembrete-vencidas')">
+        Rever lembrete
+      </button>
+    </div>
+  }
 }
 
 @if (contasVencendoHoje().length > 0) {

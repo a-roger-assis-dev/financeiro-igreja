@@ -76,7 +76,7 @@ public class DespesaController {
         return useCase.listar(inicio, fim, categoria, paga, formaPagamento).stream().map(DespesaResponse::from).toList();
     }
 
-    /** Lista paginada (10 por página na tela), igual à de dízimos; totalValor = soma de todas as filtradas. */
+    /** Lista paginada (10 por página na tela), igual à de dízimos; totalValor = soma de todas as filtradas (incluindo o filtro paga). */
     @GetMapping("/paginado")
     public DespesaPaginaResponse listarPaginado(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,

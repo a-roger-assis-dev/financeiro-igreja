@@ -56,7 +56,8 @@ export class DespesasComponent implements OnInit {
   filtroInicio = '';
   filtroFim = '';
   filtroCategoria = '' as '' | CategoriaDespesa;
-  filtroPaga = '' as '' | 'true' | 'false';
+  /** Filtro de situação: por padrão o grid abre apenas com as contas não pagas. */
+  filtroPaga = 'false' as '' | 'true' | 'false';
   filtroFormaPagamento = '' as '' | FormaPagamento;
 
   readonly formas = FORMAS_PAGAMENTO;
@@ -165,6 +166,22 @@ export class DespesasComponent implements OnInit {
   estaVencida(d: Despesa): boolean {
     if (d.paga || !d.dataVencimento) return false;
     return d.dataVencimento.substring(0, 10) < hojeIso();
+  }
+
+  /** Conta não paga que vence na data de hoje. */
+  venceHoje(d: Despesa): boolean {
+    if (d.paga || !d.dataVencimento) return false;
+    return d.dataVencimento.substring(0, 10) === hojeIso();
+  }
+
+  /** Dias corridos em atraso de uma conta vencida (0 quando não vencida). */
+  diasEmAtraso(d: Despesa): number {
+    if (!this.estaVencida(d) || !d.dataVencimento) return 0;
+    const vencimento = new Date(`${d.dataVencimento.substring(0, 10)}T00:00:00`);
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    const diff = hoje.getTime() - vencimento.getTime();
+    return isNaN(diff) ? 0 : Math.max(1, Math.round(diff / 86_400_000));
   }
 
   total(): number {

@@ -166,13 +166,13 @@
     <p class="muted">Nenhuma despesa encontrada.</p>
   } @else {
     <div class="tabela-rolagem">
-    <table>
+    <table class="tabela-despesas">
       <thead>
-        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th>Vencimento</th><th>Situação</th><th>Membro vinculado</th><th>Recibo</th><th>Oferta utilizada para Pagto</th><th>Observação</th><th class="valor">Valor</th><th class="acoes-coluna">Ações</th></tr>
+        <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th>Vencimento</th><th>Situação</th><th>Membro vinculado</th><th>Recibo</th><th>Oferta utilizada para Pagto</th><th>Observação</th><th class="valor valor-coluna">Valor</th><th class="acoes-coluna">Ações</th></tr>
       </thead>
       <tbody>
         @for (d of despesas(); track d.id) {
-          <tr>
+          <tr [class.linha-vencida]="estaVencida(d)" [class.linha-vence-hoje]="venceHoje(d)">
             <td>{{ d.data | date:'dd/MM/yyyy' }}</td>
             <td>{{ d.descricao }}</td>
             <td><span class="badge">{{ rotuloCategoria(d.categoria) }}</span></td>
@@ -181,6 +181,16 @@
             <td>
               @if (d.paga) {
                 <span class="badge badge-paga">Paga{{ d.dataPagamento ? ' em ' + (d.dataPagamento | date:'dd/MM/yyyy') : '' }}</span>
+              } @else if (estaVencida(d)) {
+                <span class="badge badge-vencida">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                  Vencida há {{ diasEmAtraso(d) }} {{ diasEmAtraso(d) === 1 ? 'dia' : 'dias' }}
+                </span>
+              } @else if (venceHoje(d)) {
+                <span class="badge badge-vence-hoje">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Vence hoje
+                </span>
               } @else {
                 <span class="badge badge-nao-paga">Não paga</span>
               }
@@ -222,7 +232,20 @@
                 {{ d.observacao || '—' }}
               }
             </td>
-            <td class="valor">{{ d.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td class="valor valor-coluna" [class.valor-vencido]="estaVencida(d)" [class.valor-vence-hoje]="venceHoje(d)">
+              <span class="valor-numero">{{ d.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+              @if (estaVencida(d)) {
+                <span class="valor-status">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                  Vencida
+                </span>
+              } @else if (venceHoje(d)) {
+                <span class="valor-status">
+                  <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Vence hoje
+                </span>
+              }
+            </td>
             <td class="acoes-coluna">
               <div class="acoes-celula">
                 <button type="button" class="btn-secondary btn-sm" (click)="editar(d)">Editar</button>

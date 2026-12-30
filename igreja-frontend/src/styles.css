@@ -345,6 +345,78 @@ tbody tr:hover td.acoes-coluna { background: var(--color-row-hover); }
 .badge-nao-paga { background: color-mix(in srgb, var(--negativo) 13%, var(--color-surface)); color: var(--negativo); border-color: color-mix(in srgb, var(--negativo) 38%, transparent); }
 .texto-vencida { color: var(--negativo); font-weight: 700; }
 
+/* Despesas: valor sempre visível, fixo ao lado da coluna de ações. */
+table.tabela-despesas { --acoes-largura: 9.25rem; }
+table.tabela-despesas th.acoes-coluna,
+table.tabela-despesas td.acoes-coluna {
+  width: var(--acoes-largura); min-width: var(--acoes-largura); max-width: var(--acoes-largura);
+}
+table.tabela-despesas .acoes-celula { flex-wrap: nowrap; max-width: none; justify-content: flex-end; gap: .4rem; }
+th.valor-coluna, td.valor-coluna {
+  position: sticky; right: var(--acoes-largura, 9.25rem); z-index: 1;
+  width: 8.5rem; min-width: 8.5rem;
+  background: var(--color-card);
+  border-left: 1px solid var(--color-border);
+  box-shadow: -10px 0 14px -16px rgba(0, 0, 0, .7);
+  text-align: right; white-space: nowrap;
+}
+th.valor-coluna { z-index: 2; }
+tbody tr:hover td.valor-coluna { background: var(--color-row-hover); }
+:root[data-theme="light"] th.valor-coluna,
+:root[data-theme="light"] td.valor-coluna { box-shadow: -10px 0 14px -16px rgba(60, 42, 26, .45); }
+.valor-numero {
+  display: block;
+  font-family: var(--font-display); font-size: 1.02rem; font-weight: 600;
+  letter-spacing: -.01em; line-height: 1.15; color: var(--color-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.valor-status {
+  display: inline-flex; align-items: center; gap: .25rem;
+  margin-top: .22rem;
+  font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--negativo);
+}
+.valor-status .icone { width: 11px; height: 11px; vertical-align: 0; }
+.valor-vencido .valor-numero { color: var(--negativo); }
+.valor-vence-hoje .valor-numero { color: var(--ambar); }
+.valor-vence-hoje .valor-status { color: var(--ambar); }
+
+.badge-vencida {
+  background: color-mix(in srgb, var(--negativo) 18%, var(--color-surface));
+  color: var(--negativo);
+  border-color: color-mix(in srgb, var(--negativo) 55%, transparent);
+  gap: .3rem;
+}
+.badge-vencida .icone { width: 12px; height: 12px; vertical-align: 0; }
+.badge-vence-hoje {
+  background: color-mix(in srgb, var(--ambar) 15%, var(--color-surface));
+  color: var(--ambar);
+  border-color: color-mix(in srgb, var(--ambar) 45%, transparent);
+  gap: .3rem;
+}
+.badge-vence-hoje .icone { width: 12px; height: 12px; vertical-align: 0; }
+
+/* Linha em atraso: lavagem sutil de alerta para leitura imediata no grid. */
+tbody tr.linha-vencida td,
+tbody tr.linha-vencida td.valor-coluna,
+tbody tr.linha-vencida td.acoes-coluna { background: color-mix(in srgb, var(--negativo) 6%, var(--color-card)); }
+tbody tr.linha-vencida:hover td,
+tbody tr.linha-vencida:hover td.valor-coluna,
+tbody tr.linha-vencida:hover td.acoes-coluna { background: color-mix(in srgb, var(--negativo) 11%, var(--color-card)); }
+tbody tr.linha-vence-hoje td,
+tbody tr.linha-vence-hoje td.valor-coluna,
+tbody tr.linha-vence-hoje td.acoes-coluna { background: color-mix(in srgb, var(--ambar) 6%, var(--color-card)); }
+tbody tr.linha-vence-hoje:hover td,
+tbody tr.linha-vence-hoje:hover td.valor-coluna,
+tbody tr.linha-vence-hoje:hover td.acoes-coluna { background: color-mix(in srgb, var(--ambar) 11%, var(--color-card)); }
+
+@media (max-width: 640px) {
+  table.tabela-despesas { --acoes-largura: 5.6rem; }
+  table.tabela-despesas .acoes-celula { flex-direction: column; align-items: stretch; }
+  th.valor-coluna, td.valor-coluna { width: 6.9rem; min-width: 6.9rem; font-size: .8rem; }
+  .valor-numero { font-size: .9rem; }
+}
+
 .lembrete-vencimento, .lembrete-vencidas, .lembrete-proximas {
   padding: .9rem 1.05rem; border-radius: 10px; margin-bottom: 1rem;
   border: 1px solid var(--color-border-strong);
@@ -424,6 +496,33 @@ tbody tr:hover td.acoes-coluna { background: var(--color-row-hover); }
   color: #fff8f2;
 }
 :root[data-theme="light"] .lembrete-compacto::before { background: #ffe1c7; }
+/* Variante vencida: alerta vermelho vibrante para contas em atraso. */
+.lembrete-compacto.vencido {
+  border-color: #ffb0a0;
+  background: linear-gradient(100deg, #f0624a 0%, #dc4531 50%, #c23422 100%);
+  color: #fff8f3;
+  box-shadow: 0 0 0 1px rgba(255, 158, 140, .28), 0 14px 30px -20px rgba(220, 69, 49, .95);
+}
+.lembrete-compacto.vencido::before { background: #3a0c07; }
+.lembrete-compacto.vencido .lembrete-compacto-texto .icone,
+.lembrete-compacto.vencido .lembrete-compacto-texto strong { color: #fff8f3; }
+.lembrete-compacto.vencido .btn-rever-lembrete { background: #2a0905; border-color: #2a0905; color: #ffd9d1; box-shadow: none; }
+.lembrete-compacto.vencido .btn-rever-lembrete:hover,
+.lembrete-compacto.vencido .btn-rever-lembrete:focus-visible { background: #fff8f3; color: #7a1f12; }
+:root[data-theme="light"] .lembrete-compacto.vencido {
+  border-color: #d98a7d;
+  background: linear-gradient(100deg, #c9422f 0%, #ad3323 55%, #92291b 100%);
+  color: #fff8f3;
+}
+:root[data-theme="light"] .lembrete-compacto.vencido::before { background: #ffd9d1; }
+:root[data-theme="light"] .lembrete-compacto.vencido .lembrete-compacto-texto .icone,
+:root[data-theme="light"] .lembrete-compacto.vencido .lembrete-compacto-texto strong { color: #fff8f3; }
+:root[data-theme="light"] .lembrete-compacto.vencido .btn-rever-lembrete { background: #fff8f3; border-color: #fff8f3; color: #8f2517; }
+:root[data-theme="light"] .lembrete-compacto.vencido .btn-rever-lembrete:hover,
+:root[data-theme="light"] .lembrete-compacto.vencido .btn-rever-lembrete:focus-visible { background: #ffd9d1; color: #6f1c11; }
+.btn-fechar-lembrete-vencida { border-color: color-mix(in srgb, var(--negativo) 45%, var(--color-border)); }
+.btn-fechar-lembrete-vencida:hover,
+.btn-fechar-lembrete-vencida:focus-visible { background: color-mix(in srgb, var(--negativo) 16%, var(--color-surface)); border-color: var(--negativo); }
 :root[data-theme="light"] .lembrete-compacto-texto .icone,
 :root[data-theme="light"] .lembrete-compacto-texto strong { color: #fff8f2; }
 :root[data-theme="light"] .btn-rever-lembrete { background: #fff8f2; border-color: #fff8f2; color: #8f2c0c; box-shadow: none; }
