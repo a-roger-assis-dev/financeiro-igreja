@@ -142,7 +142,7 @@
             title="Baixa o PDF somente de ofertas, com os filtros selecionados (período, tipo, membro e campanha), com o logotipo e o nome Assembleia de Deus PSV">
       {{ gerandoPdf() ? 'Gerando PDF…' : 'Relatório PDF' }}
     </button>
-    <button type="button" class="btn-secondary" (click)="baixarRelatorioTiposPdf()" [disabled]="gerandoPdf()"
+    <button type="button" (click)="baixarRelatorioTiposPdf()" [disabled]="gerandoPdf()"
             title="Baixa o PDF por tipo de oferta: total de ofertas de cada tipo e as despesas vinculadas a ele, no período selecionado">
       Relatório por Tipo
     </button>

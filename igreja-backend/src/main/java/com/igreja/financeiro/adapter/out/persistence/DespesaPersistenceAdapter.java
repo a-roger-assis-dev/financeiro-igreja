@@ -55,14 +55,15 @@ public class DespesaPersistenceAdapter implements DespesaRepositoryPort {
     public List<Despesa> findAll(LocalDate inicio, LocalDate fim, CategoriaDespesa categoria, Boolean paga, FormaPagamento formaPagamento) {
         Specification<DespesaJpaEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
-            if (inicio != null) predicates.add(cb.greaterThanOrEqualTo(root.get("data"), inicio));
-            if (fim != null) predicates.add(cb.lessThanOrEqualTo(root.get("data"), fim));
+            // O período da consulta de despesas incide sobre a data de vencimento.
+            if (inicio != null) predicates.add(cb.greaterThanOrEqualTo(root.get("dataVencimento"), inicio));
+            if (fim != null) predicates.add(cb.lessThanOrEqualTo(root.get("dataVencimento"), fim));
             if (categoria != null) predicates.add(cb.equal(root.get("categoria"), categoria));
             if (paga != null) predicates.add(cb.equal(root.get("paga"), paga));
             if (formaPagamento != null) predicates.add(cb.equal(root.get("formaPagamento"), formaPagamento));
             return cb.and(predicates.toArray(new Predicate[0]));
         };
-        return repository.findAll(spec, Sort.by(Sort.Direction.DESC, "data", "id"))
+        return repository.findAll(spec, Sort.by(Sort.Direction.DESC, "dataVencimento", "id"))
                 .stream().map(this::toDomain).toList();
     }
 

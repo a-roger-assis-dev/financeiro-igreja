@@ -182,7 +182,7 @@
       <div class="stat-valor" [class.positivo]="r.saldo >= 0" [class.negativo]="r.saldo < 0">
         {{ moeda(r.saldo) }}
       </div>
-      <div class="selo-periodo">Entradas menos despesas pagas no período selecionado.</div>
+      <div class="selo-periodo">Entradas menos despesas pagas no período selecionado (pela data do pagamento).</div>
     </div>
     <div class="card" [hidden]="cardsService.estaOculto('entradas')">
       <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('entradas')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
@@ -203,7 +203,7 @@
           <strong class="despesas-quebra-valor negativo">{{ moeda(despesasNaoPagas()) }}</strong>
         </div>
       </div>
-      <div class="selo-periodo">Somente as pagas entram nos cálculos.</div>
+      <div class="selo-periodo">Pagas contam pela data do pagamento; não pagas, pelo vencimento. Só as pagas entram nos cálculos.</div>
     </div>
     <div class="card card-membros" [hidden]="cardsService.estaOculto('membros-cadastrados')">
       <button type="button" class="btn-ocultar-card" (click)="cardsService.ocultar('membros-cadastrados')" title="Ocultar card por enquanto (volta ao clicar em Dashboard ou atualizar a página)" aria-label="Ocultar card"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="card-handle" draggable="true" title="Arraste para mover o card" aria-label="Mover card"><svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>

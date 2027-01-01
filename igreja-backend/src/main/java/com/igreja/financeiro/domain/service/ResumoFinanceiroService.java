@@ -37,8 +37,9 @@ public class ResumoFinanceiroService implements ResumoFinanceiroUseCase {
         // (entradas, saldo e por forma de pagamento); o detalhamento por tipo
         // mostra todas as ofertas do período, com ou sem a marcação.
         BigDecimal totalOfertas = nz(ofertaRepository.somarContabilizaveis(inicio, fim));
-        // O card de despesas exibe todas as despesas do período; as bases de cálculo
-        // (saldo e valor para investimento) consideram somente as despesas já pagas.
+        // Dashboard usa a data de pagamento nas despesas: as pagas entram pelo
+        // dataPagamento (saldo e valor para investimento consideram somente as pagas);
+        // as não pagas, sem data de pagamento, entram no card pelo vencimento.
         BigDecimal totalDespesas = nz(despesaRepository.somar(inicio, fim));
         BigDecimal totalDespesasPagas = nz(despesaRepository.somarPagas(inicio, fim));
         BigDecimal entradas = totalDizimos.add(totalOfertas);

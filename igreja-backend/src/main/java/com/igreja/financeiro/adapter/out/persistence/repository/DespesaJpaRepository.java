@@ -12,10 +12,17 @@ import java.util.List;
 
 public interface DespesaJpaRepository extends JpaRepository<DespesaJpaEntity, Long>, JpaSpecificationExecutor<DespesaJpaEntity> {
 
-    @Query("select coalesce(sum(d.valor), 0) from DespesaJpaEntity d where (:inicio is null or d.data >= :inicio) and (:fim is null or d.data <= :fim)")
+    /**
+     * Total de despesas do período para o Dashboard/Fechamento:
+     * pagas pela data de pagamento; não pagas (sem data de pagamento) pela data de vencimento.
+     */
+    @Query("select coalesce(sum(d.valor), 0) from DespesaJpaEntity d where " +
+           "((d.paga = true and (:inicio is null or d.dataPagamento >= :inicio) and (:fim is null or d.dataPagamento <= :fim)) " +
+           "or (d.paga = false and (:inicio is null or d.dataVencimento >= :inicio) and (:fim is null or d.dataVencimento <= :fim)))")
     BigDecimal somar(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
-    @Query("select coalesce(sum(d.valor), 0) from DespesaJpaEntity d where d.paga = true and (:inicio is null or d.data >= :inicio) and (:fim is null or d.data <= :fim)")
+    /** Despesas pagas do período computadas pela data de pagamento. */
+    @Query("select coalesce(sum(d.valor), 0) from DespesaJpaEntity d where d.paga = true and (:inicio is null or d.dataPagamento >= :inicio) and (:fim is null or d.dataPagamento <= :fim)")
     BigDecimal somarPagas(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
     List<DespesaJpaEntity> findByDataVencimentoOrderByDescricaoAsc(LocalDate dataVencimento);

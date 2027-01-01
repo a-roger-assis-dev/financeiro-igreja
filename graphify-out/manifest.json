@@ -1,0 +1,3866 @@
+{
+  ".agents/skills/impeccable/agents/openai.yaml": {
+    "mtime": 1798290014.740653,
+    "seen": 1798845246.066832,
+    "ast_hash": "1232e1e58afd6467b515d20946ad8ba5",
+    "semantic_hash": "1232e1e58afd6467b515d20946ad8ba5"
+  },
+  ".agents/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1798290014.7559428,
+    "seen": 1798845246.066844,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a"
+  },
+  ".agents/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1798290014.7559428,
+    "seen": 1798845246.0668561,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399"
+  },
+  ".agents/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1798290014.756943,
+    "seen": 1798845246.066859,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4"
+  },
+  ".agents/skills/impeccable/scripts/impeccable": {
+    "mtime": 1798290014.7579432,
+    "seen": 1798845246.0668616,
+    "ast_hash": "ee1490e8b57769e7f6d13a8a1da73f88",
+    "semantic_hash": "ee1490e8b57769e7f6d13a8a1da73f88"
+  },
+  ".agents/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1798290014.7579432,
+    "seen": 1798845246.0668638,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".agents/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1798290014.7579432,
+    "seen": 1798845246.0668666,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".agents/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1798290014.7579432,
+    "seen": 1798845246.0668688,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".agents/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1798290014.7589433,
+    "seen": 1798845246.0668707,
+    "ast_hash": "560a86e39b0594d35c56edc8a2898425",
+    "semantic_hash": "560a86e39b0594d35c56edc8a2898425"
+  },
+  ".agents/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0668728,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".codex/hooks.json": {
+    "mtime": 1798290014.778343,
+    "seen": 1798845246.066875,
+    "ast_hash": "48dba42de6ba769377341f46e0981dee",
+    "semantic_hash": "48dba42de6ba769377341f46e0981dee"
+  },
+  ".github/hooks/impeccable.json": {
+    "mtime": 1798290014.7796874,
+    "seen": 1798845246.0668783,
+    "ast_hash": "326b898de31e0fd8a0257e5cd9c1f48d",
+    "semantic_hash": "326b898de31e0fd8a0257e5cd9c1f48d"
+  },
+  ".github/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0668802,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a"
+  },
+  ".github/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0668826,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399"
+  },
+  ".github/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1798290014.764944,
+    "seen": 1798845246.0668845,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4"
+  },
+  ".github/skills/impeccable/scripts/impeccable": {
+    "mtime": 1798290014.7659442,
+    "seen": 1798845246.0668867,
+    "ast_hash": "ee1490e8b57769e7f6d13a8a1da73f88",
+    "semantic_hash": "ee1490e8b57769e7f6d13a8a1da73f88"
+  },
+  ".github/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1798290014.7659442,
+    "seen": 1798845246.0668883,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".github/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1798290014.7659442,
+    "seen": 1798845246.0668902,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".github/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1798290014.7659442,
+    "seen": 1798845246.0668924,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".github/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1798290014.7669444,
+    "seen": 1798845246.066894,
+    "ast_hash": "560a86e39b0594d35c56edc8a2898425",
+    "semantic_hash": "560a86e39b0594d35c56edc8a2898425"
+  },
+  ".github/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1798290014.7669444,
+    "seen": 1798845246.0668962,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".impeccable/design.json": {
+    "mtime": 1798387430.632307,
+    "seen": 1798845246.066898,
+    "ast_hash": "1025b3e4aa80aff3234d6523d5cab6a8",
+    "semantic_hash": "1025b3e4aa80aff3234d6523d5cab6a8"
+  },
+  ".opencode/skills/brand/scripts/extract-colors.cjs": {
+    "mtime": 1797626578.7963932,
+    "seen": 1798845246.066901,
+    "ast_hash": "267ef00a878b8c0cec252443796c6122",
+    "semantic_hash": "267ef00a878b8c0cec252443796c6122"
+  },
+  ".opencode/skills/brand/scripts/inject-brand-context.cjs": {
+    "mtime": 1797626578.7953224,
+    "seen": 1798845246.066903,
+    "ast_hash": "72ab4372fcdb90d68b5cb09b912e34f4",
+    "semantic_hash": "72ab4372fcdb90d68b5cb09b912e34f4"
+  },
+  ".opencode/skills/brand/scripts/sync-brand-to-tokens.cjs": {
+    "mtime": 1797626578.7955167,
+    "seen": 1798845246.0669053,
+    "ast_hash": "0bd6e8f1cb486753d11da715a548650a",
+    "semantic_hash": "0bd6e8f1cb486753d11da715a548650a"
+  },
+  ".opencode/skills/brand/scripts/tests/test_sync_brand_to_tokens.py": {
+    "mtime": 1797626578.7959318,
+    "seen": 1798845246.0669076,
+    "ast_hash": "1cc075890cd68fa5c5f7463b9e1a4618",
+    "semantic_hash": "1cc075890cd68fa5c5f7463b9e1a4618"
+  },
+  ".opencode/skills/brand/scripts/validate-asset.cjs": {
+    "mtime": 1797626578.796212,
+    "seen": 1798845246.06691,
+    "ast_hash": "8217a1364af59e1acfb95d71fd41df1e",
+    "semantic_hash": "8217a1364af59e1acfb95d71fd41df1e"
+  },
+  ".opencode/skills/design-system/scripts/embed-tokens.cjs": {
+    "mtime": 1797626578.8148084,
+    "seen": 1798845246.0669122,
+    "ast_hash": "d50aed608ed2c44c64c006b1fd915663",
+    "semantic_hash": "d50aed608ed2c44c64c006b1fd915663"
+  },
+  ".opencode/skills/design-system/scripts/fetch-background.py": {
+    "mtime": 1797626578.8140922,
+    "seen": 1798845246.0669143,
+    "ast_hash": "3269f2ebc8024e55b65008108910f3d4",
+    "semantic_hash": "3269f2ebc8024e55b65008108910f3d4"
+  },
+  ".opencode/skills/design-system/scripts/generate-slide.py": {
+    "mtime": 1797626578.8145785,
+    "seen": 1798845246.066916,
+    "ast_hash": "622d80cd7d9696f269e2da6b063754f7",
+    "semantic_hash": "622d80cd7d9696f269e2da6b063754f7"
+  },
+  ".opencode/skills/design-system/scripts/generate-tokens.cjs": {
+    "mtime": 1797626578.8163948,
+    "seen": 1798845246.066918,
+    "ast_hash": "a9a15066eeca1f70bd2edb90c645c9eb",
+    "semantic_hash": "a9a15066eeca1f70bd2edb90c645c9eb"
+  },
+  ".opencode/skills/design-system/scripts/html-token-validator.py": {
+    "mtime": 1797626578.8150156,
+    "seen": 1798845246.0669196,
+    "ast_hash": "1d18dae9d3d916137c50df5ec7e65039",
+    "semantic_hash": "1d18dae9d3d916137c50df5ec7e65039"
+  },
+  ".opencode/skills/design-system/scripts/search-slides.py": {
+    "mtime": 1797626578.815451,
+    "seen": 1798845246.0669215,
+    "ast_hash": "bc70c45549014b579fb2a27f3acf3d2e",
+    "semantic_hash": "bc70c45549014b579fb2a27f3acf3d2e"
+  },
+  ".opencode/skills/design-system/scripts/slide-token-validator.py": {
+    "mtime": 1797626578.8143466,
+    "seen": 1798845246.0669234,
+    "ast_hash": "ee5d76c06903f98a460a8661e150c5d3",
+    "semantic_hash": "ee5d76c06903f98a460a8661e150c5d3"
+  },
+  ".opencode/skills/design-system/scripts/slide_search_core.py": {
+    "mtime": 1797626578.8152251,
+    "seen": 1798845246.0669253,
+    "ast_hash": "994ab50455710fce437399e86df23286",
+    "semantic_hash": "994ab50455710fce437399e86df23286"
+  },
+  ".opencode/skills/design-system/scripts/tests/test_validate_tokens.py": {
+    "mtime": 1797626578.8161285,
+    "seen": 1798845246.0669274,
+    "ast_hash": "32a9d34bbfa0041852963c189ea0ee5c",
+    "semantic_hash": "32a9d34bbfa0041852963c189ea0ee5c"
+  },
+  ".opencode/skills/design-system/scripts/validate-tokens.cjs": {
+    "mtime": 1797626578.8156805,
+    "seen": 1798845246.0669296,
+    "ast_hash": "ebb5e5897d942f59ecd76bf710d06dff",
+    "semantic_hash": "ebb5e5897d942f59ecd76bf710d06dff"
+  },
+  ".opencode/skills/design-system/templates/design-tokens-starter.json": {
+    "mtime": 1797626578.8189123,
+    "seen": 1798845246.0669315,
+    "ast_hash": "a5771c378d6fea057242eeebe83a7747",
+    "semantic_hash": "a5771c378d6fea057242eeebe83a7747"
+  },
+  ".opencode/skills/design/scripts/cip/core.py": {
+    "mtime": 1797626578.804297,
+    "seen": 1798845246.0669339,
+    "ast_hash": "9fcf192c150e285ab6176a9bbacd475b",
+    "semantic_hash": "9fcf192c150e285ab6176a9bbacd475b"
+  },
+  ".opencode/skills/design/scripts/cip/generate.py": {
+    "mtime": 1797626578.8044806,
+    "seen": 1798845246.0669358,
+    "ast_hash": "5662ddd34b366544e6541686ec9c8d22",
+    "semantic_hash": "5662ddd34b366544e6541686ec9c8d22"
+  },
+  ".opencode/skills/design/scripts/cip/render-html.py": {
+    "mtime": 1797626578.8040729,
+    "seen": 1798845246.0669377,
+    "ast_hash": "6fe3ce567110811670f05f40d386b48f",
+    "semantic_hash": "6fe3ce567110811670f05f40d386b48f"
+  },
+  ".opencode/skills/design/scripts/cip/search.py": {
+    "mtime": 1797626578.8046806,
+    "seen": 1798845246.0669398,
+    "ast_hash": "21a63380316bd899c49302e1b9a59191",
+    "semantic_hash": "21a63380316bd899c49302e1b9a59191"
+  },
+  ".opencode/skills/design/scripts/icon/generate.py": {
+    "mtime": 1797626578.8034716,
+    "seen": 1798845246.066942,
+    "ast_hash": "b142cc490fdf8a45bcf95bfe972284df",
+    "semantic_hash": "b142cc490fdf8a45bcf95bfe972284df"
+  },
+  ".opencode/skills/design/scripts/logo/core.py": {
+    "mtime": 1797626578.8051264,
+    "seen": 1798845246.0669453,
+    "ast_hash": "b8ea226dde31603e5a5e790641334055",
+    "semantic_hash": "b8ea226dde31603e5a5e790641334055"
+  },
+  ".opencode/skills/design/scripts/logo/generate.py": {
+    "mtime": 1797626578.805304,
+    "seen": 1798845246.066947,
+    "ast_hash": "6f973ff8ea948cb774340703c8b51b54",
+    "semantic_hash": "6f973ff8ea948cb774340703c8b51b54"
+  },
+  ".opencode/skills/design/scripts/logo/search.py": {
+    "mtime": 1797626578.8054888,
+    "seen": 1798845246.066949,
+    "ast_hash": "56aa8e1e15479f304a7e4709a767c98b",
+    "semantic_hash": "56aa8e1e15479f304a7e4709a767c98b"
+  },
+  ".opencode/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1798290014.772945,
+    "seen": 1798845246.0669506,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a"
+  },
+  ".opencode/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1798290014.772945,
+    "seen": 1798845246.0669527,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399"
+  },
+  ".opencode/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1798290014.773945,
+    "seen": 1798845246.0669563,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4"
+  },
+  ".opencode/skills/impeccable/scripts/impeccable": {
+    "mtime": 1798290014.773945,
+    "seen": 1798845246.06696,
+    "ast_hash": "ee1490e8b57769e7f6d13a8a1da73f88",
+    "semantic_hash": "ee1490e8b57769e7f6d13a8a1da73f88"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1798290014.7749453,
+    "seen": 1798845246.0669637,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1798290014.7749453,
+    "seen": 1798845246.0669675,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1798290014.7749453,
+    "seen": 1798845246.0669715,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1798290014.7749453,
+    "seen": 1798845246.0669758,
+    "ast_hash": "560a86e39b0594d35c56edc8a2898425",
+    "semantic_hash": "560a86e39b0594d35c56edc8a2898425"
+  },
+  ".opencode/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1798290014.7759454,
+    "seen": 1798845246.0669796,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".opencode/skills/ui-styling/scripts/shadcn_add.py": {
+    "mtime": 1797626578.822803,
+    "seen": 1798845246.0669837,
+    "ast_hash": "4eb5eb020e3b45a8f73f4a371abbdbe1",
+    "semantic_hash": "4eb5eb020e3b45a8f73f4a371abbdbe1"
+  },
+  ".opencode/skills/ui-styling/scripts/tailwind_config_gen.py": {
+    "mtime": 1797626578.8226135,
+    "seen": 1798845246.0669878,
+    "ast_hash": "cafc602e66323d217188d319c9a0412e",
+    "semantic_hash": "cafc602e66323d217188d319c9a0412e"
+  },
+  ".opencode/skills/ui-styling/scripts/tests/coverage-ui.json": {
+    "mtime": 1797626578.8236074,
+    "seen": 1798845246.0669959,
+    "ast_hash": "42c486def8b180c1e72b1e7b865b9607",
+    "semantic_hash": "42c486def8b180c1e72b1e7b865b9607"
+  },
+  ".opencode/skills/ui-styling/scripts/tests/test_shadcn_add.py": {
+    "mtime": 1797626578.8232026,
+    "seen": 1798845246.0669982,
+    "ast_hash": "51024123de02865d0c6dee29df6a887a",
+    "semantic_hash": "51024123de02865d0c6dee29df6a887a"
+  },
+  ".opencode/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py": {
+    "mtime": 1797626578.8234065,
+    "seen": 1798845246.0670006,
+    "ast_hash": "f5d99288827b293f4b6fdb86b8b56229",
+    "semantic_hash": "f5d99288827b293f4b6fdb86b8b56229"
+  },
+  ".opencode/skills/ui-ux-pro-max/data/catalog-summary.json": {
+    "mtime": 1797626578.7742546,
+    "seen": 1798845246.0670023,
+    "ast_hash": "7e5ed9c8eb4042461e482907bb260618",
+    "semantic_hash": "7e5ed9c8eb4042461e482907bb260618"
+  },
+  ".opencode/skills/ui-ux-pro-max/data/data-provenance.json": {
+    "mtime": 1797626578.7684317,
+    "seen": 1798845246.0670042,
+    "ast_hash": "4f0fbe5f16c919f87170d6f493fad5e3",
+    "semantic_hash": "4f0fbe5f16c919f87170d6f493fad5e3"
+  },
+  ".opencode/skills/ui-ux-pro-max/data/google-font-licenses.json": {
+    "mtime": 1797626578.7724829,
+    "seen": 1798845246.0670083,
+    "ast_hash": "c6f70c775c4b6ac26441cf1b0022ad71",
+    "semantic_hash": "c6f70c775c4b6ac26441cf1b0022ad71"
+  },
+  ".opencode/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json": {
+    "mtime": 1797626578.7706664,
+    "seen": 1798845246.0670123,
+    "ast_hash": "933217ce321daf2458d12c41e5f19cb1",
+    "semantic_hash": "933217ce321daf2458d12c41e5f19cb1"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/core.py": {
+    "mtime": 1797626578.784929,
+    "seen": 1798845246.0670166,
+    "ast_hash": "1e51ce8efaf151a95106f37dc49cf032",
+    "semantic_hash": "1e51ce8efaf151a95106f37dc49cf032"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/design_system.py": {
+    "mtime": 1797626578.7851279,
+    "seen": 1798845246.0670197,
+    "ast_hash": "f11c3d748dadf0f1d030d7c119818daa",
+    "semantic_hash": "f11c3d748dadf0f1d030d7c119818daa"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/reasoning_contract.py": {
+    "mtime": 1797626578.7853703,
+    "seen": 1798845246.0670235,
+    "ast_hash": "e03944fe11a921f4c13687774c97b09a",
+    "semantic_hash": "e03944fe11a921f4c13687774c97b09a"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/search.py": {
+    "mtime": 1797626578.7855797,
+    "seen": 1798845246.067027,
+    "ast_hash": "c7f298eae8d4f630a4fbe20c0d1d2c77",
+    "semantic_hash": "c7f298eae8d4f630a4fbe20c0d1d2c77"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json": {
+    "mtime": 1797626578.7871315,
+    "seen": 1798845246.0670292,
+    "ast_hash": "a7237266e58d0d350d1b671a6c8cd5d3",
+    "semantic_hash": "a7237266e58d0d350d1b671a6c8cd5d3"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json": {
+    "mtime": 1797626578.7878428,
+    "seen": 1798845246.0670314,
+    "ast_hash": "02d80499488d2a6081061bc8e29c469e",
+    "semantic_hash": "02d80499488d2a6081061bc8e29c469e"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json": {
+    "mtime": 1797626578.7875655,
+    "seen": 1798845246.067033,
+    "ast_hash": "10afdf3d0fe26e932bbb7ce6fe65a766",
+    "semantic_hash": "10afdf3d0fe26e932bbb7ce6fe65a766"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json": {
+    "mtime": 1797626578.7889333,
+    "seen": 1798845246.0670352,
+    "ast_hash": "b690ec6f034bddc7902730d4cdeae73f",
+    "semantic_hash": "b690ec6f034bddc7902730d4cdeae73f"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json": {
+    "mtime": 1797626578.7873628,
+    "seen": 1798845246.067037,
+    "ast_hash": "75b4d81152b32684a434ffd102341583",
+    "semantic_hash": "75b4d81152b32684a434ffd102341583"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json": {
+    "mtime": 1797626578.78871,
+    "seen": 1798845246.0670395,
+    "ast_hash": "afc32a816bf0fa9b8c28b52a93becff0",
+    "semantic_hash": "afc32a816bf0fa9b8c28b52a93becff0"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json": {
+    "mtime": 1797626578.786921,
+    "seen": 1798845246.0670426,
+    "ast_hash": "ef522a435f50260b089f0212f84ae35a",
+    "semantic_hash": "ef522a435f50260b089f0212f84ae35a"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json": {
+    "mtime": 1797626578.7884924,
+    "seen": 1798845246.0670443,
+    "ast_hash": "5e4623083f8c525cbedd1f63b3352f8d",
+    "semantic_hash": "5e4623083f8c525cbedd1f63b3352f8d"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json": {
+    "mtime": 1797626578.789329,
+    "seen": 1798845246.0670462,
+    "ast_hash": "823661c1f07780b42e647689db49f7d8",
+    "semantic_hash": "823661c1f07780b42e647689db49f7d8"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json": {
+    "mtime": 1797626578.7898445,
+    "seen": 1798845246.0670485,
+    "ast_hash": "4df077e7335abb225f9674b8986515cf",
+    "semantic_hash": "4df077e7335abb225f9674b8986515cf"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json": {
+    "mtime": 1797626578.7895837,
+    "seen": 1798845246.0670502,
+    "ast_hash": "fc12a2a9ac3090d0342b231ca5dadbba",
+    "semantic_hash": "fc12a2a9ac3090d0342b231ca5dadbba"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py": {
+    "mtime": 1797626578.7908323,
+    "seen": 1798845246.0670524,
+    "ast_hash": "1068a876d6c669a8e8d3ac427c6d0dd0",
+    "semantic_hash": "1068a876d6c669a8e8d3ac427c6d0dd0"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_core.py": {
+    "mtime": 1797626578.7912273,
+    "seen": 1798845246.0670538,
+    "ast_hash": "2d94f15b1c12cf0b0e4993cacdb4f0ba",
+    "semantic_hash": "2d94f15b1c12cf0b0e4993cacdb4f0ba"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py": {
+    "mtime": 1797626578.790168,
+    "seen": 1798845246.067056,
+    "ast_hash": "dd075aae5ec7d65b41d4e1fc730117ba",
+    "semantic_hash": "dd075aae5ec7d65b41d4e1fc730117ba"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py": {
+    "mtime": 1797626578.7919657,
+    "seen": 1798845246.0670578,
+    "ast_hash": "d5d35046faca80fe1a48776ad385338d",
+    "semantic_hash": "d5d35046faca80fe1a48776ad385338d"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py": {
+    "mtime": 1797626578.7906315,
+    "seen": 1798845246.0670614,
+    "ast_hash": "c23e05dfc7b1602ecc88866c37235c68",
+    "semantic_hash": "c23e05dfc7b1602ecc88866c37235c68"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py": {
+    "mtime": 1797626578.786103,
+    "seen": 1798845246.0670652,
+    "ast_hash": "a68849787265953911e32e3a93968f7c",
+    "semantic_hash": "a68849787265953911e32e3a93968f7c"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py": {
+    "mtime": 1797626578.7922928,
+    "seen": 1798845246.0670688,
+    "ast_hash": "10a92a919a7780ebb6aada75eb7d0ed5",
+    "semantic_hash": "10a92a919a7780ebb6aada75eb7d0ed5"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py": {
+    "mtime": 1797626578.7910175,
+    "seen": 1798845246.0670729,
+    "ast_hash": "32c02df463685f41869a7bb9b8396574",
+    "semantic_hash": "32c02df463685f41869a7bb9b8396574"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py": {
+    "mtime": 1797626578.7925332,
+    "seen": 1798845246.0670755,
+    "ast_hash": "d9ce97bf10c398e3ce0304334ba98bc2",
+    "semantic_hash": "d9ce97bf10c398e3ce0304334ba98bc2"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py": {
+    "mtime": 1797626578.7904246,
+    "seen": 1798845246.0670793,
+    "ast_hash": "e84ab0d880304d93dda6f06aac5bdaa3",
+    "semantic_hash": "e84ab0d880304d93dda6f06aac5bdaa3"
+  },
+  ".opencode/skills/ui-ux-pro-max/scripts/validate_data.py": {
+    "mtime": 1797626578.7847025,
+    "seen": 1798845246.0670815,
+    "ast_hash": "393c4f769b3fd434a0916d125f48b038",
+    "semantic_hash": "393c4f769b3fd434a0916d125f48b038"
+  },
+  "contato-service/pom.xml": {
+    "mtime": 1796855369.4075491,
+    "seen": 1798845246.0670834,
+    "ast_hash": "62006774e5bc54fc89e0c1e0d7fd2c7e",
+    "semantic_hash": "62006774e5bc54fc89e0c1e0d7fd2c7e"
+  },
+  "contato-service/src/main/java/com/contato/ContatoServiceApplication.java": {
+    "mtime": 1796855471.6846201,
+    "seen": 1798845246.0670853,
+    "ast_hash": "6d79eef2ab7985e3ab8214a52b39306b",
+    "semantic_hash": "6d79eef2ab7985e3ab8214a52b39306b"
+  },
+  "contato-service/src/main/java/com/contato/controller/ContatoController.java": {
+    "mtime": 1796855375.5325937,
+    "seen": 1798845246.067087,
+    "ast_hash": "da6373b3ec2e59c6cbff61deee40156e",
+    "semantic_hash": "da6373b3ec2e59c6cbff61deee40156e"
+  },
+  "contato-service/src/main/java/com/contato/dto/ContatoRequest.java": {
+    "mtime": 1796855375.5265946,
+    "seen": 1798845246.0670886,
+    "ast_hash": "2a9c13146de3f041b637517fcfa71905",
+    "semantic_hash": "2a9c13146de3f041b637517fcfa71905"
+  },
+  "docker-compose.yml": {
+    "mtime": 1797084618.8033242,
+    "seen": 1798845246.0670905,
+    "ast_hash": "a888ea0bfecfb870badd483ab32515b3",
+    "semantic_hash": "a888ea0bfecfb870badd483ab32515b3"
+  },
+  "gerar-dump-completo.sh": {
+    "mtime": 1797007338.4742374,
+    "seen": 1798845246.0670924,
+    "ast_hash": "8813b4b564e6d8b57677f360e3da7bd2",
+    "semantic_hash": "8813b4b564e6d8b57677f360e3da7bd2"
+  },
+  "igreja-backend/pom.xml": {
+    "mtime": 1797437795.2710648,
+    "seen": 1798845246.067094,
+    "ast_hash": "ffc086c6bf4f67234b4fcd1ea4ee39ee",
+    "semantic_hash": "ffc086c6bf4f67234b4fcd1ea4ee39ee"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/IgrejaFinanceiroApplication.java": {
+    "mtime": 1796857106.9328845,
+    "seen": 1798845246.0670958,
+    "ast_hash": "1996c2b975ef1d5d04cbc10fc221338c",
+    "semantic_hash": "1996c2b975ef1d5d04cbc10fc221338c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/AuthController.java": {
+    "mtime": 1797437834.5599952,
+    "seen": 1798845246.0670977,
+    "ast_hash": "0137e26eeaf24dda0621837fa30465d5",
+    "semantic_hash": "0137e26eeaf24dda0621837fa30465d5"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/CampanhaController.java": {
+    "mtime": 1796940409.1852627,
+    "seen": 1798845246.0670993,
+    "ast_hash": "423c0ec69ec307c5e321b3592c99e773",
+    "semantic_hash": "423c0ec69ec307c5e321b3592c99e773"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/ComprovanteEspacoController.java": {
+    "mtime": 1797085341.5763958,
+    "seen": 1798845246.0671012,
+    "ast_hash": "5dd2ef7c17558decd58faf608beb50ea",
+    "semantic_hash": "5dd2ef7c17558decd58faf608beb50ea"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/ConfiguracaoSistemaController.java": {
+    "mtime": 1797718520.0515788,
+    "seen": 1798845246.0671031,
+    "ast_hash": "411f0f38d66bcda51b8755fc3fef042e",
+    "semantic_hash": "411f0f38d66bcda51b8755fc3fef042e"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/DepartamentoController.java": {
+    "mtime": 1797715219.7396803,
+    "seen": 1798845246.067105,
+    "ast_hash": "f3498849a0d19682bd7e586fd7672490",
+    "semantic_hash": "f3498849a0d19682bd7e586fd7672490"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/DespesaController.java": {
+    "mtime": 1798649804.6599314,
+    "seen": 1798845246.0671067,
+    "ast_hash": "70320c6dddd47375f94184e586897c9f",
+    "semantic_hash": "70320c6dddd47375f94184e586897c9f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/DizimoController.java": {
+    "mtime": 1797282676.0816038,
+    "seen": 1798845246.0671086,
+    "ast_hash": "042189d61e9a80e2535da4939c994774",
+    "semantic_hash": "042189d61e9a80e2535da4939c994774"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/FechamentoController.java": {
+    "mtime": 1797336588.113989,
+    "seen": 1798845246.0671103,
+    "ast_hash": "fe920a1f6c84397279c21e4dc733c9c0",
+    "semantic_hash": "fe920a1f6c84397279c21e4dc733c9c0"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/GlobalExceptionHandler.java": {
+    "mtime": 1797534240.3345435,
+    "seen": 1798845246.0671122,
+    "ast_hash": "58e91b23188c93edcfafb51cd5606a19",
+    "semantic_hash": "58e91b23188c93edcfafb51cd5606a19"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/HistoricoController.java": {
+    "mtime": 1797593819.0342705,
+    "seen": 1798845246.0671144,
+    "ast_hash": "5f5f6d77ed11e342cd1c9394a9ad20f4",
+    "semantic_hash": "5f5f6d77ed11e342cd1c9394a9ad20f4"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/MembroController.java": {
+    "mtime": 1797718511.068599,
+    "seen": 1798845246.0671182,
+    "ast_hash": "54df31f10282b49e74b28bfdde3ab980",
+    "semantic_hash": "54df31f10282b49e74b28bfdde3ab980"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/OfertaController.java": {
+    "mtime": 1797419295.7020283,
+    "seen": 1798845246.0671217,
+    "ast_hash": "e37ae92377d688d7e64cf016cd134e0d",
+    "semantic_hash": "e37ae92377d688d7e64cf016cd134e0d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/PatrimonioController.java": {
+    "mtime": 1796919107.3061564,
+    "seen": 1798845246.0671258,
+    "ast_hash": "6a9647a8e1f1559b462ec8e8627fb83e",
+    "semantic_hash": "6a9647a8e1f1559b462ec8e8627fb83e"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/PlanejamentoController.java": {
+    "mtime": 1796920083.5658705,
+    "seen": 1798845246.0671282,
+    "ast_hash": "042956625fef49328a8d4788ff950d0c",
+    "semantic_hash": "042956625fef49328a8d4788ff950d0c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/ReciboController.java": {
+    "mtime": 1797332788.8759916,
+    "seen": 1798845246.0671303,
+    "ast_hash": "b0fc27d629e819055bbc6eb99e0bd59a",
+    "semantic_hash": "b0fc27d629e819055bbc6eb99e0bd59a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/RelatorioController.java": {
+    "mtime": 1797642437.1277766,
+    "seen": 1798845246.0671322,
+    "ast_hash": "33bc0879940a0085e7cd26adb21e8275",
+    "semantic_hash": "33bc0879940a0085e7cd26adb21e8275"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/ReservaInvestimentoController.java": {
+    "mtime": 1796919752.4646258,
+    "seen": 1798845246.067134,
+    "ast_hash": "dbc7c9cbf4544f311dfebb64cca76b2d",
+    "semantic_hash": "dbc7c9cbf4544f311dfebb64cca76b2d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/ResumoController.java": {
+    "mtime": 1796857104.3166213,
+    "seen": 1798845246.067136,
+    "ast_hash": "df274efade13efba0836d1f23aa95000",
+    "semantic_hash": "df274efade13efba0836d1f23aa95000"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/SpaController.java": {
+    "mtime": 1796923498.2562745,
+    "seen": 1798845246.0671377,
+    "ast_hash": "b4e7b9e1206a59b7fcb54c75355f85d6",
+    "semantic_hash": "b4e7b9e1206a59b7fcb54c75355f85d6"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/AtualizarAniversariosDashboardRequest.java": {
+    "mtime": 1797718520.0535786,
+    "seen": 1798845246.0671396,
+    "ast_hash": "5977be587d81e0ab64bcb184c306be63",
+    "semantic_hash": "5977be587d81e0ab64bcb184c306be63"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/CampanhaRequest.java": {
+    "mtime": 1796940409.1852627,
+    "seen": 1798845246.0671413,
+    "ast_hash": "3eea323686eb5698e2e8d17d87362425",
+    "semantic_hash": "3eea323686eb5698e2e8d17d87362425"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/CampanhaResponse.java": {
+    "mtime": 1796940409.1852627,
+    "seen": 1798845246.067144,
+    "ast_hash": "96eb9b284101399b76531b343688fbbc",
+    "semantic_hash": "96eb9b284101399b76531b343688fbbc"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ConfiguracaoAniversariosDashboardResponse.java": {
+    "mtime": 1797718520.0535786,
+    "seen": 1798845246.0671463,
+    "ast_hash": "0dd500a2d156467a9ddeac46ae909a66",
+    "semantic_hash": "0dd500a2d156467a9ddeac46ae909a66"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DepartamentoRequest.java": {
+    "mtime": 1797715219.7006998,
+    "seen": 1798845246.0671484,
+    "ast_hash": "d2c35cabfddc6fa39652096b6a9beb5f",
+    "semantic_hash": "d2c35cabfddc6fa39652096b6a9beb5f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DepartamentoResponse.java": {
+    "mtime": 1797715219.7046978,
+    "seen": 1798845246.067151,
+    "ast_hash": "876c080daba8088870578a58cea472f6",
+    "semantic_hash": "876c080daba8088870578a58cea472f6"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DespesaPaginaResponse.java": {
+    "mtime": 1798649804.660071,
+    "seen": 1798845246.067153,
+    "ast_hash": "342ff210ed9a77a5d8fd45d042b41ae4",
+    "semantic_hash": "342ff210ed9a77a5d8fd45d042b41ae4"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DespesaRequest.java": {
+    "mtime": 1797339524.9116397,
+    "seen": 1798845246.0671546,
+    "ast_hash": "4c55444425bfc801ca959b8220832fb2",
+    "semantic_hash": "4c55444425bfc801ca959b8220832fb2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DespesaResponse.java": {
+    "mtime": 1797339532.2556672,
+    "seen": 1798845246.0671568,
+    "ast_hash": "f2e78efc437c3f9dcdf70f1cc11f2006",
+    "semantic_hash": "f2e78efc437c3f9dcdf70f1cc11f2006"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DizimoPaginaResponse.java": {
+    "mtime": 1797282665.6584206,
+    "seen": 1798845246.0671587,
+    "ast_hash": "d31ceaf3e56773a77a9087de205adf7f",
+    "semantic_hash": "d31ceaf3e56773a77a9087de205adf7f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DizimoRequest.java": {
+    "mtime": 1796857097.255773,
+    "seen": 1798845246.067161,
+    "ast_hash": "f1cca39e733e711a6fd05c1c100dee2d",
+    "semantic_hash": "f1cca39e733e711a6fd05c1c100dee2d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/DizimoResponse.java": {
+    "mtime": 1797038120.6058865,
+    "seen": 1798845246.0671647,
+    "ast_hash": "f344dd35c6e67156c8295f949e25ef3d",
+    "semantic_hash": "f344dd35c6e67156c8295f949e25ef3d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/EsqueciSenhaRequest.java": {
+    "mtime": 1797437827.8454988,
+    "seen": 1798845246.067169,
+    "ast_hash": "8932588390d186d59da5349a63e801f0",
+    "semantic_hash": "8932588390d186d59da5349a63e801f0"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/FechamentoRequest.java": {
+    "mtime": 1797336578.5438178,
+    "seen": 1798845246.0671728,
+    "ast_hash": "1f777203bd9610d0dbd37b612f40beb6",
+    "semantic_hash": "1f777203bd9610d0dbd37b612f40beb6"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/FechamentoResponse.java": {
+    "mtime": 1797336582.9228961,
+    "seen": 1798845246.0671775,
+    "ast_hash": "ea511f1836a3518eeecb0bf1c21d4625",
+    "semantic_hash": "ea511f1836a3518eeecb0bf1c21d4625"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/HistoricoPaginaResponse.java": {
+    "mtime": 1797593819.0252688,
+    "seen": 1798845246.0671809,
+    "ast_hash": "c3a85cfae0b34653dc657181623f135f",
+    "semantic_hash": "c3a85cfae0b34653dc657181623f135f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/HistoricoResponse.java": {
+    "mtime": 1797510037.473249,
+    "seen": 1798845246.0671844,
+    "ast_hash": "ec9a23ee9010694a2c24f16fe1887024",
+    "semantic_hash": "ec9a23ee9010694a2c24f16fe1887024"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ItemPlanejamentoRequest.java": {
+    "mtime": 1796920083.5658705,
+    "seen": 1798845246.0671875,
+    "ast_hash": "add0f06b02091bd8945e5597db851a30",
+    "semantic_hash": "add0f06b02091bd8945e5597db851a30"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ItemPlanejamentoResponse.java": {
+    "mtime": 1796920083.5658705,
+    "seen": 1798845246.067191,
+    "ast_hash": "2e141193b85253d563e0141102f22bec",
+    "semantic_hash": "2e141193b85253d563e0141102f22bec"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/LoginRequest.java": {
+    "mtime": 1797437827.8225005,
+    "seen": 1798845246.0671942,
+    "ast_hash": "0a6e863b8481c43d8c14d9c629b3d3fb",
+    "semantic_hash": "0a6e863b8481c43d8c14d9c629b3d3fb"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/MembroPaginaResponse.java": {
+    "mtime": 1796994656.8706062,
+    "seen": 1798845246.0671973,
+    "ast_hash": "4139eb1c0bb5647725498efc9c4744e7",
+    "semantic_hash": "4139eb1c0bb5647725498efc9c4744e7"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/MembroRequest.java": {
+    "mtime": 1797718511.068599,
+    "seen": 1798845246.0672004,
+    "ast_hash": "952380737f69921e4d34a6dff935110a",
+    "semantic_hash": "952380737f69921e4d34a6dff935110a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/MembroResponse.java": {
+    "mtime": 1797718511.068599,
+    "seen": 1798845246.0672038,
+    "ast_hash": "5f8d2c1b918b63d7288406f8977304ab",
+    "semantic_hash": "5f8d2c1b918b63d7288406f8977304ab"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/MensagemResponse.java": {
+    "mtime": 1797437831.54922,
+    "seen": 1798845246.0672069,
+    "ast_hash": "03c7e2d81b5464576a506a50b1a0a429",
+    "semantic_hash": "03c7e2d81b5464576a506a50b1a0a429"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/MovimentacaoReservaRequest.java": {
+    "mtime": 1796919752.4515173,
+    "seen": 1798845246.06721,
+    "ast_hash": "666305698798ac1ad3c5b5bc5c6d6124",
+    "semantic_hash": "666305698798ac1ad3c5b5bc5c6d6124"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/MovimentacaoReservaResponse.java": {
+    "mtime": 1796919752.4515173,
+    "seen": 1798845246.067213,
+    "ast_hash": "15675686abb125e9bec5f48ead2f11ad",
+    "semantic_hash": "15675686abb125e9bec5f48ead2f11ad"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/OfertaPaginaResponse.java": {
+    "mtime": 1797419280.6271377,
+    "seen": 1798845246.0672164,
+    "ast_hash": "8ab5bf93a6bb04c02ce19c55f0b03a35",
+    "semantic_hash": "8ab5bf93a6bb04c02ce19c55f0b03a35"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/OfertaRequest.java": {
+    "mtime": 1796942026.5317552,
+    "seen": 1798845246.0672202,
+    "ast_hash": "0d6b3e657fe8ddeeea5688bab464c7a3",
+    "semantic_hash": "0d6b3e657fe8ddeeea5688bab464c7a3"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/OfertaResponse.java": {
+    "mtime": 1797038120.6058865,
+    "seen": 1798845246.0672243,
+    "ast_hash": "0579782907242fc920dcf4f7b8685afb",
+    "semantic_hash": "0579782907242fc920dcf4f7b8685afb"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/PatrimonioRequest.java": {
+    "mtime": 1796919107.2921557,
+    "seen": 1798845246.0672276,
+    "ast_hash": "396e172758d5fdc2c43fd45d2f4a9bff",
+    "semantic_hash": "396e172758d5fdc2c43fd45d2f4a9bff"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/PatrimonioResponse.java": {
+    "mtime": 1796919107.3061564,
+    "seen": 1798845246.06723,
+    "ast_hash": "b5d4f321fe15a28e76ed97cc2e329679",
+    "semantic_hash": "b5d4f321fe15a28e76ed97cc2e329679"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/PlanejamentoOrcamentoRequest.java": {
+    "mtime": 1796920083.5638704,
+    "seen": 1798845246.0672317,
+    "ast_hash": "7a5de8f78f4f221d1ba968c83ec3e79a",
+    "semantic_hash": "7a5de8f78f4f221d1ba968c83ec3e79a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/PlanejamentoOrcamentoResponse.java": {
+    "mtime": 1796920083.5658705,
+    "seen": 1798845246.067234,
+    "ast_hash": "62234b98916e59f6b75c067db5ccffeb",
+    "semantic_hash": "62234b98916e59f6b75c067db5ccffeb"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ReciboRequest.java": {
+    "mtime": 1797332774.4794564,
+    "seen": 1798845246.0672379,
+    "ast_hash": "033f99755362531af7a3e7ed71a69eb9",
+    "semantic_hash": "033f99755362531af7a3e7ed71a69eb9"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ReciboResponse.java": {
+    "mtime": 1797332782.5393171,
+    "seen": 1798845246.0672429,
+    "ast_hash": "a0a89b6cee41fe08e07cd5d2669a5232",
+    "semantic_hash": "a0a89b6cee41fe08e07cd5d2669a5232"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/RedefinirSenhaRequest.java": {
+    "mtime": 1797437827.8225005,
+    "seen": 1798845246.0672464,
+    "ast_hash": "c77729fccb743e7543965a24e14ee7f9",
+    "semantic_hash": "c77729fccb743e7543965a24e14ee7f9"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ReservaInvestimentoRequest.java": {
+    "mtime": 1796919752.4515173,
+    "seen": 1798845246.0672498,
+    "ast_hash": "921c65b5aed2702610e14cfadec2d53e",
+    "semantic_hash": "921c65b5aed2702610e14cfadec2d53e"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ReservaInvestimentoResponse.java": {
+    "mtime": 1796919752.4515173,
+    "seen": 1798845246.0672517,
+    "ast_hash": "c2864978fe1352290b7894e1c52157a4",
+    "semantic_hash": "c2864978fe1352290b7894e1c52157a4"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/ResumoFinanceiroResponse.java": {
+    "mtime": 1798576589.3161979,
+    "seen": 1798845246.0672538,
+    "ast_hash": "5adf18a0eb346735c49a0abdfe7af57e",
+    "semantic_hash": "5adf18a0eb346735c49a0abdfe7af57e"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/TrocarSenhaRequest.java": {
+    "mtime": 1797437827.8225005,
+    "seen": 1798845246.0672562,
+    "ast_hash": "e02ea1b6b77921ab35402c08b1e1f351",
+    "semantic_hash": "e02ea1b6b77921ab35402c08b1e1f351"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/in/web/dto/UsuarioAutenticadoResponse.java": {
+    "mtime": 1797437827.8454988,
+    "seen": 1798845246.0672584,
+    "ast_hash": "6b20beb64164134c43509afda471fc06",
+    "semantic_hash": "6b20beb64164134c43509afda471fc06"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/pdf/RelatorioPdfAdapter.java": {
+    "mtime": 1798579893.7616534,
+    "seen": 1798845246.067261,
+    "ast_hash": "febdbd7aa6c03330811da8787486343d",
+    "semantic_hash": "febdbd7aa6c03330811da8787486343d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/CampanhaPersistenceAdapter.java": {
+    "mtime": 1796940387.8147097,
+    "seen": 1798845246.0672643,
+    "ast_hash": "68d1f388de0310ec774e7f894d43e6dc",
+    "semantic_hash": "68d1f388de0310ec774e7f894d43e6dc"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/ConfiguracaoSistemaPersistenceAdapter.java": {
+    "mtime": 1797718520.0585778,
+    "seen": 1798845246.0672672,
+    "ast_hash": "af75d4ac93d6892951b6745b8dc87cab",
+    "semantic_hash": "af75d4ac93d6892951b6745b8dc87cab"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/DepartamentoPersistenceAdapter.java": {
+    "mtime": 1797715219.7626688,
+    "seen": 1798845246.0672696,
+    "ast_hash": "c630b8d2f8bbd701581c6dc718613bb9",
+    "semantic_hash": "c630b8d2f8bbd701581c6dc718613bb9"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/DespesaPersistenceAdapter.java": {
+    "mtime": 1798722864.462124,
+    "seen": 1798845246.0672727,
+    "ast_hash": "bc6eaf0d7152ec216e84fcf0ac746fb7",
+    "semantic_hash": "bc6eaf0d7152ec216e84fcf0ac746fb7"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/DizimoPersistenceAdapter.java": {
+    "mtime": 1797082273.4657965,
+    "seen": 1798845246.0672753,
+    "ast_hash": "45e0e5aef3f9e49fa700c948608dcfbf",
+    "semantic_hash": "45e0e5aef3f9e49fa700c948608dcfbf"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/FechamentoPersistenceAdapter.java": {
+    "mtime": 1797336574.239741,
+    "seen": 1798845246.0672781,
+    "ast_hash": "0556bbe6f84ad763802c12058b0e2999",
+    "semantic_hash": "0556bbe6f84ad763802c12058b0e2999"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/HistoricoAlteracaoPersistenceAdapter.java": {
+    "mtime": 1797510022.428601,
+    "seen": 1798845246.0672812,
+    "ast_hash": "e820d694f6b1c2afffad8a949bc61f37",
+    "semantic_hash": "e820d694f6b1c2afffad8a949bc61f37"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/ItemPlanejamentoPersistenceAdapter.java": {
+    "mtime": 1796920076.1955519,
+    "seen": 1798845246.0672834,
+    "ast_hash": "82a0358972f51b0e440881d9e6e3c05a",
+    "semantic_hash": "82a0358972f51b0e440881d9e6e3c05a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/MembroPersistenceAdapter.java": {
+    "mtime": 1797718511.079598,
+    "seen": 1798845246.0672863,
+    "ast_hash": "b1267b435c4cafc2fa05b87175fb63f3",
+    "semantic_hash": "b1267b435c4cafc2fa05b87175fb63f3"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/MovimentacaoReservaPersistenceAdapter.java": {
+    "mtime": 1796919745.0381951,
+    "seen": 1798845246.067289,
+    "ast_hash": "a8820e4a210bc9b4e13f8af04d06567f",
+    "semantic_hash": "a8820e4a210bc9b4e13f8af04d06567f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/OfertaPersistenceAdapter.java": {
+    "mtime": 1797527997.883876,
+    "seen": 1798845246.0672922,
+    "ast_hash": "c1d6d43c9031dc2137d37ff266822467",
+    "semantic_hash": "c1d6d43c9031dc2137d37ff266822467"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/PatrimonioPersistenceAdapter.java": {
+    "mtime": 1796919107.2921557,
+    "seen": 1798845246.0672956,
+    "ast_hash": "886158aee6f1704cfbc269fd9bccc9fa",
+    "semantic_hash": "886158aee6f1704cfbc269fd9bccc9fa"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/PlanejamentoPersistenceAdapter.java": {
+    "mtime": 1796920076.1955519,
+    "seen": 1798845246.0673022,
+    "ast_hash": "0b69d85d10479f65b689c4e1ab40b048",
+    "semantic_hash": "0b69d85d10479f65b689c4e1ab40b048"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/ReciboPersistenceAdapter.java": {
+    "mtime": 1797332769.0048697,
+    "seen": 1798845246.0673046,
+    "ast_hash": "19772eafb4a5add916129ebd17c0ca3b",
+    "semantic_hash": "19772eafb4a5add916129ebd17c0ca3b"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/ReservaInvestimentoPersistenceAdapter.java": {
+    "mtime": 1796919745.0381951,
+    "seen": 1798845246.0673068,
+    "ast_hash": "00d1a774c7b1b76b0350853167552f5a",
+    "semantic_hash": "00d1a774c7b1b76b0350853167552f5a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/UsuarioAcessoPersistenceAdapter.java": {
+    "mtime": 1797534172.9243379,
+    "seen": 1798845246.0673084,
+    "ast_hash": "268fdd17f2aed115762d581bc62ba4f6",
+    "semantic_hash": "268fdd17f2aed115762d581bc62ba4f6"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/CampanhaJpaEntity.java": {
+    "mtime": 1796940387.8147097,
+    "seen": 1798845246.0673106,
+    "ast_hash": "138773702d070ae412c15344a408e7f8",
+    "semantic_hash": "138773702d070ae412c15344a408e7f8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/ConfiguracaoSistemaJpaEntity.java": {
+    "mtime": 1797718520.0515788,
+    "seen": 1798845246.067313,
+    "ast_hash": "70a6d1464ea9c09cb411496ae51e0d75",
+    "semantic_hash": "70a6d1464ea9c09cb411496ae51e0d75"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/DepartamentoJpaEntity.java": {
+    "mtime": 1797715219.7726638,
+    "seen": 1798845246.0673149,
+    "ast_hash": "d6f0e2754bb57fe739deb7a8dead7857",
+    "semantic_hash": "d6f0e2754bb57fe739deb7a8dead7857"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/DespesaJpaEntity.java": {
+    "mtime": 1797339509.2525823,
+    "seen": 1798845246.0673177,
+    "ast_hash": "a65bc4380cd910e93913c3694502d499",
+    "semantic_hash": "a65bc4380cd910e93913c3694502d499"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/DizimoJpaEntity.java": {
+    "mtime": 1797038100.3155475,
+    "seen": 1798845246.067322,
+    "ast_hash": "15e0e5b235decec79c602699396b6541",
+    "semantic_hash": "15e0e5b235decec79c602699396b6541"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/FechamentoJpaEntity.java": {
+    "mtime": 1797336565.9485936,
+    "seen": 1798845246.0673263,
+    "ast_hash": "2591d425bb80982c0868c59e9d27c32b",
+    "semantic_hash": "2591d425bb80982c0868c59e9d27c32b"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/HistoricoAlteracaoJpaEntity.java": {
+    "mtime": 1797510022.4246006,
+    "seen": 1798845246.0673306,
+    "ast_hash": "dbd5b046b9c4610383b2bc45d68b396d",
+    "semantic_hash": "dbd5b046b9c4610383b2bc45d68b396d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/ItemPlanejamentoJpaEntity.java": {
+    "mtime": 1796920076.1936667,
+    "seen": 1798845246.0673344,
+    "ast_hash": "d661faf99e812cc1f9accb535a672669",
+    "semantic_hash": "d661faf99e812cc1f9accb535a672669"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/MembroJpaEntity.java": {
+    "mtime": 1797718511.0765982,
+    "seen": 1798845246.0673378,
+    "ast_hash": "e0e2c28c2ca95d1c1f7514d8f8c9dda8",
+    "semantic_hash": "e0e2c28c2ca95d1c1f7514d8f8c9dda8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/MovimentacaoReservaJpaEntity.java": {
+    "mtime": 1796919745.0331948,
+    "seen": 1798845246.0673416,
+    "ast_hash": "82c135dd2af6f6d0bde7c57252eeba68",
+    "semantic_hash": "82c135dd2af6f6d0bde7c57252eeba68"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/OfertaJpaEntity.java": {
+    "mtime": 1797038100.3155475,
+    "seen": 1798845246.0673451,
+    "ast_hash": "9bba8abf9c8808beaefed25b1b90f8d8",
+    "semantic_hash": "9bba8abf9c8808beaefed25b1b90f8d8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/PatrimonioJpaEntity.java": {
+    "mtime": 1796919107.2921557,
+    "seen": 1798845246.0673482,
+    "ast_hash": "f70c93cfb69061ede6eced58daa6f5ed",
+    "semantic_hash": "f70c93cfb69061ede6eced58daa6f5ed"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/PlanejamentoOrcamentoJpaEntity.java": {
+    "mtime": 1796920076.1925516,
+    "seen": 1798845246.0673513,
+    "ast_hash": "65fd3823a1204ca59f862e4af470bbe6",
+    "semantic_hash": "65fd3823a1204ca59f862e4af470bbe6"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/ReciboJpaEntity.java": {
+    "mtime": 1797332755.4684122,
+    "seen": 1798845246.0673838,
+    "ast_hash": "c0af54b474f365f98f77a37815da4906",
+    "semantic_hash": "c0af54b474f365f98f77a37815da4906"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/ReservaInvestimentoJpaEntity.java": {
+    "mtime": 1796919745.0331948,
+    "seen": 1798845246.0673873,
+    "ast_hash": "c68bd415e53496f3a831a44b9037ac89",
+    "semantic_hash": "c68bd415e53496f3a831a44b9037ac89"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/entity/UsuarioAcessoJpaEntity.java": {
+    "mtime": 1797534172.9243379,
+    "seen": 1798845246.0673904,
+    "ast_hash": "a9d768e4303f3f8c02e8e144145f84b1",
+    "semantic_hash": "a9d768e4303f3f8c02e8e144145f84b1"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/CampanhaJpaRepository.java": {
+    "mtime": 1796940387.8147097,
+    "seen": 1798845246.0673938,
+    "ast_hash": "77ad21cf5cf6cb93d0667f6e9b364998",
+    "semantic_hash": "77ad21cf5cf6cb93d0667f6e9b364998"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/ConfiguracaoSistemaJpaRepository.java": {
+    "mtime": 1797718520.0585778,
+    "seen": 1798845246.0673969,
+    "ast_hash": "ed785997f32796f5e061cf6d7b389625",
+    "semantic_hash": "ed785997f32796f5e061cf6d7b389625"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/DepartamentoJpaRepository.java": {
+    "mtime": 1797713546.3513436,
+    "seen": 1798845246.0674,
+    "ast_hash": "ce87de0111ff83658391d408f52c0bd8",
+    "semantic_hash": "ce87de0111ff83658391d408f52c0bd8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/DespesaJpaRepository.java": {
+    "mtime": 1798811729.2735863,
+    "seen": 1798845246.067403,
+    "ast_hash": "e10da94de5d9673900ecb572b9504668",
+    "semantic_hash": "e10da94de5d9673900ecb572b9504668"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/DizimoJpaRepository.java": {
+    "mtime": 1796857084.8276408,
+    "seen": 1798845246.0674062,
+    "ast_hash": "642c5a9de9297a66144df9fecf6135ed",
+    "semantic_hash": "642c5a9de9297a66144df9fecf6135ed"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/FechamentoJpaRepository.java": {
+    "mtime": 1797336569.3356538,
+    "seen": 1798845246.067409,
+    "ast_hash": "6c5ba55458443193da2fb7e73fa24a0a",
+    "semantic_hash": "6c5ba55458443193da2fb7e73fa24a0a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/HistoricoAlteracaoJpaRepository.java": {
+    "mtime": 1797510232.2604597,
+    "seen": 1798845246.0674121,
+    "ast_hash": "b86eaf33179080ac72f4fbdb2590e758",
+    "semantic_hash": "b86eaf33179080ac72f4fbdb2590e758"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/ItemPlanejamentoJpaRepository.java": {
+    "mtime": 1796920076.1936667,
+    "seen": 1798845246.0674152,
+    "ast_hash": "45b6fb9bd47729c7944526e903d81866",
+    "semantic_hash": "45b6fb9bd47729c7944526e903d81866"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/MembroJpaRepository.java": {
+    "mtime": 1797437802.1185079,
+    "seen": 1798845246.0674183,
+    "ast_hash": "a164624b8d9bc41372eb93c92fdab8ed",
+    "semantic_hash": "a164624b8d9bc41372eb93c92fdab8ed"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/MovimentacaoReservaJpaRepository.java": {
+    "mtime": 1796919745.0381951,
+    "seen": 1798845246.0674214,
+    "ast_hash": "07de09ca1e50edffa20abfec764f5460",
+    "semantic_hash": "07de09ca1e50edffa20abfec764f5460"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/OfertaJpaRepository.java": {
+    "mtime": 1797527997.882876,
+    "seen": 1798845246.0674245,
+    "ast_hash": "55e5a5d2f72fd269c459c5a6251dbf43",
+    "semantic_hash": "55e5a5d2f72fd269c459c5a6251dbf43"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/PatrimonioJpaRepository.java": {
+    "mtime": 1796919107.2921557,
+    "seen": 1798845246.0674276,
+    "ast_hash": "5f3be96080435666226d9f73f6fae71f",
+    "semantic_hash": "5f3be96080435666226d9f73f6fae71f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/PlanejamentoOrcamentoJpaRepository.java": {
+    "mtime": 1796920076.1936667,
+    "seen": 1798845246.0674307,
+    "ast_hash": "73a680cc51419625fcef4627bd998b3f",
+    "semantic_hash": "73a680cc51419625fcef4627bd998b3f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/ReciboJpaRepository.java": {
+    "mtime": 1797332760.5509608,
+    "seen": 1798845246.067434,
+    "ast_hash": "8adefbcbeec300c11bbfee5997e81dba",
+    "semantic_hash": "8adefbcbeec300c11bbfee5997e81dba"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/ReservaInvestimentoJpaRepository.java": {
+    "mtime": 1796919745.0331948,
+    "seen": 1798845246.0674372,
+    "ast_hash": "dd75047d87f545c8bf7a9ef39ca271a6",
+    "semantic_hash": "dd75047d87f545c8bf7a9ef39ca271a6"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/persistence/repository/UsuarioAcessoJpaRepository.java": {
+    "mtime": 1797437816.1443965,
+    "seen": 1798845246.0674398,
+    "ast_hash": "368bffc5139c606d97d9c4c24ec19061",
+    "semantic_hash": "368bffc5139c606d97d9c4c24ec19061"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/adapter/out/storage/ComprovanteStorageAdapter.java": {
+    "mtime": 1797085333.7090118,
+    "seen": 1798845246.067443,
+    "ast_hash": "4cc770754e4cc3d0c50843fe83f7ee4c",
+    "semantic_hash": "4cc770754e4cc3d0c50843fe83f7ee4c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/exception/ContaBloqueadaException.java": {
+    "mtime": 1797534143.3330162,
+    "seen": 1798845246.067446,
+    "ast_hash": "1e7077790e48050a6b0030dd6e50cd9c",
+    "semantic_hash": "1e7077790e48050a6b0030dd6e50cd9c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/exception/NaoEncontradoException.java": {
+    "mtime": 1796857066.2307134,
+    "seen": 1798845246.0674493,
+    "ast_hash": "4a746bc8ef470c6e05965884de425de4",
+    "semantic_hash": "4a746bc8ef470c6e05965884de425de4"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/exception/NegocioException.java": {
+    "mtime": 1796857066.2307134,
+    "seen": 1798845246.0674522,
+    "ast_hash": "d8d17c23ff012d90915877c3b1d9af72",
+    "semantic_hash": "d8d17c23ff012d90915877c3b1d9af72"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/AcaoAuditoria.java": {
+    "mtime": 1797509868.5258307,
+    "seen": 1798845246.0674553,
+    "ast_hash": "e2f95fb35097e38f83dfd229bb09df52",
+    "semantic_hash": "e2f95fb35097e38f83dfd229bb09df52"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Campanha.java": {
+    "mtime": 1796940363.5788798,
+    "seen": 1798845246.0674586,
+    "ast_hash": "7b97702096f612568caaa0c3074ac87b",
+    "semantic_hash": "7b97702096f612568caaa0c3074ac87b"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/CargoMembro.java": {
+    "mtime": 1797018438.0511446,
+    "seen": 1798845246.0674617,
+    "ast_hash": "427020e295f8e6d99c67b6399fb48fd0",
+    "semantic_hash": "427020e295f8e6d99c67b6399fb48fd0"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/CategoriaDespesa.java": {
+    "mtime": 1797528592.0514011,
+    "seen": 1798845246.0674644,
+    "ast_hash": "0cc555b463d6c7485b736dabc70d52bf",
+    "semantic_hash": "0cc555b463d6c7485b736dabc70d52bf"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/CategoriaPatrimonio.java": {
+    "mtime": 1796919466.463037,
+    "seen": 1798845246.0674675,
+    "ast_hash": "3a541dfed55282bf3f82b2adcee96b47",
+    "semantic_hash": "3a541dfed55282bf3f82b2adcee96b47"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/CategoriaReceitaOrcamento.java": {
+    "mtime": 1796920059.298821,
+    "seen": 1798845246.0674706,
+    "ast_hash": "0e7a45fa0d4ad36dc08b695f435758cd",
+    "semantic_hash": "0e7a45fa0d4ad36dc08b695f435758cd"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/ComprovanteArquivo.java": {
+    "mtime": 1797038070.5065904,
+    "seen": 1798845246.0674736,
+    "ast_hash": "22b10fbeabe01cec4c4e3f7a3bb73231",
+    "semantic_hash": "22b10fbeabe01cec4c4e3f7a3bb73231"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/ConfiguracaoSistema.java": {
+    "mtime": 1797718520.0385807,
+    "seen": 1798845246.0674767,
+    "ast_hash": "386cca9c374da9d0fbd2cbaffcd796fa",
+    "semantic_hash": "386cca9c374da9d0fbd2cbaffcd796fa"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/ConsultaMembro.java": {
+    "mtime": 1797279699.379899,
+    "seen": 1798845246.0674798,
+    "ast_hash": "8bf6332ebddefcd5adf4a7365429f9de",
+    "semantic_hash": "8bf6332ebddefcd5adf4a7365429f9de"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/DemonstrativoFechamento.java": {
+    "mtime": 1797642423.8889728,
+    "seen": 1798845246.067483,
+    "ast_hash": "8bc4922193ac4828df2cd8022eb25104",
+    "semantic_hash": "8bc4922193ac4828df2cd8022eb25104"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Departamento.java": {
+    "mtime": 1797715228.697922,
+    "seen": 1798845246.067486,
+    "ast_hash": "c49a91119b5bef05949639d3e0e5a894",
+    "semantic_hash": "c49a91119b5bef05949639d3e0e5a894"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/DepartamentoResponsavel.java": {
+    "mtime": 1797714185.4219809,
+    "seen": 1798845246.067489,
+    "ast_hash": "768bf03b6db6a1ee305b74f6e27ea817",
+    "semantic_hash": "768bf03b6db6a1ee305b74f6e27ea817"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Despesa.java": {
+    "mtime": 1797339491.1265175,
+    "seen": 1798845246.0674922,
+    "ast_hash": "13c801c188107528ccf2e56a3b418c1a",
+    "semantic_hash": "13c801c188107528ccf2e56a3b418c1a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/DetalheDespesa.java": {
+    "mtime": 1797279046.736644,
+    "seen": 1798845246.0674953,
+    "ast_hash": "a6c4c650e43b8363987020714aa8482d",
+    "semantic_hash": "a6c4c650e43b8363987020714aa8482d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/DetalheOferta.java": {
+    "mtime": 1797275917.8932695,
+    "seen": 1798845246.0674984,
+    "ast_hash": "9ff3bb9b9b48d840de27adc05a6475d1",
+    "semantic_hash": "9ff3bb9b9b48d840de27adc05a6475d1"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Dizimo.java": {
+    "mtime": 1797038076.4195178,
+    "seen": 1798845246.0675015,
+    "ast_hash": "294a9107b139efceb6a202daf76034bf",
+    "semantic_hash": "294a9107b139efceb6a202daf76034bf"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/EntidadeAuditoria.java": {
+    "mtime": 1797509868.5258307,
+    "seen": 1798845246.0675046,
+    "ast_hash": "2b38f206f6eeefa7b9adfd822bb327d3",
+    "semantic_hash": "2b38f206f6eeefa7b9adfd822bb327d3"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/EspacoComprovantes.java": {
+    "mtime": 1797085296.7082887,
+    "seen": 1798845246.0675077,
+    "ast_hash": "f3e7aa49cdf00a223442a3e48f40f194",
+    "semantic_hash": "f3e7aa49cdf00a223442a3e48f40f194"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/FechamentoMes.java": {
+    "mtime": 1797336537.3150885,
+    "seen": 1798845246.0675108,
+    "ast_hash": "2633517d2daffb48f75a02005820aaa8",
+    "semantic_hash": "2633517d2daffb48f75a02005820aaa8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/FormaPagamento.java": {
+    "mtime": 1796857061.9182608,
+    "seen": 1798845246.0675142,
+    "ast_hash": "650480085022e5570b559a6cbc43df2d",
+    "semantic_hash": "650480085022e5570b559a6cbc43df2d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/HistoricoAlteracao.java": {
+    "mtime": 1797509868.530831,
+    "seen": 1798845246.0675173,
+    "ast_hash": "9834297fe87b38a40035b393bcd5e32c",
+    "semantic_hash": "9834297fe87b38a40035b393bcd5e32c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/ItemPlanejamento.java": {
+    "mtime": 1796920059.3098216,
+    "seen": 1798845246.0675201,
+    "ast_hash": "f100eb8387cea1a96b6c0858d0361a28",
+    "semantic_hash": "f100eb8387cea1a96b6c0858d0361a28"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Membro.java": {
+    "mtime": 1797718511.0815978,
+    "seen": 1798845246.0675232,
+    "ast_hash": "23e2a98eb51e89f1cab92b7ddf0536c2",
+    "semantic_hash": "23e2a98eb51e89f1cab92b7ddf0536c2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/MovimentacaoReserva.java": {
+    "mtime": 1796919724.437299,
+    "seen": 1798845246.0675263,
+    "ast_hash": "a0f6172a44924b98389fc17063e2c5d9",
+    "semantic_hash": "a0f6172a44924b98389fc17063e2c5d9"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Oferta.java": {
+    "mtime": 1797038076.4195178,
+    "seen": 1798845246.0675294,
+    "ast_hash": "d8c6893de6996048c206348ea8d29738",
+    "semantic_hash": "d8c6893de6996048c206348ea8d29738"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Pagina.java": {
+    "mtime": 1796994651.9416568,
+    "seen": 1798845246.0675325,
+    "ast_hash": "fbf177315189c9ba3adf32559648bfae",
+    "semantic_hash": "fbf177315189c9ba3adf32559648bfae"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Patrimonio.java": {
+    "mtime": 1796919096.7706854,
+    "seen": 1798845246.0675356,
+    "ast_hash": "760872362e6f711b9fcf653878e3e9f2",
+    "semantic_hash": "760872362e6f711b9fcf653878e3e9f2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/PlanejamentoOrcamento.java": {
+    "mtime": 1796920059.298821,
+    "seen": 1798845246.0675387,
+    "ast_hash": "473b6482fac4d34685a5e3900c4484bd",
+    "semantic_hash": "473b6482fac4d34685a5e3900c4484bd"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/Recibo.java": {
+    "mtime": 1797332715.547051,
+    "seen": 1798845246.0675418,
+    "ast_hash": "d75d3f41781fd59c47938cc482e7fa1a",
+    "semantic_hash": "d75d3f41781fd59c47938cc482e7fa1a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/RelatorioMembro.java": {
+    "mtime": 1797421512.8465781,
+    "seen": 1798845246.067545,
+    "ast_hash": "35f2fecb68169d7bc2b5a81331f7aae7",
+    "semantic_hash": "35f2fecb68169d7bc2b5a81331f7aae7"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/ReservaInvestimento.java": {
+    "mtime": 1796919724.437299,
+    "seen": 1798845246.0675476,
+    "ast_hash": "f421707da0e29f7f868ea9c311d28ac3",
+    "semantic_hash": "f421707da0e29f7f868ea9c311d28ac3"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/ResumoFinanceiro.java": {
+    "mtime": 1798576589.3153837,
+    "seen": 1798845246.067551,
+    "ast_hash": "2739f21efb7e4ee7b45391d44373fc67",
+    "semantic_hash": "2739f21efb7e4ee7b45391d44373fc67"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/SituacaoPatrimonio.java": {
+    "mtime": 1796919096.7706854,
+    "seen": 1798845246.067554,
+    "ast_hash": "be0607905741ac209ee2d63705833a20",
+    "semantic_hash": "be0607905741ac209ee2d63705833a20"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/StatusCampanha.java": {
+    "mtime": 1796940363.57788,
+    "seen": 1798845246.067557,
+    "ast_hash": "7dfc5591c97494c36c6d45b6cd7bcb15",
+    "semantic_hash": "7dfc5591c97494c36c6d45b6cd7bcb15"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/TipoItemOrcamento.java": {
+    "mtime": 1796920059.298821,
+    "seen": 1798845246.0675602,
+    "ast_hash": "47946050a7da5c99e410d4c3b7cb4b80",
+    "semantic_hash": "47946050a7da5c99e410d4c3b7cb4b80"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/TipoMovimentacao.java": {
+    "mtime": 1796919724.431131,
+    "seen": 1798845246.0675633,
+    "ast_hash": "25fe722ae33d6d990017af16e5f8729e",
+    "semantic_hash": "25fe722ae33d6d990017af16e5f8729e"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/TipoOferta.java": {
+    "mtime": 1797511321.1659436,
+    "seen": 1798845246.0675664,
+    "ast_hash": "86a62f8a9ba4036067136b798657a4ff",
+    "semantic_hash": "86a62f8a9ba4036067136b798657a4ff"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/TipoOfertaResumo.java": {
+    "mtime": 1797339983.2661166,
+    "seen": 1798845246.0675697,
+    "ast_hash": "a172e5b1068def3ccd163e975557b97d",
+    "semantic_hash": "a172e5b1068def3ccd163e975557b97d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/TipoReservaInvestimento.java": {
+    "mtime": 1796919724.4292986,
+    "seen": 1798845246.0675728,
+    "ast_hash": "93e1ba6e742e4bb3366e0dd709b79001",
+    "semantic_hash": "93e1ba6e742e4bb3366e0dd709b79001"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/UsuarioAcesso.java": {
+    "mtime": 1797534162.587903,
+    "seen": 1798845246.0675757,
+    "ast_hash": "0270bdfc24a721823ddb452bf0e77f8e",
+    "semantic_hash": "0270bdfc24a721823ddb452bf0e77f8e"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/model/UsuarioAutenticado.java": {
+    "mtime": 1797437797.9558454,
+    "seen": 1798845246.0675788,
+    "ast_hash": "974a822f484bd308cc94b155e189edad",
+    "semantic_hash": "974a822f484bd308cc94b155e189edad"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/AutenticacaoUseCase.java": {
+    "mtime": 1797437800.175665,
+    "seen": 1798845246.0675821,
+    "ast_hash": "3184d13c02723eb5293d50e96efd9b01",
+    "semantic_hash": "3184d13c02723eb5293d50e96efd9b01"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/CampanhaUseCase.java": {
+    "mtime": 1796940374.6469378,
+    "seen": 1798845246.0675852,
+    "ast_hash": "e08b57ff50423fae80dc945d8ec9abc2",
+    "semantic_hash": "e08b57ff50423fae80dc945d8ec9abc2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/ComprovanteEspacoUseCase.java": {
+    "mtime": 1797085296.7082887,
+    "seen": 1798845246.0675886,
+    "ast_hash": "55b5c8cd6e3dabca655bbb4ed88b7398",
+    "semantic_hash": "55b5c8cd6e3dabca655bbb4ed88b7398"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/ConfiguracaoSistemaUseCase.java": {
+    "mtime": 1797718520.0385807,
+    "seen": 1798845246.0675917,
+    "ast_hash": "a97c11a1e1716f71ce58b58e8864705c",
+    "semantic_hash": "a97c11a1e1716f71ce58b58e8864705c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/DemonstrativoFechamentoUseCase.java": {
+    "mtime": 1797642423.8909726,
+    "seen": 1798845246.0675948,
+    "ast_hash": "8f582d08bcfe8503c728841323facdf7",
+    "semantic_hash": "8f582d08bcfe8503c728841323facdf7"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/DepartamentoUseCase.java": {
+    "mtime": 1797713546.3380165,
+    "seen": 1798845246.0675976,
+    "ast_hash": "00a6ff0765573479aaeb06e33741b711",
+    "semantic_hash": "00a6ff0765573479aaeb06e33741b711"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/DespesaUseCase.java": {
+    "mtime": 1797419243.0494153,
+    "seen": 1798845246.0676007,
+    "ast_hash": "8b1978db65c0d85e7676e30c444af08b",
+    "semantic_hash": "8b1978db65c0d85e7676e30c444af08b"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/DizimoUseCase.java": {
+    "mtime": 1797282653.9977262,
+    "seen": 1798845246.0676038,
+    "ast_hash": "c98a43d2c797ed2d3fddd63b9118ced2",
+    "semantic_hash": "c98a43d2c797ed2d3fddd63b9118ced2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/FechamentoUseCase.java": {
+    "mtime": 1797336550.8563266,
+    "seen": 1798845246.067607,
+    "ast_hash": "6cdef27c0f1d3a1ff52dd2502911ec77",
+    "semantic_hash": "6cdef27c0f1d3a1ff52dd2502911ec77"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/HistoricoUseCase.java": {
+    "mtime": 1797593819.0242686,
+    "seen": 1798845246.06761,
+    "ast_hash": "f77f610cddf7a17e41d0d460d4885516",
+    "semantic_hash": "f77f610cddf7a17e41d0d460d4885516"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/MembroUseCase.java": {
+    "mtime": 1796994651.9446595,
+    "seen": 1798845246.0676131,
+    "ast_hash": "d813e79b7741225ccd86faa192033122",
+    "semantic_hash": "d813e79b7741225ccd86faa192033122"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/OfertaUseCase.java": {
+    "mtime": 1797419226.5935395,
+    "seen": 1798845246.0676162,
+    "ast_hash": "6bed88e17a4c483e570b2b5fb40d3eca",
+    "semantic_hash": "6bed88e17a4c483e570b2b5fb40d3eca"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/PatrimonioUseCase.java": {
+    "mtime": 1796919096.7866862,
+    "seen": 1798845246.0676196,
+    "ast_hash": "7be964316a2d30db241bc217191189e2",
+    "semantic_hash": "7be964316a2d30db241bc217191189e2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/PlanejamentoUseCase.java": {
+    "mtime": 1796920067.4181721,
+    "seen": 1798845246.0676224,
+    "ast_hash": "79b6d609bfcb62b43546b44587eb544d",
+    "semantic_hash": "79b6d609bfcb62b43546b44587eb544d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/ReciboUseCase.java": {
+    "mtime": 1797332730.7777267,
+    "seen": 1798845246.0676258,
+    "ast_hash": "752c2e01f1a5b35cd0b7c782f251ef28",
+    "semantic_hash": "752c2e01f1a5b35cd0b7c782f251ef28"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/RelatorioUseCase.java": {
+    "mtime": 1797339990.7008424,
+    "seen": 1798845246.0676289,
+    "ast_hash": "994f2dce4c4f8c63b185df07570f28bb",
+    "semantic_hash": "994f2dce4c4f8c63b185df07570f28bb"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/ReservaInvestimentoUseCase.java": {
+    "mtime": 1796919731.5456083,
+    "seen": 1798845246.067632,
+    "ast_hash": "25d1bd5e8bb18d9edb47b67b6260d0c3",
+    "semantic_hash": "25d1bd5e8bb18d9edb47b67b6260d0c3"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/in/ResumoFinanceiroUseCase.java": {
+    "mtime": 1796857068.6699684,
+    "seen": 1798845246.067635,
+    "ast_hash": "bcc87915b3cd307f1b24983d866f86fd",
+    "semantic_hash": "bcc87915b3cd307f1b24983d866f86fd"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/ArmazenamentoComprovantePort.java": {
+    "mtime": 1797085333.704008,
+    "seen": 1798845246.0676382,
+    "ast_hash": "4b442b1653cf863be2af0cc471942abe",
+    "semantic_hash": "4b442b1653cf863be2af0cc471942abe"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/CampanhaRepositoryPort.java": {
+    "mtime": 1796940367.8621204,
+    "seen": 1798845246.0676413,
+    "ast_hash": "fd1a35c622c73934c32722189e30466d",
+    "semantic_hash": "fd1a35c622c73934c32722189e30466d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/CodificadorSenhaPort.java": {
+    "mtime": 1797437800.175665,
+    "seen": 1798845246.0676444,
+    "ast_hash": "6469eee9de4b7ed3327d5d57f8923185",
+    "semantic_hash": "6469eee9de4b7ed3327d5d57f8923185"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/ConfiguracaoSistemaRepositoryPort.java": {
+    "mtime": 1797718520.0535786,
+    "seen": 1798845246.0676472,
+    "ast_hash": "ed12dc2574402cb8cb69174dac4a2986",
+    "semantic_hash": "ed12dc2574402cb8cb69174dac4a2986"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/DepartamentoRepositoryPort.java": {
+    "mtime": 1797713546.3503184,
+    "seen": 1798845246.0676503,
+    "ast_hash": "214b26361301b90bd6faf0f848491bd8",
+    "semantic_hash": "214b26361301b90bd6faf0f848491bd8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/DespesaRepositoryPort.java": {
+    "mtime": 1798576589.3135264,
+    "seen": 1798845246.0676534,
+    "ast_hash": "ad5084c6751e8a25cbdf267c297a3085",
+    "semantic_hash": "ad5084c6751e8a25cbdf267c297a3085"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/DizimoRepositoryPort.java": {
+    "mtime": 1797082228.0802472,
+    "seen": 1798845246.0676565,
+    "ast_hash": "ce91b0f1795c357c3653bb12d4b8f440",
+    "semantic_hash": "ce91b0f1795c357c3653bb12d4b8f440"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/FechamentoRepositoryPort.java": {
+    "mtime": 1797336541.5171623,
+    "seen": 1798845246.0676599,
+    "ast_hash": "4db8e14a13643955bd6490c25c9d22ec",
+    "semantic_hash": "4db8e14a13643955bd6490c25c9d22ec"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/GeradorRelatorioPdfPort.java": {
+    "mtime": 1797642423.8979726,
+    "seen": 1798845246.067663,
+    "ast_hash": "4b63c55cfa2e3527b858f1858ad153d4",
+    "semantic_hash": "4b63c55cfa2e3527b858f1858ad153d4"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/HistoricoAlteracaoRepositoryPort.java": {
+    "mtime": 1797509868.530831,
+    "seen": 1798845246.0676658,
+    "ast_hash": "a48979b8e3deb022a2ab2029bba61db0",
+    "semantic_hash": "a48979b8e3deb022a2ab2029bba61db0"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/ItemPlanejamentoRepositoryPort.java": {
+    "mtime": 1796920067.4181721,
+    "seen": 1798845246.067669,
+    "ast_hash": "bc341ca5ee0cc209412a905a64522a22",
+    "semantic_hash": "bc341ca5ee0cc209412a905a64522a22"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/MembroRepositoryPort.java": {
+    "mtime": 1797437806.7421372,
+    "seen": 1798845246.067672,
+    "ast_hash": "f9451dce7521c9c98e95110b71829236",
+    "semantic_hash": "f9451dce7521c9c98e95110b71829236"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/MovimentacaoReservaRepositoryPort.java": {
+    "mtime": 1796919731.5456083,
+    "seen": 1798845246.067675,
+    "ast_hash": "d2a9b244c7526afba67f6cfb0f9d9522",
+    "semantic_hash": "d2a9b244c7526afba67f6cfb0f9d9522"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/OfertaRepositoryPort.java": {
+    "mtime": 1797527997.882876,
+    "seen": 1798845246.0676782,
+    "ast_hash": "82dba33ae7a9087c5e5bfee431373d8a",
+    "semantic_hash": "82dba33ae7a9087c5e5bfee431373d8a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/PatrimonioRepositoryPort.java": {
+    "mtime": 1796919096.7696853,
+    "seen": 1798845246.0676813,
+    "ast_hash": "96ea0c799e482b0638191d0c08b80618",
+    "semantic_hash": "96ea0c799e482b0638191d0c08b80618"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/PlanejamentoOrcamentoRepositoryPort.java": {
+    "mtime": 1796920067.4181721,
+    "seen": 1798845246.0676844,
+    "ast_hash": "bfb10913b29c6cbbbc9ed3638b0e598d",
+    "semantic_hash": "bfb10913b29c6cbbbc9ed3638b0e598d"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/ReciboRepositoryPort.java": {
+    "mtime": 1797332721.2776833,
+    "seen": 1798845246.0676875,
+    "ast_hash": "8a5a21acbc0b192039245a48f36708d0",
+    "semantic_hash": "8a5a21acbc0b192039245a48f36708d0"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/ReservaInvestimentoRepositoryPort.java": {
+    "mtime": 1796919731.5456083,
+    "seen": 1798845246.0676901,
+    "ast_hash": "0b99463321b7cca50306b537c58642b1",
+    "semantic_hash": "0b99463321b7cca50306b537c58642b1"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/UsuarioAcessoRepositoryPort.java": {
+    "mtime": 1797437800.1766648,
+    "seen": 1798845246.0676932,
+    "ast_hash": "b3abed1c221aadd43d3b2636b8d84d77",
+    "semantic_hash": "b3abed1c221aadd43d3b2636b8d84d77"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/port/out/UsuarioAtualPort.java": {
+    "mtime": 1797509868.530831,
+    "seen": 1798845246.067705,
+    "ast_hash": "7db57360ea96542c4688b43240972496",
+    "semantic_hash": "7db57360ea96542c4688b43240972496"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/AuditoriaService.java": {
+    "mtime": 1797509991.7099862,
+    "seen": 1798845246.0677092,
+    "ast_hash": "135d2cf71269f7c539cffc8372f9c2e2",
+    "semantic_hash": "135d2cf71269f7c539cffc8372f9c2e2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/AutenticacaoService.java": {
+    "mtime": 1797534240.3335435,
+    "seen": 1798845246.0677125,
+    "ast_hash": "3da9547d216874280462fff668f7d59c",
+    "semantic_hash": "3da9547d216874280462fff668f7d59c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/CampanhaService.java": {
+    "mtime": 1796940381.917697,
+    "seen": 1798845246.0677156,
+    "ast_hash": "20f7e92e4dd56fa14ed802fb7fc9e046",
+    "semantic_hash": "20f7e92e4dd56fa14ed802fb7fc9e046"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/ComprovanteEspacoService.java": {
+    "mtime": 1797085341.5763958,
+    "seen": 1798845246.067719,
+    "ast_hash": "ed8a5940478cf638a963c0903d7137cd",
+    "semantic_hash": "ed8a5940478cf638a963c0903d7137cd"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/ConfiguracaoSistemaService.java": {
+    "mtime": 1797718520.0525787,
+    "seen": 1798845246.067722,
+    "ast_hash": "d49a97c133185554821776cf5bc68b4c",
+    "semantic_hash": "d49a97c133185554821776cf5bc68b4c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/DemonstrativoFechamentoService.java": {
+    "mtime": 1798579893.7602036,
+    "seen": 1798845246.067725,
+    "ast_hash": "4da3a159f9fbcfe1f3723d2f0ee9b14f",
+    "semantic_hash": "4da3a159f9fbcfe1f3723d2f0ee9b14f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/DepartamentoService.java": {
+    "mtime": 1797715228.697922,
+    "seen": 1798845246.067728,
+    "ast_hash": "da54ff8451b4a2c817287446295d6197",
+    "semantic_hash": "da54ff8451b4a2c817287446295d6197"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/DespesaService.java": {
+    "mtime": 1797510196.3076463,
+    "seen": 1798845246.0677311,
+    "ast_hash": "e6efebef3358f62e654c6397d0732fe0",
+    "semantic_hash": "e6efebef3358f62e654c6397d0732fe0"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/DizimoService.java": {
+    "mtime": 1797510116.7559643,
+    "seen": 1798845246.0677342,
+    "ast_hash": "92ea3c8379b4f3230a80d6e6dac87197",
+    "semantic_hash": "92ea3c8379b4f3230a80d6e6dac87197"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/FechamentoService.java": {
+    "mtime": 1797337501.083185,
+    "seen": 1798845246.0677373,
+    "ast_hash": "97ef4fd65f783ef96484c2b55648040f",
+    "semantic_hash": "97ef4fd65f783ef96484c2b55648040f"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/HistoricoService.java": {
+    "mtime": 1797593819.0242686,
+    "seen": 1798845246.0677404,
+    "ast_hash": "546bb0a5a5c98ff87e806aee311bf9bd",
+    "semantic_hash": "546bb0a5a5c98ff87e806aee311bf9bd"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/MembroService.java": {
+    "mtime": 1797718511.0765982,
+    "seen": 1798845246.0677438,
+    "ast_hash": "2bef7f932ebe4b7b2e194c5f3baadb35",
+    "semantic_hash": "2bef7f932ebe4b7b2e194c5f3baadb35"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/OfertaService.java": {
+    "mtime": 1797510159.7816718,
+    "seen": 1798845246.0677469,
+    "ast_hash": "8922d7ec0b6433a0e3f87538ad403cf2",
+    "semantic_hash": "8922d7ec0b6433a0e3f87538ad403cf2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/PatrimonioService.java": {
+    "mtime": 1796919096.7866862,
+    "seen": 1798845246.06775,
+    "ast_hash": "16154b983f40bc8f7589b8c12ac24808",
+    "semantic_hash": "16154b983f40bc8f7589b8c12ac24808"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/PlanejamentoService.java": {
+    "mtime": 1797082337.4874222,
+    "seen": 1798845246.0677533,
+    "ast_hash": "0831c5787990716dbeac4a0d3625bfae",
+    "semantic_hash": "0831c5787990716dbeac4a0d3625bfae"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/ReciboService.java": {
+    "mtime": 1797336710.9362411,
+    "seen": 1798845246.0677562,
+    "ast_hash": "3ab5090185adfcd961c2a609732f16eb",
+    "semantic_hash": "3ab5090185adfcd961c2a609732f16eb"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/RelatorioService.java": {
+    "mtime": 1797340000.7231488,
+    "seen": 1798845246.067759,
+    "ast_hash": "da25e606f3164f4028ffbfa7eefaa3b2",
+    "semantic_hash": "da25e606f3164f4028ffbfa7eefaa3b2"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/ReservaInvestimentoService.java": {
+    "mtime": 1797336727.1135447,
+    "seen": 1798845246.0677621,
+    "ast_hash": "3f050175dad7cf906c28e779e59a8e92",
+    "semantic_hash": "3f050175dad7cf906c28e779e59a8e92"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/service/ResumoFinanceiroService.java": {
+    "mtime": 1798811729.2742507,
+    "seen": 1798845246.0677652,
+    "ast_hash": "4dad226867750e98fd2ab26479e6d7d8",
+    "semantic_hash": "4dad226867750e98fd2ab26479e6d7d8"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/util/ComprovanteValidator.java": {
+    "mtime": 1797085185.4975634,
+    "seen": 1798845246.0677683,
+    "ast_hash": "b45637c66a782920d67a544cf63822ca",
+    "semantic_hash": "b45637c66a782920d67a544cf63822ca"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/util/CpfValidator.java": {
+    "mtime": 1796857066.237714,
+    "seen": 1798845246.0677712,
+    "ast_hash": "64a085a7c30da04af4c3aebe908a2bd3",
+    "semantic_hash": "64a085a7c30da04af4c3aebe908a2bd3"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/domain/util/FechamentoValidator.java": {
+    "mtime": 1797336556.3304234,
+    "seen": 1798845246.0677743,
+    "ast_hash": "4cb41d79a7cb2fc99179157eb65a3247",
+    "semantic_hash": "4cb41d79a7cb2fc99179157eb65a3247"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/config/BootstrapAcessoInitializer.java": {
+    "mtime": 1797437822.926873,
+    "seen": 1798845246.0677774,
+    "ast_hash": "5a1505a3a4900bc3c499a86700b59a95",
+    "semantic_hash": "5a1505a3a4900bc3c499a86700b59a95"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/config/MigracaoCategoriasDespesaInitializer.java": {
+    "mtime": 1797529118.5591862,
+    "seen": 1798845246.0677803,
+    "ast_hash": "059700ff8f5e13f7a850aa980cbbba7a",
+    "semantic_hash": "059700ff8f5e13f7a850aa980cbbba7a"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/config/UseCaseConfig.java": {
+    "mtime": 1797718520.0625772,
+    "seen": 1798845246.0677834,
+    "ast_hash": "55eaee1f51362ef3a817e4af1008c676",
+    "semantic_hash": "55eaee1f51362ef3a817e4af1008c676"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/config/WebConfig.java": {
+    "mtime": 1797437840.054589,
+    "seen": 1798845246.0677867,
+    "ast_hash": "1cdd93c613d0877c77ebd693172d0919",
+    "semantic_hash": "1cdd93c613d0877c77ebd693172d0919"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/security/AutenticacaoSessionFilter.java": {
+    "mtime": 1797437822.9228733,
+    "seen": 1798845246.06779,
+    "ast_hash": "4856cfe8432a911880245ea1493e734c",
+    "semantic_hash": "4856cfe8432a911880245ea1493e734c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/security/BCryptCodificadorSenhaAdapter.java": {
+    "mtime": 1797437822.9228733,
+    "seen": 1798845246.0677931,
+    "ast_hash": "26b87d04ea18e793e38bed222950407c",
+    "semantic_hash": "26b87d04ea18e793e38bed222950407c"
+  },
+  "igreja-backend/src/main/java/com/igreja/financeiro/infrastructure/security/SessaoUsuarioAdapter.java": {
+    "mtime": 1797510022.428601,
+    "seen": 1798845246.0677962,
+    "ast_hash": "2cd62d24b948d6ea84d3bcb663908126",
+    "semantic_hash": "2cd62d24b948d6ea84d3bcb663908126"
+  },
+  "igreja-backend/src/main/resources/static/main-D3FTCBNU.js": {
+    "mtime": 1798833079.9776976,
+    "seen": 1798845246.0677993,
+    "ast_hash": "a3f4af595f805f2e72a54024c2862780",
+    "semantic_hash": "a3f4af595f805f2e72a54024c2862780"
+  },
+  "igreja-backend/src/main/resources/static/styles-YEJWXIP2.css": {
+    "mtime": 1798833079.9783514,
+    "seen": 1798845246.0678027,
+    "ast_hash": "153a2c04ecc0ac1be9718e318ede5481",
+    "semantic_hash": "153a2c04ecc0ac1be9718e318ede5481"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/IgrejaFinanceiroApplicationTests.java": {
+    "mtime": 1798576609.25917,
+    "seen": 1798845246.0678058,
+    "ast_hash": "efb7a3e54e3d7ba2dfbb119f072667ff",
+    "semantic_hash": "efb7a3e54e3d7ba2dfbb119f072667ff"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/ProtecaoForcaBrutaTests.java": {
+    "mtime": 1797534380.4264727,
+    "seen": 1798845246.067809,
+    "ast_hash": "1be6df4fa8dc426b5f8219091b17bea1",
+    "semantic_hash": "1be6df4fa8dc426b5f8219091b17bea1"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/adapter/in/web/DespesaControllerTest.java": {
+    "mtime": 1798649804.6606858,
+    "seen": 1798845246.0678117,
+    "ast_hash": "f2e29f034cf6d00a86f699e77afb2f13",
+    "semantic_hash": "f2e29f034cf6d00a86f699e77afb2f13"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/adapter/out/pdf/RelatorioPdfAdapterTest.java": {
+    "mtime": 1797720189.1055405,
+    "seen": 1798845246.0678148,
+    "ast_hash": "994b38d5dc1d0be0a6a1ca2a0b607038",
+    "semantic_hash": "994b38d5dc1d0be0a6a1ca2a0b607038"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/adapter/out/persistence/DespesaResumoDatasJpaTest.java": {
+    "mtime": 1798811729.2770472,
+    "seen": 1798845246.067818,
+    "ast_hash": "9fc9168185208664202b07d578f89464",
+    "semantic_hash": "9fc9168185208664202b07d578f89464"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/AuditoriaServiceTest.java": {
+    "mtime": 1798576624.984745,
+    "seen": 1798845246.067821,
+    "ast_hash": "e955736e1bd3c04934447c332758465a",
+    "semantic_hash": "e955736e1bd3c04934447c332758465a"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/AutenticacaoServiceTest.java": {
+    "mtime": 1797534376.1294541,
+    "seen": 1798845246.0678241,
+    "ast_hash": "ddaa065761d5d890c914f1a47abc3ad6",
+    "semantic_hash": "ddaa065761d5d890c914f1a47abc3ad6"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/CampanhaServiceTest.java": {
+    "mtime": 1797528016.035415,
+    "seen": 1798845246.0678272,
+    "ast_hash": "43455d325b331ad5f305fa45aa7c3b6c",
+    "semantic_hash": "43455d325b331ad5f305fa45aa7c3b6c"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/ConfiguracaoSistemaServiceTest.java": {
+    "mtime": 1797718546.5151405,
+    "seen": 1798845246.0678303,
+    "ast_hash": "06308ca371c9da9ebae1420cd6cf0165",
+    "semantic_hash": "06308ca371c9da9ebae1420cd6cf0165"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/DemonstrativoFechamentoServiceTest.java": {
+    "mtime": 1798579893.7619293,
+    "seen": 1798845246.0678334,
+    "ast_hash": "4fe4716cbd875cdd8cad700735ca696b",
+    "semantic_hash": "4fe4716cbd875cdd8cad700735ca696b"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/DepartamentoServiceTest.java": {
+    "mtime": 1797715228.7069206,
+    "seen": 1798845246.0678365,
+    "ast_hash": "88c90e4177fa247f02df991b0ee044f3",
+    "semantic_hash": "88c90e4177fa247f02df991b0ee044f3"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/DespesaServiceTest.java": {
+    "mtime": 1798576624.9856598,
+    "seen": 1798845246.0678394,
+    "ast_hash": "9b8b2baa5dc42e7ba3b0b17d746533a7",
+    "semantic_hash": "9b8b2baa5dc42e7ba3b0b17d746533a7"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/DizimoServiceTest.java": {
+    "mtime": 1797282684.1980073,
+    "seen": 1798845246.0678425,
+    "ast_hash": "22f014ed76d9efedc597ca295aa095c7",
+    "semantic_hash": "22f014ed76d9efedc597ca295aa095c7"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/FechamentoServiceTest.java": {
+    "mtime": 1797337583.527925,
+    "seen": 1798845246.0678456,
+    "ast_hash": "085bf49a36c9946669fe6605c1432b5a",
+    "semantic_hash": "085bf49a36c9946669fe6605c1432b5a"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/HistoricoServiceTest.java": {
+    "mtime": 1797593825.8605325,
+    "seen": 1798845246.0678487,
+    "ast_hash": "cc6c9c76f039b575bc46b5e7535bde98",
+    "semantic_hash": "cc6c9c76f039b575bc46b5e7535bde98"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/MembroServiceTest.java": {
+    "mtime": 1797718546.5341525,
+    "seen": 1798845246.0678518,
+    "ast_hash": "0473911f3936d31956b4ac2523eaded2",
+    "semantic_hash": "0473911f3936d31956b4ac2523eaded2"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/OfertaServiceTest.java": {
+    "mtime": 1797528016.0362072,
+    "seen": 1798845246.067855,
+    "ast_hash": "dcadb76fe760f80b82c187c7ef285e21",
+    "semantic_hash": "dcadb76fe760f80b82c187c7ef285e21"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/PatrimonioServiceTest.java": {
+    "mtime": 1796919160.7015383,
+    "seen": 1798845246.067858,
+    "ast_hash": "d373a56640e9c03108cef73b457f84a8",
+    "semantic_hash": "d373a56640e9c03108cef73b457f84a8"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/PlanejamentoServiceTest.java": {
+    "mtime": 1798576624.985791,
+    "seen": 1798845246.067861,
+    "ast_hash": "4205204ca8adb16cfea5074c7d3c29ae",
+    "semantic_hash": "4205204ca8adb16cfea5074c7d3c29ae"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/ReciboServiceTest.java": {
+    "mtime": 1797332873.4028134,
+    "seen": 1798845246.0678642,
+    "ast_hash": "35a6b6ae1a04ab9d6a66c7e93301a70a",
+    "semantic_hash": "35a6b6ae1a04ab9d6a66c7e93301a70a"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/RelatorioServiceTest.java": {
+    "mtime": 1798576624.985984,
+    "seen": 1798845246.067867,
+    "ast_hash": "3f88ef21c88a6d5adc0f14b164567b5f",
+    "semantic_hash": "3f88ef21c88a6d5adc0f14b164567b5f"
+  },
+  "igreja-backend/src/test/java/com/igreja/financeiro/domain/service/ReservaInvestimentoServiceTest.java": {
+    "mtime": 1796919809.907014,
+    "seen": 1798845246.0678732,
+    "ast_hash": "6d37e15418f89bab5b7ef805bf271c7d",
+    "semantic_hash": "6d37e15418f89bab5b7ef805bf271c7d"
+  },
+  "igreja-frontend/angular.json": {
+    "mtime": 1796923498.2592745,
+    "seen": 1798845246.0678763,
+    "ast_hash": "675a6145b4b23e709a35fcf1f5fcfdf4",
+    "semantic_hash": "675a6145b4b23e709a35fcf1f5fcfdf4"
+  },
+  "igreja-frontend/package.json": {
+    "mtime": 1796857178.2029665,
+    "seen": 1798845246.0678797,
+    "ast_hash": "aaef784824db227955dfb7512f045f61",
+    "semantic_hash": "aaef784824db227955dfb7512f045f61"
+  },
+  "igreja-frontend/src/app/app.config.ts": {
+    "mtime": 1797437940.2620153,
+    "seen": 1798845246.0678828,
+    "ast_hash": "4b747e720aca1733806966595b22b8a6",
+    "semantic_hash": "4b747e720aca1733806966595b22b8a6"
+  },
+  "igreja-frontend/src/app/app.css": {
+    "mtime": 1798387312.8629305,
+    "seen": 1798845246.0678856,
+    "ast_hash": "b24568e0a376ac37e463aa8a4fd51fa0",
+    "semantic_hash": "b24568e0a376ac37e463aa8a4fd51fa0"
+  },
+  "igreja-frontend/src/app/app.routes.ts": {
+    "mtime": 1797713563.1048212,
+    "seen": 1798845246.0678887,
+    "ast_hash": "27ef03b10a27e69514613eaf4c8c8dd8",
+    "semantic_hash": "27ef03b10a27e69514613eaf4c8c8dd8"
+  },
+  "igreja-frontend/src/app/app.ts": {
+    "mtime": 1798293382.9361799,
+    "seen": 1798845246.0678923,
+    "ast_hash": "154ffcca816dd43fc6515d97c356c480",
+    "semantic_hash": "154ffcca816dd43fc6515d97c356c480"
+  },
+  "igreja-frontend/src/app/core/auth.guard.ts": {
+    "mtime": 1797437923.207035,
+    "seen": 1798845246.0678954,
+    "ast_hash": "e89e1acf789a826ad29db9292cfccc4b",
+    "semantic_hash": "e89e1acf789a826ad29db9292cfccc4b"
+  },
+  "igreja-frontend/src/app/core/auth.interceptor.ts": {
+    "mtime": 1797526958.4773843,
+    "seen": 1798845246.0678983,
+    "ast_hash": "fabd326fb3f22126d8d1fe8206ab0d79",
+    "semantic_hash": "fabd326fb3f22126d8d1fe8206ab0d79"
+  },
+  "igreja-frontend/src/app/core/auth.service.ts": {
+    "mtime": 1797437919.85224,
+    "seen": 1798845246.0679014,
+    "ast_hash": "39e3a923f599a47df4f733ddef031945",
+    "semantic_hash": "39e3a923f599a47df4f733ddef031945"
+  },
+  "igreja-frontend/src/app/core/campanha.service.ts": {
+    "mtime": 1796940443.0959122,
+    "seen": 1798845246.0679045,
+    "ast_hash": "5c840efecc5f7f27ceee56fab5715732",
+    "semantic_hash": "5c840efecc5f7f27ceee56fab5715732"
+  },
+  "igreja-frontend/src/app/core/configuracao.service.ts": {
+    "mtime": 1797718530.5597174,
+    "seen": 1798845246.0679073,
+    "ast_hash": "f75b7c529835586771fb4b8f2d602511",
+    "semantic_hash": "f75b7c529835586771fb4b8f2d602511"
+  },
+  "igreja-frontend/src/app/core/dashboard-cards.service.ts": {
+    "mtime": 1798580190.083479,
+    "seen": 1798845246.0679104,
+    "ast_hash": "9ebb2fcd12f44ebfabea9742dcd4799e",
+    "semantic_hash": "9ebb2fcd12f44ebfabea9742dcd4799e"
+  },
+  "igreja-frontend/src/app/core/departamento.service.ts": {
+    "mtime": 1797714642.9415092,
+    "seen": 1798845246.0679135,
+    "ast_hash": "d572cca7b10cbb53ea3d54ccb2f5b056",
+    "semantic_hash": "d572cca7b10cbb53ea3d54ccb2f5b056"
+  },
+  "igreja-frontend/src/app/core/fechamento.service.ts": {
+    "mtime": 1797336759.7763972,
+    "seen": 1798845246.0679166,
+    "ast_hash": "0bd1ef3e8ffd02b3f66034dd7ae89b1a",
+    "semantic_hash": "0bd1ef3e8ffd02b3f66034dd7ae89b1a"
+  },
+  "igreja-frontend/src/app/core/historico.service.ts": {
+    "mtime": 1797593836.7214308,
+    "seen": 1798845246.0679197,
+    "ast_hash": "ea6b17f5664754308b8e8444ac54ef4a",
+    "semantic_hash": "ea6b17f5664754308b8e8444ac54ef4a"
+  },
+  "igreja-frontend/src/app/core/indicadores.service.ts": {
+    "mtime": 1796934558.701843,
+    "seen": 1798845246.0679228,
+    "ast_hash": "d1aa11319daccb85c2573443eeda6049",
+    "semantic_hash": "d1aa11319daccb85c2573443eeda6049"
+  },
+  "igreja-frontend/src/app/core/lancamento.service.ts": {
+    "mtime": 1797419371.3704975,
+    "seen": 1798845246.067926,
+    "ast_hash": "87663d8e3bf5a64bbb4ab6d52aa616a7",
+    "semantic_hash": "87663d8e3bf5a64bbb4ab6d52aa616a7"
+  },
+  "igreja-frontend/src/app/core/membro.service.ts": {
+    "mtime": 1796994669.4541013,
+    "seen": 1798845246.0679288,
+    "ast_hash": "74f16bb0fead36d6529e2f387d9a0ffc",
+    "semantic_hash": "74f16bb0fead36d6529e2f387d9a0ffc"
+  },
+  "igreja-frontend/src/app/core/models.ts": {
+    "mtime": 1798649804.6602242,
+    "seen": 1798845246.0679321,
+    "ast_hash": "f788c53211e0e3e0b6b0f91446ac128f",
+    "semantic_hash": "f788c53211e0e3e0b6b0f91446ac128f"
+  },
+  "igreja-frontend/src/app/core/patrimonio.service.ts": {
+    "mtime": 1796919128.256092,
+    "seen": 1798845246.0679352,
+    "ast_hash": "336f94883dea7a9d343f22e774b53b16",
+    "semantic_hash": "336f94883dea7a9d343f22e774b53b16"
+  },
+  "igreja-frontend/src/app/core/planejamento.service.ts": {
+    "mtime": 1796920107.823392,
+    "seen": 1798845246.0679383,
+    "ast_hash": "70eb89ad1d6e0223659b6372ab46cc9d",
+    "semantic_hash": "70eb89ad1d6e0223659b6372ab46cc9d"
+  },
+  "igreja-frontend/src/app/core/recibo.service.ts": {
+    "mtime": 1797332900.5805912,
+    "seen": 1798845246.0679414,
+    "ast_hash": "9441e956cbc6eb77729d7db5e59708e3",
+    "semantic_hash": "9441e956cbc6eb77729d7db5e59708e3"
+  },
+  "igreja-frontend/src/app/core/relatorio.service.ts": {
+    "mtime": 1797642454.1465244,
+    "seen": 1798845246.0679443,
+    "ast_hash": "38a8f52c10c47834002b4bb6f8c292ab",
+    "semantic_hash": "38a8f52c10c47834002b4bb6f8c292ab"
+  },
+  "igreja-frontend/src/app/core/reserva-investimento.service.ts": {
+    "mtime": 1796919774.463474,
+    "seen": 1798845246.0679471,
+    "ast_hash": "e94873687ac158c38821586596a89697",
+    "semantic_hash": "e94873687ac158c38821586596a89697"
+  },
+  "igreja-frontend/src/app/pages/campanhas/campanhas.ts": {
+    "mtime": 1796940542.6490133,
+    "seen": 1798845246.0679502,
+    "ast_hash": "a687a941aaa2da2a74d014ddddc3bea0",
+    "semantic_hash": "a687a941aaa2da2a74d014ddddc3bea0"
+  },
+  "igreja-frontend/src/app/pages/consulta-por-membro/consulta-por-membro.ts": {
+    "mtime": 1797282143.0326355,
+    "seen": 1798845246.0679536,
+    "ast_hash": "e171f734b00edda0b5e462ddcbf35512",
+    "semantic_hash": "e171f734b00edda0b5e462ddcbf35512"
+  },
+  "igreja-frontend/src/app/pages/dashboard/dashboard.ts": {
+    "mtime": 1798577719.6360166,
+    "seen": 1798845246.0679564,
+    "ast_hash": "97731551ba7e0f28e5bac9e5f14b04fb",
+    "semantic_hash": "97731551ba7e0f28e5bac9e5f14b04fb"
+  },
+  "igreja-frontend/src/app/pages/departamentos/departamentos.ts": {
+    "mtime": 1797715240.9425795,
+    "seen": 1798845246.0679595,
+    "ast_hash": "c3bc4011f3428061f25cbbe75421cfd8",
+    "semantic_hash": "c3bc4011f3428061f25cbbe75421cfd8"
+  },
+  "igreja-frontend/src/app/pages/despesas/despesas.ts": {
+    "mtime": 1798642105.085663,
+    "seen": 1798845246.0679626,
+    "ast_hash": "ece147c47399c465676d9ef718a60b44",
+    "semantic_hash": "ece147c47399c465676d9ef718a60b44"
+  },
+  "igreja-frontend/src/app/pages/dizimos/dizimos.ts": {
+    "mtime": 1798586848.2704759,
+    "seen": 1798845246.0679657,
+    "ast_hash": "5ed3d029ceaa4ea7cfba9ebb0fa59c62",
+    "semantic_hash": "5ed3d029ceaa4ea7cfba9ebb0fa59c62"
+  },
+  "igreja-frontend/src/app/pages/fechamento/fechamento.ts": {
+    "mtime": 1798293593.9652934,
+    "seen": 1798845246.0679688,
+    "ast_hash": "c8fa70e80611f407f84c4c2e553d2e9c",
+    "semantic_hash": "c8fa70e80611f407f84c4c2e553d2e9c"
+  },
+  "igreja-frontend/src/app/pages/historico/historico.ts": {
+    "mtime": 1797593836.7214308,
+    "seen": 1798845246.0679715,
+    "ast_hash": "3f9a99ae829f89eb08630af3626ad794",
+    "semantic_hash": "3f9a99ae829f89eb08630af3626ad794"
+  },
+  "igreja-frontend/src/app/pages/importacao/importar-csv.ts": {
+    "mtime": 1797718530.5817413,
+    "seen": 1798845246.0679746,
+    "ast_hash": "4747882fe26a949de00dd49e01110446",
+    "semantic_hash": "4747882fe26a949de00dd49e01110446"
+  },
+  "igreja-frontend/src/app/pages/login/login.css": {
+    "mtime": 1798387185.9385245,
+    "seen": 1798845246.0679777,
+    "ast_hash": "c3091e3f2b0b06e0017ddb9818cf4c92",
+    "semantic_hash": "c3091e3f2b0b06e0017ddb9818cf4c92"
+  },
+  "igreja-frontend/src/app/pages/login/login.ts": {
+    "mtime": 1797437927.6575265,
+    "seen": 1798845246.067981,
+    "ast_hash": "91c38de7b9122939cdf985891c3b6d67",
+    "semantic_hash": "91c38de7b9122939cdf985891c3b6d67"
+  },
+  "igreja-frontend/src/app/pages/membros/membros.ts": {
+    "mtime": 1798586079.548677,
+    "seen": 1798845246.067984,
+    "ast_hash": "9325abf02e9f2198d83cb78203d75a1e",
+    "semantic_hash": "9325abf02e9f2198d83cb78203d75a1e"
+  },
+  "igreja-frontend/src/app/pages/ofertas/ofertas.ts": {
+    "mtime": 1798586848.270879,
+    "seen": 1798845246.0679872,
+    "ast_hash": "f7889f3ae2be8d8934e54f1d6554cebf",
+    "semantic_hash": "f7889f3ae2be8d8934e54f1d6554cebf"
+  },
+  "igreja-frontend/src/app/pages/patrimonio/patrimonio.ts": {
+    "mtime": 1796919141.1776435,
+    "seen": 1798845246.06799,
+    "ast_hash": "e89e7d446a9e90cfe731d6e3caac2ad2",
+    "semantic_hash": "e89e7d446a9e90cfe731d6e3caac2ad2"
+  },
+  "igreja-frontend/src/app/pages/planejamento/planejamento.ts": {
+    "mtime": 1796920127.773192,
+    "seen": 1798845246.0679932,
+    "ast_hash": "29fd1c17c237bf721a84fba5c9723d50",
+    "semantic_hash": "29fd1c17c237bf721a84fba5c9723d50"
+  },
+  "igreja-frontend/src/app/pages/recibo-pagamento/recibo-pagamento.ts": {
+    "mtime": 1798293260.1893404,
+    "seen": 1798845246.0679963,
+    "ast_hash": "0c0806e87ba4f2b38b2c6e2e34158f39",
+    "semantic_hash": "0c0806e87ba4f2b38b2c6e2e34158f39"
+  },
+  "igreja-frontend/src/app/pages/reservas-investimentos/reservas-investimentos.ts": {
+    "mtime": 1796919788.304843,
+    "seen": 1798845246.0679991,
+    "ast_hash": "3039f721a147080a27f22ab7b406c156",
+    "semantic_hash": "3039f721a147080a27f22ab7b406c156"
+  },
+  "igreja-frontend/src/app/pages/trocar-senha/trocar-senha.ts": {
+    "mtime": 1797437937.0964768,
+    "seen": 1798845246.068002,
+    "ast_hash": "3d462124896940578bb25abdc210c13f",
+    "semantic_hash": "3d462124896940578bb25abdc210c13f"
+  },
+  "igreja-frontend/src/app/shared/brasa-fundo.ts": {
+    "mtime": 1798387199.5304115,
+    "seen": 1798845246.068005,
+    "ast_hash": "44631de7c54794a6d9b34532eaad3bda",
+    "semantic_hash": "44631de7c54794a6d9b34532eaad3bda"
+  },
+  "igreja-frontend/src/app/shared/membro-autocomplete.ts": {
+    "mtime": 1798586848.2702355,
+    "seen": 1798845246.0680082,
+    "ast_hash": "fc43f9da07f10beee4e16df2baf4a6bd",
+    "semantic_hash": "fc43f9da07f10beee4e16df2baf4a6bd"
+  },
+  "igreja-frontend/src/environments/environment.ts": {
+    "mtime": 1796923494.4633164,
+    "seen": 1798845246.068011,
+    "ast_hash": "09a947dd31f9dcf3aae4ff047c409e5e",
+    "semantic_hash": "09a947dd31f9dcf3aae4ff047c409e5e"
+  },
+  "igreja-frontend/src/main.ts": {
+    "mtime": 1796857178.2033339,
+    "seen": 1798845246.0680141,
+    "ast_hash": "ac0b277dca1867b341af9e2d25224ae9",
+    "semantic_hash": "ac0b277dca1867b341af9e2d25224ae9"
+  },
+  "igreja-frontend/src/proxy.conf.json": {
+    "mtime": 1796923494.459825,
+    "seen": 1798845246.0680172,
+    "ast_hash": "ed98749363315022c3ee8d0bf26fa8fb",
+    "semantic_hash": "ed98749363315022c3ee8d0bf26fa8fb"
+  },
+  "igreja-frontend/src/styles.css": {
+    "mtime": 1798633172.5813665,
+    "seen": 1798845246.06802,
+    "ast_hash": "17d2a0824a28dab7eb1817165b06cfab",
+    "semantic_hash": "17d2a0824a28dab7eb1817165b06cfab"
+  },
+  "igreja-frontend/tsconfig.app.json": {
+    "mtime": 1796857178.203091,
+    "seen": 1798845246.0680232,
+    "ast_hash": "29f821a68d363b73fb7ad01c47cd590c",
+    "semantic_hash": "29f821a68d363b73fb7ad01c47cd590c"
+  },
+  "igreja-frontend/tsconfig.json": {
+    "mtime": 1796857178.203035,
+    "seen": 1798845246.0680263,
+    "ast_hash": "2d5bfb99a94a9294924bd72329b45b12",
+    "semantic_hash": "2d5bfb99a94a9294924bd72329b45b12"
+  },
+  "igreja-frontend/tsconfig.spec.json": {
+    "mtime": 1796857178.2031403,
+    "seen": 1798845246.0680294,
+    "ast_hash": "4122f69ff0a9a00a4fb11e44ebf87a4e",
+    "semantic_hash": "4122f69ff0a9a00a4fb11e44ebf87a4e"
+  },
+  "iniciar.sh": {
+    "mtime": 1796923520.0650368,
+    "seen": 1798845246.0680325,
+    "ast_hash": "3b074297c97b2bd36c8b68112e36af67",
+    "semantic_hash": "3b074297c97b2bd36c8b68112e36af67"
+  },
+  "parar.sh": {
+    "mtime": 1796911643.051451,
+    "seen": 1798845246.0680356,
+    "ast_hash": "e3b25b523b0ee024d1763cad30ee106d",
+    "semantic_hash": "e3b25b523b0ee024d1763cad30ee106d"
+  },
+  "skills-lock.json": {
+    "mtime": 1798288498.3773613,
+    "seen": 1798845246.068039,
+    "ast_hash": "3d7594f7ccb592dd021fe27de7bcfa7d",
+    "semantic_hash": "3d7594f7ccb592dd021fe27de7bcfa7d"
+  },
+  ".agents/skills/caveman/SKILL.md": {
+    "mtime": 1798288498.3431215,
+    "seen": 1798845246.0680423,
+    "ast_hash": "56b2f9db32197569a4a53b69bd8e859d",
+    "semantic_hash": "56b2f9db32197569a4a53b69bd8e859d"
+  },
+  ".agents/skills/impeccable/SKILL.md": {
+    "mtime": 1798290014.7389407,
+    "seen": 1798845246.0680454,
+    "ast_hash": "ba4d2dcb5167130f724b2a411d3f91dc",
+    "semantic_hash": "ba4d2dcb5167130f724b2a411d3f91dc"
+  },
+  ".agents/skills/impeccable/reference/adapt.md": {
+    "mtime": 1798290014.740653,
+    "seen": 1798845246.0680482,
+    "ast_hash": "08d014cc7e564078a68ad5e0b31c1a7f",
+    "semantic_hash": "08d014cc7e564078a68ad5e0b31c1a7f"
+  },
+  ".agents/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1798290014.740653,
+    "seen": 1798845246.068051,
+    "ast_hash": "3ddd9497ad357d386a08d27e9e6e3f25",
+    "semantic_hash": "3ddd9497ad357d386a08d27e9e6e3f25"
+  },
+  ".agents/skills/impeccable/reference/android.md": {
+    "mtime": 1798290014.740653,
+    "seen": 1798845246.0680542,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": "a35783faf7effd696f24bdaafa6b5531"
+  },
+  ".agents/skills/impeccable/reference/animate.md": {
+    "mtime": 1798290014.740653,
+    "seen": 1798845246.0680573,
+    "ast_hash": "a9b5c87c4be0a95639abfd82e6fe3733",
+    "semantic_hash": "a9b5c87c4be0a95639abfd82e6fe3733"
+  },
+  ".agents/skills/impeccable/reference/audit.md": {
+    "mtime": 1798290014.740941,
+    "seen": 1798845246.0680604,
+    "ast_hash": "75c32c0ba9ee6bf5e7d9f5d3ed2a568c",
+    "semantic_hash": "75c32c0ba9ee6bf5e7d9f5d3ed2a568c"
+  },
+  ".agents/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1798290014.740941,
+    "seen": 1798845246.0680635,
+    "ast_hash": "ad8d0bf11d2b1f98654317d29bd8f55d",
+    "semantic_hash": "ad8d0bf11d2b1f98654317d29bd8f55d"
+  },
+  ".agents/skills/impeccable/reference/bolder.md": {
+    "mtime": 1798290014.740941,
+    "seen": 1798845246.0680664,
+    "ast_hash": "1c2ee4ba80cf22da0de56e81538f6728",
+    "semantic_hash": "1c2ee4ba80cf22da0de56e81538f6728"
+  },
+  ".agents/skills/impeccable/reference/clarify.md": {
+    "mtime": 1798290014.740941,
+    "seen": 1798845246.0680695,
+    "ast_hash": "413da6eb075a6c3ed05de43f760f3be8",
+    "semantic_hash": "413da6eb075a6c3ed05de43f760f3be8"
+  },
+  ".agents/skills/impeccable/reference/colorize.md": {
+    "mtime": 1798290014.740941,
+    "seen": 1798845246.0680726,
+    "ast_hash": "0bf2887698d75473acd5a5b0ccbe1d3e",
+    "semantic_hash": "0bf2887698d75473acd5a5b0ccbe1d3e"
+  },
+  ".agents/skills/impeccable/reference/component-review.md": {
+    "mtime": 1798290014.740941,
+    "seen": 1798845246.0680754,
+    "ast_hash": "6805984a39edac8cee39fbcb4e09e947",
+    "semantic_hash": "6805984a39edac8cee39fbcb4e09e947"
+  },
+  ".agents/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680785,
+    "ast_hash": "b43d108359043eda095fa2764de778d2",
+    "semantic_hash": "b43d108359043eda095fa2764de778d2"
+  },
+  ".agents/skills/impeccable/reference/craft.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680814,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": "9075911f45c58c15a720f8188b2738f4"
+  },
+  ".agents/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680845,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": "b0c8683cf6a81130c9d578d97d9d67ff"
+  },
+  ".agents/skills/impeccable/reference/critique.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680876,
+    "ast_hash": "690f1918fa0c0940a64572f99b2f970d",
+    "semantic_hash": "690f1918fa0c0940a64572f99b2f970d"
+  },
+  ".agents/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680907,
+    "ast_hash": "480c7e44392d4548a3765535559f0a6f",
+    "semantic_hash": "480c7e44392d4548a3765535559f0a6f"
+  },
+  ".agents/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680938,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": "bf13f296c12e365c99e1e23198c7d371"
+  },
+  ".agents/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680969,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": "1823c9e94669b688efe30a917d31f1a4"
+  },
+  ".agents/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0680997,
+    "ast_hash": "b64933a60525f03857db34a912dbb096",
+    "semantic_hash": "b64933a60525f03857db34a912dbb096"
+  },
+  ".agents/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0681028,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": "7108de46eaf10ff50fb309df92ae274f"
+  },
+  ".agents/skills/impeccable/reference/delight.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.068106,
+    "ast_hash": "4a4fb8494ddda3d2b4687b938209eb32",
+    "semantic_hash": "4a4fb8494ddda3d2b4687b938209eb32"
+  },
+  ".agents/skills/impeccable/reference/distill.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.0681088,
+    "ast_hash": "0b70876ee76768440ff8bbebb56a31cf",
+    "semantic_hash": "0b70876ee76768440ff8bbebb56a31cf"
+  },
+  ".agents/skills/impeccable/reference/doctor.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.068112,
+    "ast_hash": "aaea6201630ff25345c9481621a161b8",
+    "semantic_hash": "aaea6201630ff25345c9481621a161b8"
+  },
+  ".agents/skills/impeccable/reference/document.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.068115,
+    "ast_hash": "a65bbd9bef19737f4eb69162e4ed04c0",
+    "semantic_hash": "a65bbd9bef19737f4eb69162e4ed04c0"
+  },
+  ".agents/skills/impeccable/reference/extract.md": {
+    "mtime": 1798290014.742359,
+    "seen": 1798845246.068118,
+    "ast_hash": "88c7e517902f774f1f365d374d517cf4",
+    "semantic_hash": "88c7e517902f774f1f365d374d517cf4"
+  },
+  ".agents/skills/impeccable/reference/generate.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.0681212,
+    "ast_hash": "e8fe7849b58ed88650ebd3af09aa00c0",
+    "semantic_hash": "e8fe7849b58ed88650ebd3af09aa00c0"
+  },
+  ".agents/skills/impeccable/reference/harden.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.068124,
+    "ast_hash": "b6ec35879834a427c2d07be4ec040994",
+    "semantic_hash": "b6ec35879834a427c2d07be4ec040994"
+  },
+  ".agents/skills/impeccable/reference/hooks.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.068127,
+    "ast_hash": "ac5f4ab845891ad5a5b452971f09525a",
+    "semantic_hash": "ac5f4ab845891ad5a5b452971f09525a"
+  },
+  ".agents/skills/impeccable/reference/init.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.06813,
+    "ast_hash": "eb1843ac988af79127995c68139146ca",
+    "semantic_hash": "eb1843ac988af79127995c68139146ca"
+  },
+  ".agents/skills/impeccable/reference/ios.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.068133,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": "a8f56b5c246ad44e142853ef59a19039"
+  },
+  ".agents/skills/impeccable/reference/layout.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.0681362,
+    "ast_hash": "79a97025b1302ccf26a188a379c5b4bb",
+    "semantic_hash": "79a97025b1302ccf26a188a379c5b4bb"
+  },
+  ".agents/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.0681393,
+    "ast_hash": "883e1eabc3a123fb82b2dbb560774ba0",
+    "semantic_hash": "883e1eabc3a123fb82b2dbb560774ba0"
+  },
+  ".agents/skills/impeccable/reference/live.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.0681424,
+    "ast_hash": "70b5ca3f17f02f86aa43a479b6179bd2",
+    "semantic_hash": "70b5ca3f17f02f86aa43a479b6179bd2"
+  },
+  ".agents/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.0681455,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": "bf63bc740b342576279715f35922daad"
+  },
+  ".agents/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1798290014.7429414,
+    "seen": 1798845246.0681484,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": "9536e656c3fab5a8d85f1dcde6df45aa"
+  },
+  ".agents/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1798290014.7439413,
+    "seen": 1798845246.0681512,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": "09353e7df8b71096238a1d18c6fbfe44"
+  },
+  ".agents/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1798290014.7439413,
+    "seen": 1798845246.0681543,
+    "ast_hash": "be2cb6d57707e4cbe716629cbcea3fda",
+    "semantic_hash": "be2cb6d57707e4cbe716629cbcea3fda"
+  },
+  ".agents/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1798290014.7439413,
+    "seen": 1798845246.0681574,
+    "ast_hash": "f77009a382400c309a2f7d9fbe7624ec",
+    "semantic_hash": "f77009a382400c309a2f7d9fbe7624ec"
+  },
+  ".agents/skills/impeccable/reference/new-work.md": {
+    "mtime": 1798290014.7539427,
+    "seen": 1798845246.0681605,
+    "ast_hash": "23a5d3fc0ba1ca4de1ebad3a42aade61",
+    "semantic_hash": "23a5d3fc0ba1ca4de1ebad3a42aade61"
+  },
+  ".agents/skills/impeccable/reference/onboard.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681636,
+    "ast_hash": "e9a6135477c9e1ea0610ba4b30fcf4b9",
+    "semantic_hash": "e9a6135477c9e1ea0610ba4b30fcf4b9"
+  },
+  ".agents/skills/impeccable/reference/operate.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681667,
+    "ast_hash": "651053f79880fff4724fe483875083ea",
+    "semantic_hash": "651053f79880fff4724fe483875083ea"
+  },
+  ".agents/skills/impeccable/reference/optimize.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681698,
+    "ast_hash": "1f3f0852bbbf56f90dc547d00894dd76",
+    "semantic_hash": "1f3f0852bbbf56f90dc547d00894dd76"
+  },
+  ".agents/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681727,
+    "ast_hash": "d295de2156c17ea720a786c595aea666",
+    "semantic_hash": "d295de2156c17ea720a786c595aea666"
+  },
+  ".agents/skills/impeccable/reference/polish.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681756,
+    "ast_hash": "45f15549114279b3d201a061fa2fc87f",
+    "semantic_hash": "45f15549114279b3d201a061fa2fc87f"
+  },
+  ".agents/skills/impeccable/reference/quieter.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681787,
+    "ast_hash": "503ee79d3a9f093fa62b616d40bbc850",
+    "semantic_hash": "503ee79d3a9f093fa62b616d40bbc850"
+  },
+  ".agents/skills/impeccable/reference/region-map.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681818,
+    "ast_hash": "fbedb05ecee2abb30af4c473de67c343",
+    "semantic_hash": "fbedb05ecee2abb30af4c473de67c343"
+  },
+  ".agents/skills/impeccable/reference/routing.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681849,
+    "ast_hash": "ad0c995f40f3599e0d53b5683ed11b60",
+    "semantic_hash": "ad0c995f40f3599e0d53b5683ed11b60"
+  },
+  ".agents/skills/impeccable/reference/shape.md": {
+    "mtime": 1798290014.754943,
+    "seen": 1798845246.0681877,
+    "ast_hash": "76d860c1bf95024fa48839a484b408eb",
+    "semantic_hash": "76d860c1bf95024fa48839a484b408eb"
+  },
+  ".agents/skills/impeccable/reference/typeset.md": {
+    "mtime": 1798290014.7559428,
+    "seen": 1798845246.0681908,
+    "ast_hash": "54b0c80ba852f913465605a09679ecbc",
+    "semantic_hash": "54b0c80ba852f913465605a09679ecbc"
+  },
+  ".agents/skills/impeccable/reference/visualize.md": {
+    "mtime": 1798290014.7559428,
+    "seen": 1798845246.0681937,
+    "ast_hash": "b51bae52e2a3f8cfba95c07504f5635a",
+    "semantic_hash": "b51bae52e2a3f8cfba95c07504f5635a"
+  },
+  ".agents/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1798290014.756943,
+    "seen": 1798845246.0681968,
+    "ast_hash": "565c48de46da62bf9ec903408f7b31b9",
+    "semantic_hash": "565c48de46da62bf9ec903408f7b31b9"
+  },
+  ".github/agents/impeccable-asset-producer.agent.md": {
+    "mtime": 1798290014.7759454,
+    "seen": 1798845246.0681999,
+    "ast_hash": "ab9de5ef005d0486e71ae33b8e82de87",
+    "semantic_hash": "ab9de5ef005d0486e71ae33b8e82de87"
+  },
+  ".github/agents/impeccable-documenter.agent.md": {
+    "mtime": 1798290014.7759454,
+    "seen": 1798845246.068203,
+    "ast_hash": "ad73b74aef70a24a18d0e6baf2c4160c",
+    "semantic_hash": "ad73b74aef70a24a18d0e6baf2c4160c"
+  },
+  ".github/agents/impeccable-finish-reviewer.agent.md": {
+    "mtime": 1798290014.7759454,
+    "seen": 1798845246.068206,
+    "ast_hash": "b7501077c6e7d2e8d526730b7970d829",
+    "semantic_hash": "b7501077c6e7d2e8d526730b7970d829"
+  },
+  ".github/agents/impeccable-manual-edit-applier.agent.md": {
+    "mtime": 1798290014.7769456,
+    "seen": 1798845246.0682092,
+    "ast_hash": "b27eb9f26a64195b7b2717b2a9f6659a",
+    "semantic_hash": "b27eb9f26a64195b7b2717b2a9f6659a"
+  },
+  ".github/agents/impeccable-motion-reviewer.agent.md": {
+    "mtime": 1798290014.7769456,
+    "seen": 1798845246.0682123,
+    "ast_hash": "60997063187d7bd599e7f3ca5ff0e7b4",
+    "semantic_hash": "60997063187d7bd599e7f3ca5ff0e7b4"
+  },
+  ".github/copilot-instructions.md": {
+    "mtime": 1797627002.8059316,
+    "seen": 1798845246.0682154,
+    "ast_hash": "05fdb49e5ef90a3e8b36d968027c0ebe",
+    "semantic_hash": "05fdb49e5ef90a3e8b36d968027c0ebe"
+  },
+  ".github/skills/impeccable/SKILL.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682185,
+    "ast_hash": "535c648a5ccdb0b54c4eb731447713a8",
+    "semantic_hash": "535c648a5ccdb0b54c4eb731447713a8"
+  },
+  ".github/skills/impeccable/reference/adapt.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682213,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": "76a596530d5528d55b95382c6a90cc69"
+  },
+  ".github/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682242,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": "63b8e2f62a50991cf30b0ce7417ab4ff"
+  },
+  ".github/skills/impeccable/reference/android.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682273,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": "a35783faf7effd696f24bdaafa6b5531"
+  },
+  ".github/skills/impeccable/reference/animate.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682304,
+    "ast_hash": "f23edea07630b7cd1d714ce1cc7f6c6f",
+    "semantic_hash": "f23edea07630b7cd1d714ce1cc7f6c6f"
+  },
+  ".github/skills/impeccable/reference/audit.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682335,
+    "ast_hash": "d2d26924918eba0793365c1bb591e6ec",
+    "semantic_hash": "d2d26924918eba0793365c1bb591e6ec"
+  },
+  ".github/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682366,
+    "ast_hash": "a3b46ae7f85dcce450615af0630c0b87",
+    "semantic_hash": "a3b46ae7f85dcce450615af0630c0b87"
+  },
+  ".github/skills/impeccable/reference/bolder.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682395,
+    "ast_hash": "2a3cfe0ca862f20563537f770384f695",
+    "semantic_hash": "2a3cfe0ca862f20563537f770384f695"
+  },
+  ".github/skills/impeccable/reference/clarify.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682428,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": "3f9b6ded202ec0b912807451daaf1d5c"
+  },
+  ".github/skills/impeccable/reference/colorize.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682456,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": "99e051670d4153052b96ee844008d012"
+  },
+  ".github/skills/impeccable/reference/component-review.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682497,
+    "ast_hash": "b2551fcc1732b89df777988a0c9369af",
+    "semantic_hash": "b2551fcc1732b89df777988a0c9369af"
+  },
+  ".github/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682535,
+    "ast_hash": "f70d4ea25d9f81241a3978b40bab73a8",
+    "semantic_hash": "f70d4ea25d9f81241a3978b40bab73a8"
+  },
+  ".github/skills/impeccable/reference/craft.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682554,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": "9075911f45c58c15a720f8188b2738f4"
+  },
+  ".github/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1798290014.7601914,
+    "seen": 1798845246.0682576,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": "b0c8683cf6a81130c9d578d97d9d67ff"
+  },
+  ".github/skills/impeccable/reference/critique.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.0682611,
+    "ast_hash": "b7c1327e1a8715eb5f78f68d57a841e9",
+    "semantic_hash": "b7c1327e1a8715eb5f78f68d57a841e9"
+  },
+  ".github/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.0682654,
+    "ast_hash": "c6e53d27bcddccb039f388926927e542",
+    "semantic_hash": "c6e53d27bcddccb039f388926927e542"
+  },
+  ".github/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.068269,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": "bf13f296c12e365c99e1e23198c7d371"
+  },
+  ".github/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.0682738,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": "1823c9e94669b688efe30a917d31f1a4"
+  },
+  ".github/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.068277,
+    "ast_hash": "b64933a60525f03857db34a912dbb096",
+    "semantic_hash": "b64933a60525f03857db34a912dbb096"
+  },
+  ".github/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.06828,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": "7108de46eaf10ff50fb309df92ae274f"
+  },
+  ".github/skills/impeccable/reference/delight.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.068283,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": "e10166bb38cadd52ee69fb78226e1322"
+  },
+  ".github/skills/impeccable/reference/distill.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.0682862,
+    "ast_hash": "561e4a168ffd6c5dab2b09176b854418",
+    "semantic_hash": "561e4a168ffd6c5dab2b09176b854418"
+  },
+  ".github/skills/impeccable/reference/doctor.md": {
+    "mtime": 1798290014.7609437,
+    "seen": 1798845246.0682893,
+    "ast_hash": "2ff3170d4fc8699678acbfea24d2a56c",
+    "semantic_hash": "2ff3170d4fc8699678acbfea24d2a56c"
+  },
+  ".github/skills/impeccable/reference/document.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0682929,
+    "ast_hash": "0a65c4646bfb3db63070d42bdcd73d60",
+    "semantic_hash": "0a65c4646bfb3db63070d42bdcd73d60"
+  },
+  ".github/skills/impeccable/reference/extract.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.068296,
+    "ast_hash": "b8e7a7c21497d09a396b8d477092ce06",
+    "semantic_hash": "b8e7a7c21497d09a396b8d477092ce06"
+  },
+  ".github/skills/impeccable/reference/generate.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0682993,
+    "ast_hash": "6d2f04e8e101db56832d372eba7dcd22",
+    "semantic_hash": "6d2f04e8e101db56832d372eba7dcd22"
+  },
+  ".github/skills/impeccable/reference/harden.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0683033,
+    "ast_hash": "1557ee156f4e72bf58b6759f53ce8d15",
+    "semantic_hash": "1557ee156f4e72bf58b6759f53ce8d15"
+  },
+  ".github/skills/impeccable/reference/hooks.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0683067,
+    "ast_hash": "d4e751465f01e62d0020949c34949f1a",
+    "semantic_hash": "d4e751465f01e62d0020949c34949f1a"
+  },
+  ".github/skills/impeccable/reference/init.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0683103,
+    "ast_hash": "98c876f4ff7b06cfbdf2bd304411833d",
+    "semantic_hash": "98c876f4ff7b06cfbdf2bd304411833d"
+  },
+  ".github/skills/impeccable/reference/ios.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0683138,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": "a8f56b5c246ad44e142853ef59a19039"
+  },
+  ".github/skills/impeccable/reference/layout.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.068317,
+    "ast_hash": "e1a543ab19af7c7787ed56faeb590dfc",
+    "semantic_hash": "e1a543ab19af7c7787ed56faeb590dfc"
+  },
+  ".github/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0683212,
+    "ast_hash": "719686b42db393bd806958d2ea028e8d",
+    "semantic_hash": "719686b42db393bd806958d2ea028e8d"
+  },
+  ".github/skills/impeccable/reference/live.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.068325,
+    "ast_hash": "4a5bbdfa355989978cc9cf3a105eebbf",
+    "semantic_hash": "4a5bbdfa355989978cc9cf3a105eebbf"
+  },
+  ".github/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1798290014.7619436,
+    "seen": 1798845246.0683296,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": "bf63bc740b342576279715f35922daad"
+  },
+  ".github/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.068333,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": "9536e656c3fab5a8d85f1dcde6df45aa"
+  },
+  ".github/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.068336,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": "09353e7df8b71096238a1d18c6fbfe44"
+  },
+  ".github/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683398,
+    "ast_hash": "df7e560581bae287c531792e565ad6da",
+    "semantic_hash": "df7e560581bae287c531792e565ad6da"
+  },
+  ".github/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683439,
+    "ast_hash": "29de93c9fe2441e22df3a03afd7cc450",
+    "semantic_hash": "29de93c9fe2441e22df3a03afd7cc450"
+  },
+  ".github/skills/impeccable/reference/new-work.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683477,
+    "ast_hash": "f2b411af2d96f88ccc7d1ddbd09da7cb",
+    "semantic_hash": "f2b411af2d96f88ccc7d1ddbd09da7cb"
+  },
+  ".github/skills/impeccable/reference/onboard.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683517,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": "badcc50f59e81322f34e4fe4c79a0cce"
+  },
+  ".github/skills/impeccable/reference/operate.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683558,
+    "ast_hash": "651053f79880fff4724fe483875083ea",
+    "semantic_hash": "651053f79880fff4724fe483875083ea"
+  },
+  ".github/skills/impeccable/reference/optimize.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683587,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": "48dbe58f2cf191c53377c141218d8f83"
+  },
+  ".github/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683606,
+    "ast_hash": "9c03b65fc46e1ede62d081535563cd7f",
+    "semantic_hash": "9c03b65fc46e1ede62d081535563cd7f"
+  },
+  ".github/skills/impeccable/reference/polish.md": {
+    "mtime": 1798290014.7629437,
+    "seen": 1798845246.0683625,
+    "ast_hash": "71582374955eb627627234c0986bf57d",
+    "semantic_hash": "71582374955eb627627234c0986bf57d"
+  },
+  ".github/skills/impeccable/reference/quieter.md": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.068366,
+    "ast_hash": "f6d7efe2298287be385b3511c1915eed",
+    "semantic_hash": "f6d7efe2298287be385b3511c1915eed"
+  },
+  ".github/skills/impeccable/reference/region-map.md": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0683706,
+    "ast_hash": "6800fb0d3a6c46ca1032114029e2bb3d",
+    "semantic_hash": "6800fb0d3a6c46ca1032114029e2bb3d"
+  },
+  ".github/skills/impeccable/reference/routing.md": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0683742,
+    "ast_hash": "687a718f042f273e2eb08fb3f32a5f9a",
+    "semantic_hash": "687a718f042f273e2eb08fb3f32a5f9a"
+  },
+  ".github/skills/impeccable/reference/shape.md": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0683775,
+    "ast_hash": "76d860c1bf95024fa48839a484b408eb",
+    "semantic_hash": "76d860c1bf95024fa48839a484b408eb"
+  },
+  ".github/skills/impeccable/reference/typeset.md": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0683806,
+    "ast_hash": "62ac49f03d4ded3543dd3ee2d6eff29c",
+    "semantic_hash": "62ac49f03d4ded3543dd3ee2d6eff29c"
+  },
+  ".github/skills/impeccable/reference/visualize.md": {
+    "mtime": 1798290014.763944,
+    "seen": 1798845246.0683844,
+    "ast_hash": "93d3140a464aa92feb774058f8f66e99",
+    "semantic_hash": "93d3140a464aa92feb774058f8f66e99"
+  },
+  ".github/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1798290014.7659442,
+    "seen": 1798845246.0683866,
+    "ast_hash": "565c48de46da62bf9ec903408f7b31b9",
+    "semantic_hash": "565c48de46da62bf9ec903408f7b31b9"
+  },
+  ".impeccable/brief-brasa.md": {
+    "mtime": 1798387312.8629305,
+    "seen": 1798845246.0683885,
+    "ast_hash": "4c8321c7b7bfe32f96ce0b3e5c3846a9",
+    "semantic_hash": "4c8321c7b7bfe32f96ce0b3e5c3846a9"
+  },
+  ".impeccable/surfaces/dashboard.md": {
+    "mtime": 1798387326.0549726,
+    "seen": 1798845246.068391,
+    "ast_hash": "d1d5c0a5614939dc9aa12e4fbc8531fb",
+    "semantic_hash": "d1d5c0a5614939dc9aa12e4fbc8531fb"
+  },
+  ".opencode/commands/impeccable.md": {
+    "mtime": 1798290014.778343,
+    "seen": 1798845246.0683956,
+    "ast_hash": "a10065c2db891d9e52cc2a3500a534f0",
+    "semantic_hash": "a10065c2db891d9e52cc2a3500a534f0"
+  },
+  ".opencode/skills/banner-design/SKILL.md": {
+    "mtime": 1797626578.7944283,
+    "seen": 1798845246.0683985,
+    "ast_hash": "aaf11854e0f8233bb53282699334164e",
+    "semantic_hash": "aaf11854e0f8233bb53282699334164e"
+  },
+  ".opencode/skills/banner-design/references/banner-sizes-and-styles.md": {
+    "mtime": 1797626578.794147,
+    "seen": 1798845246.0684006,
+    "ast_hash": "2581cbdf098909b898471bea6adabff6",
+    "semantic_hash": "2581cbdf098909b898471bea6adabff6"
+  },
+  ".opencode/skills/brand/SKILL.md": {
+    "mtime": 1797626578.7991545,
+    "seen": 1798845246.0684028,
+    "ast_hash": "7d771c480a628d8abdd2749d1893c7ab",
+    "semantic_hash": "7d771c480a628d8abdd2749d1893c7ab"
+  },
+  ".opencode/skills/brand/references/approval-checklist.md": {
+    "mtime": 1797626578.7968688,
+    "seen": 1798845246.0684047,
+    "ast_hash": "8cedb5a9d3ddff0d5f7d98affd1fadfc",
+    "semantic_hash": "8cedb5a9d3ddff0d5f7d98affd1fadfc"
+  },
+  ".opencode/skills/brand/references/asset-organization.md": {
+    "mtime": 1797626578.7978024,
+    "seen": 1798845246.0684063,
+    "ast_hash": "8c359aaccb0d5f5a9c0daed9128fd9e9",
+    "semantic_hash": "8c359aaccb0d5f5a9c0daed9128fd9e9"
+  },
+  ".opencode/skills/brand/references/brand-guideline-template.md": {
+    "mtime": 1797626578.7980766,
+    "seen": 1798845246.068408,
+    "ast_hash": "40aadbb3eb6b82efb9c933951cdfe632",
+    "semantic_hash": "40aadbb3eb6b82efb9c933951cdfe632"
+  },
+  ".opencode/skills/brand/references/color-palette-management.md": {
+    "mtime": 1797626578.7974167,
+    "seen": 1798845246.0684104,
+    "ast_hash": "b7e3dc308cfc2e65bd94ecf85fb580e7",
+    "semantic_hash": "b7e3dc308cfc2e65bd94ecf85fb580e7"
+  },
+  ".opencode/skills/brand/references/consistency-checklist.md": {
+    "mtime": 1797626578.7976186,
+    "seen": 1798845246.0684128,
+    "ast_hash": "e0be65fe750959b397a96d72ee939ebc",
+    "semantic_hash": "e0be65fe750959b397a96d72ee939ebc"
+  },
+  ".opencode/skills/brand/references/logo-usage-rules.md": {
+    "mtime": 1797626578.7970335,
+    "seen": 1798845246.0684147,
+    "ast_hash": "03cb4cb2d302a9e827fceeff93b4186a",
+    "semantic_hash": "03cb4cb2d302a9e827fceeff93b4186a"
+  },
+  ".opencode/skills/brand/references/messaging-framework.md": {
+    "mtime": 1797626578.798719,
+    "seen": 1798845246.0684168,
+    "ast_hash": "9390c33e1c7ddb04a39528aa5872f85f",
+    "semantic_hash": "9390c33e1c7ddb04a39528aa5872f85f"
+  },
+  ".opencode/skills/brand/references/typography-specifications.md": {
+    "mtime": 1797626578.7985327,
+    "seen": 1798845246.0684183,
+    "ast_hash": "bc5d6e2d497b8aa2d3110de1d8463276",
+    "semantic_hash": "bc5d6e2d497b8aa2d3110de1d8463276"
+  },
+  ".opencode/skills/brand/references/update.md": {
+    "mtime": 1797626578.7988896,
+    "seen": 1798845246.0684202,
+    "ast_hash": "14b943f767980c2675e19008209d9eac",
+    "semantic_hash": "14b943f767980c2675e19008209d9eac"
+  },
+  ".opencode/skills/brand/references/visual-identity.md": {
+    "mtime": 1797626578.7983372,
+    "seen": 1798845246.068424,
+    "ast_hash": "0ada28b9a2e03da7fe50b95f3318f4de",
+    "semantic_hash": "0ada28b9a2e03da7fe50b95f3318f4de"
+  },
+  ".opencode/skills/brand/references/voice-framework.md": {
+    "mtime": 1797626578.7972174,
+    "seen": 1798845246.0684283,
+    "ast_hash": "05b79e16c373850ea5e94e0977856dbc",
+    "semantic_hash": "05b79e16c373850ea5e94e0977856dbc"
+  },
+  ".opencode/skills/brand/templates/brand-guidelines-starter.md": {
+    "mtime": 1797626578.799575,
+    "seen": 1798845246.0684316,
+    "ast_hash": "f7a5da16b17f9792a93270626d97a978",
+    "semantic_hash": "f7a5da16b17f9792a93270626d97a978"
+  },
+  ".opencode/skills/design-system/SKILL.md": {
+    "mtime": 1797626578.8184235,
+    "seen": 1798845246.0684357,
+    "ast_hash": "399b2e5ffbeac0bc777882e340245be9",
+    "semantic_hash": "399b2e5ffbeac0bc777882e340245be9"
+  },
+  ".opencode/skills/design-system/references/component-specs.md": {
+    "mtime": 1797626578.8172817,
+    "seen": 1798845246.0684397,
+    "ast_hash": "4b96207671408be2dac5b13c9e31f5bd",
+    "semantic_hash": "4b96207671408be2dac5b13c9e31f5bd"
+  },
+  ".opencode/skills/design-system/references/component-tokens.md": {
+    "mtime": 1797626578.8174942,
+    "seen": 1798845246.0684435,
+    "ast_hash": "c66d6ccb3240d4eba923891a2fdb3b58",
+    "semantic_hash": "c66d6ccb3240d4eba923891a2fdb3b58"
+  },
+  ".opencode/skills/design-system/references/primitive-tokens.md": {
+    "mtime": 1797626578.8169165,
+    "seen": 1798845246.068447,
+    "ast_hash": "7ebd68b0dfab8c9df2f22d85a3022e09",
+    "semantic_hash": "7ebd68b0dfab8c9df2f22d85a3022e09"
+  },
+  ".opencode/skills/design-system/references/semantic-tokens.md": {
+    "mtime": 1797626578.817692,
+    "seen": 1798845246.0684516,
+    "ast_hash": "c7078e566f78cb07696a158fa6746f54",
+    "semantic_hash": "c7078e566f78cb07696a158fa6746f54"
+  },
+  ".opencode/skills/design-system/references/states-and-variants.md": {
+    "mtime": 1797626578.8180907,
+    "seen": 1798845246.068454,
+    "ast_hash": "ff0c751bff96625c6780ae076ed4558d",
+    "semantic_hash": "ff0c751bff96625c6780ae076ed4558d"
+  },
+  ".opencode/skills/design-system/references/tailwind-integration.md": {
+    "mtime": 1797626578.8178744,
+    "seen": 1798845246.068456,
+    "ast_hash": "d111e6c9b42fc6c83e353be65f1e7380",
+    "semantic_hash": "d111e6c9b42fc6c83e353be65f1e7380"
+  },
+  ".opencode/skills/design-system/references/token-architecture.md": {
+    "mtime": 1797626578.8171046,
+    "seen": 1798845246.0684578,
+    "ast_hash": "b63bc63526a343c95a7401aa17ec24fb",
+    "semantic_hash": "b63bc63526a343c95a7401aa17ec24fb"
+  },
+  ".opencode/skills/design/SKILL.md": {
+    "mtime": 1797626578.8102596,
+    "seen": 1798845246.0684595,
+    "ast_hash": "d61b2326528cef1f0a8802c473840aa7",
+    "semantic_hash": "d61b2326528cef1f0a8802c473840aa7"
+  },
+  ".opencode/skills/design/references/banner-sizes-and-styles.md": {
+    "mtime": 1797626578.8071456,
+    "seen": 1798845246.0684621,
+    "ast_hash": "2581cbdf098909b898471bea6adabff6",
+    "semantic_hash": "2581cbdf098909b898471bea6adabff6"
+  },
+  ".opencode/skills/design/references/cip-deliverable-guide.md": {
+    "mtime": 1797626578.808418,
+    "seen": 1798845246.0684662,
+    "ast_hash": "529d95a6ced350448cff5c2c994adaf6",
+    "semantic_hash": "529d95a6ced350448cff5c2c994adaf6"
+  },
+  ".opencode/skills/design/references/cip-design.md": {
+    "mtime": 1797626578.8073103,
+    "seen": 1798845246.0684695,
+    "ast_hash": "0c7a987fa779a7058a26b92aba5c1e8c",
+    "semantic_hash": "0c7a987fa779a7058a26b92aba5c1e8c"
+  },
+  ".opencode/skills/design/references/cip-prompt-engineering.md": {
+    "mtime": 1797626578.8065832,
+    "seen": 1798845246.0684736,
+    "ast_hash": "71a93064bf55486c3d3bbbfa512db516",
+    "semantic_hash": "71a93064bf55486c3d3bbbfa512db516"
+  },
+  ".opencode/skills/design/references/cip-style-guide.md": {
+    "mtime": 1797626578.8088539,
+    "seen": 1798845246.0684767,
+    "ast_hash": "45ddddcc2633526b10d3936407a37fdb",
+    "semantic_hash": "45ddddcc2633526b10d3936407a37fdb"
+  },
+  ".opencode/skills/design/references/design-routing.md": {
+    "mtime": 1797626578.8080413,
+    "seen": 1798845246.0684807,
+    "ast_hash": "fb2836b233f4a1a538fcf515d7746d6d",
+    "semantic_hash": "fb2836b233f4a1a538fcf515d7746d6d"
+  },
+  ".opencode/skills/design/references/icon-design.md": {
+    "mtime": 1797626578.8067992,
+    "seen": 1798845246.0684838,
+    "ast_hash": "629ff5002717b909f53363f5cb1cfd28",
+    "semantic_hash": "629ff5002717b909f53363f5cb1cfd28"
+  },
+  ".opencode/skills/design/references/logo-color-psychology.md": {
+    "mtime": 1797626578.8092268,
+    "seen": 1798845246.0684872,
+    "ast_hash": "c16a5c2f71bca6dffe5be145fb8e1cb4",
+    "semantic_hash": "c16a5c2f71bca6dffe5be145fb8e1cb4"
+  },
+  ".opencode/skills/design/references/logo-design.md": {
+    "mtime": 1797626578.807871,
+    "seen": 1798845246.0684907,
+    "ast_hash": "ddf37c8f5fb996f86e11052bbe55e2c5",
+    "semantic_hash": "ddf37c8f5fb996f86e11052bbe55e2c5"
+  },
+  ".opencode/skills/design/references/logo-prompt-engineering.md": {
+    "mtime": 1797626578.8063529,
+    "seen": 1798845246.068494,
+    "ast_hash": "f2efe3315b1b88e32e3a46f76f00e975",
+    "semantic_hash": "f2efe3315b1b88e32e3a46f76f00e975"
+  },
+  ".opencode/skills/design/references/logo-style-guide.md": {
+    "mtime": 1797626578.809036,
+    "seen": 1798845246.0684986,
+    "ast_hash": "87c13758b7b6ee686d46dd1ad444a3d0",
+    "semantic_hash": "87c13758b7b6ee686d46dd1ad444a3d0"
+  },
+  ".opencode/skills/design/references/slides-copywriting-formulas.md": {
+    "mtime": 1797626578.8069777,
+    "seen": 1798845246.0685017,
+    "ast_hash": "cc6e52e1363e4df1bb56365444dc0f64",
+    "semantic_hash": "cc6e52e1363e4df1bb56365444dc0f64"
+  },
+  ".opencode/skills/design/references/slides-create.md": {
+    "mtime": 1797626578.8098893,
+    "seen": 1798845246.0685048,
+    "ast_hash": "0c134b4ddc19a2be22f8e378e954cf29",
+    "semantic_hash": "0c134b4ddc19a2be22f8e378e954cf29"
+  },
+  ".opencode/skills/design/references/slides-html-template.md": {
+    "mtime": 1797626578.80749,
+    "seen": 1798845246.068508,
+    "ast_hash": "8240be541e1fa33ed5a1e6f3a6f56525",
+    "semantic_hash": "8240be541e1fa33ed5a1e6f3a6f56525"
+  },
+  ".opencode/skills/design/references/slides-layout-patterns.md": {
+    "mtime": 1797626578.8076944,
+    "seen": 1798845246.068511,
+    "ast_hash": "1fc25584d384bb44ca077016a7481109",
+    "semantic_hash": "1fc25584d384bb44ca077016a7481109"
+  },
+  ".opencode/skills/design/references/slides-strategies.md": {
+    "mtime": 1797626578.8096654,
+    "seen": 1798845246.068514,
+    "ast_hash": "1fb116496c22dc3e9ca8a44f86b219bb",
+    "semantic_hash": "1fb116496c22dc3e9ca8a44f86b219bb"
+  },
+  ".opencode/skills/design/references/slides.md": {
+    "mtime": 1797626578.808661,
+    "seen": 1798845246.0685172,
+    "ast_hash": "6c72659c3af2cdb7df76827cdfff8c2c",
+    "semantic_hash": "6c72659c3af2cdb7df76827cdfff8c2c"
+  },
+  ".opencode/skills/design/references/social-photos-design.md": {
+    "mtime": 1797626578.8094387,
+    "seen": 1798845246.0685203,
+    "ast_hash": "e4df69abcf5c9d57a219b0e264b699be",
+    "semantic_hash": "e4df69abcf5c9d57a219b0e264b699be"
+  },
+  ".opencode/skills/igreja-financeiro.md": {
+    "mtime": 1797623901.949007,
+    "seen": 1798845246.0685232,
+    "ast_hash": "995b91b71f5bcd82ef250dc318911b95",
+    "semantic_hash": "995b91b71f5bcd82ef250dc318911b95"
+  },
+  ".opencode/skills/impeccable/SKILL.md": {
+    "mtime": 1798290014.7669444,
+    "seen": 1798845246.0685263,
+    "ast_hash": "ab8ae09778eab05596ecf7871ee92933",
+    "semantic_hash": "ab8ae09778eab05596ecf7871ee92933"
+  },
+  ".opencode/skills/impeccable/reference/adapt.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685294,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": "76a596530d5528d55b95382c6a90cc69"
+  },
+  ".opencode/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685325,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": "63b8e2f62a50991cf30b0ce7417ab4ff"
+  },
+  ".opencode/skills/impeccable/reference/android.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685358,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": "a35783faf7effd696f24bdaafa6b5531"
+  },
+  ".opencode/skills/impeccable/reference/animate.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.068539,
+    "ast_hash": "8c429eb49ff914d396ab295c8c8e21a1",
+    "semantic_hash": "8c429eb49ff914d396ab295c8c8e21a1"
+  },
+  ".opencode/skills/impeccable/reference/audit.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685463,
+    "ast_hash": "ea37e90bc6a0b8e817918dcf684abdad",
+    "semantic_hash": "ea37e90bc6a0b8e817918dcf684abdad"
+  },
+  ".opencode/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685494,
+    "ast_hash": "40ac9420e1a43d04a5b9c824eba3badc",
+    "semantic_hash": "40ac9420e1a43d04a5b9c824eba3badc"
+  },
+  ".opencode/skills/impeccable/reference/bolder.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685525,
+    "ast_hash": "0419091dd80964c1f1d66cf01c278b50",
+    "semantic_hash": "0419091dd80964c1f1d66cf01c278b50"
+  },
+  ".opencode/skills/impeccable/reference/clarify.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.0685558,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": "3f9b6ded202ec0b912807451daaf1d5c"
+  },
+  ".opencode/skills/impeccable/reference/colorize.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.068559,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": "99e051670d4153052b96ee844008d012"
+  },
+  ".opencode/skills/impeccable/reference/component-review.md": {
+    "mtime": 1798290014.7687588,
+    "seen": 1798845246.068562,
+    "ast_hash": "d4da6edf19f0236e34d322667bdec7d4",
+    "semantic_hash": "d4da6edf19f0236e34d322667bdec7d4"
+  },
+  ".opencode/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.068565,
+    "ast_hash": "8f9806e6530bb136b7075f904af70358",
+    "semantic_hash": "8f9806e6530bb136b7075f904af70358"
+  },
+  ".opencode/skills/impeccable/reference/craft.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.068568,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": "9075911f45c58c15a720f8188b2738f4"
+  },
+  ".opencode/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.068571,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": "b0c8683cf6a81130c9d578d97d9d67ff"
+  },
+  ".opencode/skills/impeccable/reference/critique.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.0685742,
+    "ast_hash": "904b2b29138c243cedee0da19b50e2c4",
+    "semantic_hash": "904b2b29138c243cedee0da19b50e2c4"
+  },
+  ".opencode/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.0685773,
+    "ast_hash": "df58b69dbf86dfbeca085e9a7e40b33a",
+    "semantic_hash": "df58b69dbf86dfbeca085e9a7e40b33a"
+  },
+  ".opencode/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.0685804,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": "bf13f296c12e365c99e1e23198c7d371"
+  },
+  ".opencode/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.0685837,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": "1823c9e94669b688efe30a917d31f1a4"
+  },
+  ".opencode/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.0685868,
+    "ast_hash": "b64933a60525f03857db34a912dbb096",
+    "semantic_hash": "b64933a60525f03857db34a912dbb096"
+  },
+  ".opencode/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.06859,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": "7108de46eaf10ff50fb309df92ae274f"
+  },
+  ".opencode/skills/impeccable/reference/delight.md": {
+    "mtime": 1798290014.7689445,
+    "seen": 1798845246.0685933,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": "e10166bb38cadd52ee69fb78226e1322"
+  },
+  ".opencode/skills/impeccable/reference/distill.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.068596,
+    "ast_hash": "3abe6adc51a5fc05e491f1cd564acd33",
+    "semantic_hash": "3abe6adc51a5fc05e491f1cd564acd33"
+  },
+  ".opencode/skills/impeccable/reference/doctor.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.068599,
+    "ast_hash": "ddf0fe4938b6c8be8e28fa5883af4c9c",
+    "semantic_hash": "ddf0fe4938b6c8be8e28fa5883af4c9c"
+  },
+  ".opencode/skills/impeccable/reference/document.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.068602,
+    "ast_hash": "2d1f472acc7c37a2d1ae5c8c6cec0bea",
+    "semantic_hash": "2d1f472acc7c37a2d1ae5c8c6cec0bea"
+  },
+  ".opencode/skills/impeccable/reference/extract.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686052,
+    "ast_hash": "52e9e4479fdd7dacded480910eba7587",
+    "semantic_hash": "52e9e4479fdd7dacded480910eba7587"
+  },
+  ".opencode/skills/impeccable/reference/generate.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686083,
+    "ast_hash": "6628becadbc457d8e2686085371df6b8",
+    "semantic_hash": "6628becadbc457d8e2686085371df6b8"
+  },
+  ".opencode/skills/impeccable/reference/harden.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686114,
+    "ast_hash": "1557ee156f4e72bf58b6759f53ce8d15",
+    "semantic_hash": "1557ee156f4e72bf58b6759f53ce8d15"
+  },
+  ".opencode/skills/impeccable/reference/hooks.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686145,
+    "ast_hash": "5b68d3e705c18bbc3163b213867c883f",
+    "semantic_hash": "5b68d3e705c18bbc3163b213867c883f"
+  },
+  ".opencode/skills/impeccable/reference/init.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686176,
+    "ast_hash": "e87ab4dab6278ed97a8802bffdeb36b9",
+    "semantic_hash": "e87ab4dab6278ed97a8802bffdeb36b9"
+  },
+  ".opencode/skills/impeccable/reference/ios.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686204,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": "a8f56b5c246ad44e142853ef59a19039"
+  },
+  ".opencode/skills/impeccable/reference/layout.md": {
+    "mtime": 1798290014.7699447,
+    "seen": 1798845246.0686238,
+    "ast_hash": "26bcc9e1134cfbbc63aa46f611f11246",
+    "semantic_hash": "26bcc9e1134cfbbc63aa46f611f11246"
+  },
+  ".opencode/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686269,
+    "ast_hash": "d4d0aec3a132f25bff206a2e6c107f73",
+    "semantic_hash": "d4d0aec3a132f25bff206a2e6c107f73"
+  },
+  ".opencode/skills/impeccable/reference/live.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.06863,
+    "ast_hash": "858b83289d8095c947121dc965f5cb5a",
+    "semantic_hash": "858b83289d8095c947121dc965f5cb5a"
+  },
+  ".opencode/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.068633,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": "bf63bc740b342576279715f35922daad"
+  },
+  ".opencode/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686362,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": "9536e656c3fab5a8d85f1dcde6df45aa"
+  },
+  ".opencode/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686393,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": "09353e7df8b71096238a1d18c6fbfe44"
+  },
+  ".opencode/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686424,
+    "ast_hash": "2c715bc5c8cbe62c29e454ca4931c781",
+    "semantic_hash": "2c715bc5c8cbe62c29e454ca4931c781"
+  },
+  ".opencode/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686455,
+    "ast_hash": "67f0e618b920666abd231d5492dd71cc",
+    "semantic_hash": "67f0e618b920666abd231d5492dd71cc"
+  },
+  ".opencode/skills/impeccable/reference/new-work.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.068648,
+    "ast_hash": "2cdf5e61282a9826daa3181ac941865f",
+    "semantic_hash": "2cdf5e61282a9826daa3181ac941865f"
+  },
+  ".opencode/skills/impeccable/reference/onboard.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686512,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": "badcc50f59e81322f34e4fe4c79a0cce"
+  },
+  ".opencode/skills/impeccable/reference/operate.md": {
+    "mtime": 1798290014.7709448,
+    "seen": 1798845246.0686543,
+    "ast_hash": "651053f79880fff4724fe483875083ea",
+    "semantic_hash": "651053f79880fff4724fe483875083ea"
+  },
+  ".opencode/skills/impeccable/reference/optimize.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686574,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": "48dbe58f2cf191c53377c141218d8f83"
+  },
+  ".opencode/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686605,
+    "ast_hash": "70013131ac91d4201f23016bd39a700c",
+    "semantic_hash": "70013131ac91d4201f23016bd39a700c"
+  },
+  ".opencode/skills/impeccable/reference/polish.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686636,
+    "ast_hash": "5ff38be36c52960114490aeec9e7ea3a",
+    "semantic_hash": "5ff38be36c52960114490aeec9e7ea3a"
+  },
+  ".opencode/skills/impeccable/reference/quieter.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686667,
+    "ast_hash": "24e0cbea6256e38288df9971c1b81696",
+    "semantic_hash": "24e0cbea6256e38288df9971c1b81696"
+  },
+  ".opencode/skills/impeccable/reference/region-map.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686696,
+    "ast_hash": "3b6fdb8def369243cd71d6dfe1823b4d",
+    "semantic_hash": "3b6fdb8def369243cd71d6dfe1823b4d"
+  },
+  ".opencode/skills/impeccable/reference/routing.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686724,
+    "ast_hash": "ffa5c53defae4444839f64464708179f",
+    "semantic_hash": "ffa5c53defae4444839f64464708179f"
+  },
+  ".opencode/skills/impeccable/reference/shape.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686755,
+    "ast_hash": "76d860c1bf95024fa48839a484b408eb",
+    "semantic_hash": "76d860c1bf95024fa48839a484b408eb"
+  },
+  ".opencode/skills/impeccable/reference/typeset.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686786,
+    "ast_hash": "8e39c28eb21f8e6293aa9ac57346b6b3",
+    "semantic_hash": "8e39c28eb21f8e6293aa9ac57346b6b3"
+  },
+  ".opencode/skills/impeccable/reference/visualize.md": {
+    "mtime": 1798290014.771945,
+    "seen": 1798845246.0686817,
+    "ast_hash": "dd736bd9053cece764980e9bf242e174",
+    "semantic_hash": "dd736bd9053cece764980e9bf242e174"
+  },
+  ".opencode/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1798290014.773945,
+    "seen": 1798845246.0686848,
+    "ast_hash": "565c48de46da62bf9ec903408f7b31b9",
+    "semantic_hash": "565c48de46da62bf9ec903408f7b31b9"
+  },
+  ".opencode/skills/slides/SKILL.md": {
+    "mtime": 1797626578.82123,
+    "seen": 1798845246.068688,
+    "ast_hash": "1d017fa64446b147cb7c84f05562520f",
+    "semantic_hash": "1d017fa64446b147cb7c84f05562520f"
+  },
+  ".opencode/skills/slides/references/copywriting-formulas.md": {
+    "mtime": 1797626578.820975,
+    "seen": 1798845246.068691,
+    "ast_hash": "cc6e52e1363e4df1bb56365444dc0f64",
+    "semantic_hash": "cc6e52e1363e4df1bb56365444dc0f64"
+  },
+  ".opencode/skills/slides/references/create.md": {
+    "mtime": 1797626578.8204172,
+    "seen": 1798845246.068694,
+    "ast_hash": "0c134b4ddc19a2be22f8e378e954cf29",
+    "semantic_hash": "0c134b4ddc19a2be22f8e378e954cf29"
+  },
+  ".opencode/skills/slides/references/html-template.md": {
+    "mtime": 1797626578.8207889,
+    "seen": 1798845246.0687106,
+    "ast_hash": "8240be541e1fa33ed5a1e6f3a6f56525",
+    "semantic_hash": "8240be541e1fa33ed5a1e6f3a6f56525"
+  },
+  ".opencode/skills/slides/references/layout-patterns.md": {
+    "mtime": 1797626578.8202136,
+    "seen": 1798845246.0687141,
+    "ast_hash": "1fc25584d384bb44ca077016a7481109",
+    "semantic_hash": "1fc25584d384bb44ca077016a7481109"
+  },
+  ".opencode/skills/slides/references/slide-strategies.md": {
+    "mtime": 1797626578.8206084,
+    "seen": 1798845246.0687175,
+    "ast_hash": "1fb116496c22dc3e9ca8a44f86b219bb",
+    "semantic_hash": "1fb116496c22dc3e9ca8a44f86b219bb"
+  },
+  ".opencode/skills/ui-styling/LICENSE.txt": {
+    "mtime": 1797626578.8264365,
+    "seen": 1798845246.0687206,
+    "ast_hash": "175792518e4ac015ab6696d16c4f607e",
+    "semantic_hash": "175792518e4ac015ab6696d16c4f607e"
+  },
+  ".opencode/skills/ui-styling/SKILL.md": {
+    "mtime": 1797626578.8266633,
+    "seen": 1798845246.0687237,
+    "ast_hash": "28a3c5ed8e63a04595cc398a355a3b63",
+    "semantic_hash": "28a3c5ed8e63a04595cc398a355a3b63"
+  },
+  ".opencode/skills/ui-styling/references/canvas-design-system.md": {
+    "mtime": 1797626578.8256686,
+    "seen": 1798845246.0687265,
+    "ast_hash": "af9125f586c5909737dab10874f0c1e2",
+    "semantic_hash": "af9125f586c5909737dab10874f0c1e2"
+  },
+  ".opencode/skills/ui-styling/references/shadcn-accessibility.md": {
+    "mtime": 1797626578.8258836,
+    "seen": 1798845246.0687296,
+    "ast_hash": "942f36327bb6ada5ce9a7f3d0e1877ce",
+    "semantic_hash": "942f36327bb6ada5ce9a7f3d0e1877ce"
+  },
+  ".opencode/skills/ui-styling/references/shadcn-components.md": {
+    "mtime": 1797626578.8250077,
+    "seen": 1798845246.068733,
+    "ast_hash": "e6c281ca23ac2a97aefae71f6190f915",
+    "semantic_hash": "e6c281ca23ac2a97aefae71f6190f915"
+  },
+  ".opencode/skills/ui-styling/references/shadcn-theming.md": {
+    "mtime": 1797626578.8254561,
+    "seen": 1798845246.068736,
+    "ast_hash": "1c3f2a49a346f7e22e364f94c3b1d99c",
+    "semantic_hash": "1c3f2a49a346f7e22e364f94c3b1d99c"
+  },
+  ".opencode/skills/ui-styling/references/tailwind-customization.md": {
+    "mtime": 1797626578.824781,
+    "seen": 1798845246.0687392,
+    "ast_hash": "214b07281279c73713262edc92cba5c4",
+    "semantic_hash": "214b07281279c73713262edc92cba5c4"
+  },
+  ".opencode/skills/ui-styling/references/tailwind-responsive.md": {
+    "mtime": 1797626578.8252344,
+    "seen": 1798845246.068742,
+    "ast_hash": "0404b2ca094826682d24226231ff2fef",
+    "semantic_hash": "0404b2ca094826682d24226231ff2fef"
+  },
+  ".opencode/skills/ui-styling/references/tailwind-utilities.md": {
+    "mtime": 1797626578.8261013,
+    "seen": 1798845246.0687451,
+    "ast_hash": "cc42c158e59165c86fc826c83862c97e",
+    "semantic_hash": "cc42c158e59165c86fc826c83862c97e"
+  },
+  ".opencode/skills/ui-styling/scripts/requirements.txt": {
+    "mtime": 1797626578.8242505,
+    "seen": 1798845246.068748,
+    "ast_hash": "56d0657c2d53f4edf30689d0c217efbb",
+    "semantic_hash": "56d0657c2d53f4edf30689d0c217efbb"
+  },
+  ".opencode/skills/ui-styling/scripts/tests/requirements.txt": {
+    "mtime": 1797626578.8238494,
+    "seen": 1798845246.068751,
+    "ast_hash": "d7fb3d2ea85706944ec8609949c3a851",
+    "semantic_hash": "d7fb3d2ea85706944ec8609949c3a851"
+  },
+  ".opencode/skills/ui-ux-pro-max/SKILL.md": {
+    "mtime": 1797626578.7654269,
+    "seen": 1798845246.0687542,
+    "ast_hash": "b253e71541358b26091c36dcaf355ae0",
+    "semantic_hash": "b253e71541358b26091c36dcaf355ae0"
+  },
+  "DESIGN.md": {
+    "mtime": 1798387365.1620977,
+    "seen": 1798845246.0687575,
+    "ast_hash": "b298efabb8f4a656d8e23967cb25655e",
+    "semantic_hash": "b298efabb8f4a656d8e23967cb25655e"
+  },
+  "PRODUCT.md": {
+    "mtime": 1798387326.0892768,
+    "seen": 1798845246.0687609,
+    "ast_hash": "ceed7af589d9c6abb815cb96e2d783b2",
+    "semantic_hash": "ceed7af589d9c6abb815cb96e2d783b2"
+  },
+  "design-system/igreja-financeiro/MASTER.md": {
+    "mtime": 1798387451.568374,
+    "seen": 1798845246.0687642,
+    "ast_hash": "91b6db6d277d4c7e7751897703ae9d43",
+    "semantic_hash": "91b6db6d277d4c7e7751897703ae9d43"
+  },
+  "igreja-backend/src/main/resources/static/index.html": {
+    "mtime": 1798833079.9785519,
+    "seen": 1798845246.0687675,
+    "ast_hash": "a3754ad1a9bba0ab13b4e187ed740d74",
+    "semantic_hash": "a3754ad1a9bba0ab13b4e187ed740d74"
+  },
+  "igreja-frontend/src/app/app.html": {
+    "mtime": 1798293089.0257514,
+    "seen": 1798845246.0687706,
+    "ast_hash": "94c892436d8715cc48556886640cdfbb",
+    "semantic_hash": "94c892436d8715cc48556886640cdfbb"
+  },
+  "igreja-frontend/src/app/pages/campanhas/campanhas.html": {
+    "mtime": 1798293260.1873403,
+    "seen": 1798845246.0687737,
+    "ast_hash": "06bf74349f5cca657899757632a278e5",
+    "semantic_hash": "06bf74349f5cca657899757632a278e5"
+  },
+  "igreja-frontend/src/app/pages/consulta-por-membro/consulta-por-membro.html": {
+    "mtime": 1798293260.1963403,
+    "seen": 1798845246.0687773,
+    "ast_hash": "07a7dfcf4b99ef620cc42b1a877b4a9e",
+    "semantic_hash": "07a7dfcf4b99ef620cc42b1a877b4a9e"
+  },
+  "igreja-frontend/src/app/pages/dashboard/dashboard.html": {
+    "mtime": 1798811729.2752714,
+    "seen": 1798845246.0687802,
+    "ast_hash": "9ec48eccb84f92838e38736133d8fa2e",
+    "semantic_hash": "9ec48eccb84f92838e38736133d8fa2e"
+  },
+  "igreja-frontend/src/app/pages/departamentos/departamentos.html": {
+    "mtime": 1797715245.3870137,
+    "seen": 1798845246.0687835,
+    "ast_hash": "a9ee58691699c41fb5372d5ac3974325",
+    "semantic_hash": "a9ee58691699c41fb5372d5ac3974325"
+  },
+  "igreja-frontend/src/app/pages/despesas/despesas.html": {
+    "mtime": 1798722864.4625776,
+    "seen": 1798845246.0687864,
+    "ast_hash": "4319fdfca01444d816af72dd4bb8ef91",
+    "semantic_hash": "4319fdfca01444d816af72dd4bb8ef91"
+  },
+  "igreja-frontend/src/app/pages/dizimos/dizimos.html": {
+    "mtime": 1798586848.270711,
+    "seen": 1798845246.0687895,
+    "ast_hash": "d4d253e29efc8b6e6fd599cec7a3d06f",
+    "semantic_hash": "d4d253e29efc8b6e6fd599cec7a3d06f"
+  },
+  "igreja-frontend/src/app/pages/fechamento/fechamento.html": {
+    "mtime": 1798579893.762084,
+    "seen": 1798845246.0687926,
+    "ast_hash": "aa3674d5ec3d3d6683e549e8cdac4da8",
+    "semantic_hash": "aa3674d5ec3d3d6683e549e8cdac4da8"
+  },
+  "igreja-frontend/src/app/pages/historico/historico.html": {
+    "mtime": 1798293260.1873403,
+    "seen": 1798845246.0687957,
+    "ast_hash": "cea9c55fa6d677a518fc618924cf1ee8",
+    "semantic_hash": "cea9c55fa6d677a518fc618924cf1ee8"
+  },
+  "igreja-frontend/src/app/pages/importacao/importar-csv.html": {
+    "mtime": 1798293260.1823401,
+    "seen": 1798845246.068799,
+    "ast_hash": "c48950f9861a2d45c0ff18dc9c2a232d",
+    "semantic_hash": "c48950f9861a2d45c0ff18dc9c2a232d"
+  },
+  "igreja-frontend/src/app/pages/login/login.html": {
+    "mtime": 1798293180.2271347,
+    "seen": 1798845246.0688019,
+    "ast_hash": "88190e8f22be37209204e0103c457c82",
+    "semantic_hash": "88190e8f22be37209204e0103c457c82"
+  },
+  "igreja-frontend/src/app/pages/membros/membros.html": {
+    "mtime": 1798586079.5489056,
+    "seen": 1798845246.068805,
+    "ast_hash": "5c620c3098a06998816537523067253a",
+    "semantic_hash": "5c620c3098a06998816537523067253a"
+  },
+  "igreja-frontend/src/app/pages/ofertas/ofertas.html": {
+    "mtime": 1798666069.0889401,
+    "seen": 1798845246.0688078,
+    "ast_hash": "266d01378415081b17f428bd3d7ddbf5",
+    "semantic_hash": "266d01378415081b17f428bd3d7ddbf5"
+  },
+  "igreja-frontend/src/app/pages/patrimonio/patrimonio.html": {
+    "mtime": 1798293260.1843402,
+    "seen": 1798845246.068811,
+    "ast_hash": "88bf1edf1aedd8fed525794455d2d09a",
+    "semantic_hash": "88bf1edf1aedd8fed525794455d2d09a"
+  },
+  "igreja-frontend/src/app/pages/planejamento/planejamento.html": {
+    "mtime": 1798293260.1843402,
+    "seen": 1798845246.0688143,
+    "ast_hash": "c9b5e622c1a14b4ee7622fe3951aa3a1",
+    "semantic_hash": "c9b5e622c1a14b4ee7622fe3951aa3a1"
+  },
+  "igreja-frontend/src/app/pages/recibo-pagamento/recibo-pagamento.html": {
+    "mtime": 1798293260.1903403,
+    "seen": 1798845246.0688176,
+    "ast_hash": "95cc83757d6a57de07af140cd098cf73",
+    "semantic_hash": "95cc83757d6a57de07af140cd098cf73"
+  },
+  "igreja-frontend/src/app/pages/reservas-investimentos/reservas-investimentos.html": {
+    "mtime": 1798293260.18334,
+    "seen": 1798845246.0688207,
+    "ast_hash": "b95fd202dd9fd54cb2d38a2c14adc19e",
+    "semantic_hash": "b95fd202dd9fd54cb2d38a2c14adc19e"
+  },
+  "igreja-frontend/src/app/pages/trocar-senha/trocar-senha.html": {
+    "mtime": 1798293260.1823401,
+    "seen": 1798845246.0688238,
+    "ast_hash": "eca6247637f191112106df3059d957cc",
+    "semantic_hash": "eca6247637f191112106df3059d957cc"
+  },
+  "igreja-frontend/src/index.html": {
+    "mtime": 1798387199.4745677,
+    "seen": 1798845246.0688267,
+    "ast_hash": "2552e7277c04af5c6f20f7fd689966d9",
+    "semantic_hash": "2552e7277c04af5c6f20f7fd689966d9"
+  }
+}
